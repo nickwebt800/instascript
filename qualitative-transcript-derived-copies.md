@@ -20,7 +20,7 @@ Everything in COPY-R29 is authored fictional training material. There is no part
 
 In invented transcript T1 version V1, passage P2 reads **The evening desk opens on Fridays.** A later supplied version, T1 V2, replaces that passage with **[passage omitted in this practice version]**. We do not invent a reason for the edit. Neither version is certified against audio. The phrase is simply a marker for demonstrating independent stored copies.
 
-![An edit changes one version, while independently saved copies retain their own text](/assets/research-derived-copies/01-wide.svg)
+![An edit changes one version, while independently saved copies retain their own text](/assets/research-derived-copies/01-wide-v2.svg)
 
 Original fictional COPY-R29. Copy relationships are supplied provenance, not automatically discovered links.
 
@@ -64,7 +64,7 @@ The [transcript correction exercise](/qualitative-transcript-corrections) locate
 
 The [search boundary guide](/qualitative-transcript-search-limits) also explains why zero literal matches cannot settle a broader research claim. Here the supplied dependency record adds another source of leads. Neither text search nor a dependency record proves that an inventory includes every destination.
 
-![Keep known descendants, unknown destinations and completed actions separate](/assets/research-derived-copies/02-wide.svg)
+![Keep known descendants, unknown destinations and completed actions separate](/assets/research-derived-copies/02-wide-v2.svg)
 
 Original fictional COPY-R29. Every action decision in the downloadable example remains pending.
 
