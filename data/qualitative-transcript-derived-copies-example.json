@@ -1,0 +1,116 @@
+{
+  "fictional": true,
+  "practice": "COPY-R29",
+  "scope": "embedded objects and explicitly supplied provenance only; no filesystem discovery or deletion",
+  "source": {
+    "id": "T1",
+    "version": "V1",
+    "passage": "P2"
+  },
+  "marker": "The evening desk opens on Fridays.",
+  "current": {
+    "id": "T1",
+    "version": "V2",
+    "text": "[passage omitted in this practice version]"
+  },
+  "copies": [
+    {
+      "id": "Q1",
+      "text": "The evening desk opens on Fridays.",
+      "parent": {
+        "id": "T1",
+        "version": "V1",
+        "passage": "P2"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "S1",
+      "text": "Friday evening access is available.",
+      "parent": {
+        "artifact": "Q1"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "D1",
+      "text": "Weekly evening availability",
+      "parent": {
+        "artifact": "S1"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "Q2",
+      "text": "I used the morning service.",
+      "parent": {
+        "id": "T1",
+        "version": "V1",
+        "passage": "P3"
+      },
+      "status": "pending"
+    },
+    {
+      "id": "U1",
+      "text": "Friday opening",
+      "parent": null,
+      "status": "pending"
+    },
+    {
+      "id": "X1",
+      "text": "The evening desk opens on Fridays.",
+      "parent": {
+        "id": "UNRELATED",
+        "version": "V1",
+        "passage": "P1"
+      },
+      "status": "pending"
+    }
+  ],
+  "rows": [
+    {
+      "id": "Q1",
+      "relationship": "descendant",
+      "inspection": "pending"
+    },
+    {
+      "id": "S1",
+      "relationship": "descendant",
+      "inspection": "pending"
+    },
+    {
+      "id": "D1",
+      "relationship": "descendant",
+      "inspection": "pending"
+    },
+    {
+      "id": "Q2",
+      "relationship": "other-supplied-source",
+      "inspection": "pending"
+    },
+    {
+      "id": "U1",
+      "relationship": "unknown",
+      "inspection": "pending"
+    },
+    {
+      "id": "X1",
+      "relationship": "other-supplied-source",
+      "inspection": "pending"
+    }
+  ],
+  "descendants": [
+    "Q1",
+    "S1",
+    "D1"
+  ],
+  "unknown": [
+    "U1"
+  ],
+  "literal": [
+    "Q1",
+    "X1"
+  ],
+  "assertions": 16,
+  "allActionDecisions": "pending"
+}

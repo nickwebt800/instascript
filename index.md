@@ -135,6 +135,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Interpreter-Mediated Interview Transcripts](https://instascript.app/qualitative-interpreter-turns) — Preserve participant source turns, interpreter renderings and derived reading copies with a fictional relay, worksheet and reproducible record checks.
 - [Overlapping Interview Recordings](https://instascript.app/qualitative-recording-overlap) — Reconcile overlapping interview recording files without erasing repeated speech. Fictional clock map, boundary worksheet and reproducible checks.
 - [Transcript Search Limits](https://instascript.app/qualitative-transcript-search-limits) — Interpret zero-result transcript searches without claiming a theme is absent. Actual component observations, fictional practice cues and a review worksheet.
+- [Transcript Derived Copies](https://instascript.app/qualitative-transcript-derived-copies) — Check copied quotations, transformed summaries and unknown destinations after a transcript passage changes. Fictional dependency exercise and a review worksheet.
 
 ### YouTube tools
 

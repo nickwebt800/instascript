@@ -2327,7 +2327,7 @@
       "home": true,
       "footer": true,
       "sitemap": {
-        "lastmod": "2026-11-17",
+        "lastmod": "2026-11-29",
         "changefreq": "monthly",
         "priority": "0.8"
       },
@@ -2544,6 +2544,36 @@
       "footer": true,
       "sitemap": {
         "lastmod": "2026-11-28",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
+    },
+    {
+      "title": "Does Removing a Transcript Passage Update Copied Research Notes?",
+      "url": "https://instascript.app/qualitative-transcript-derived-copies",
+      "summary": "Check copied quotations, transformed summaries and unknown destinations after a transcript passage changes. Fictional dependency exercise and a review worksheet.",
+      "accepts": [
+        "fictional dependency inventory",
+        "manual derived-copy worksheet"
+      ],
+      "limits": [
+        "supplied relationships only; no filesystem discovery",
+        "no automated deletion or update of existing downloads",
+        "unknown provenance remains unresolved"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "transcript derived copies"
+      ],
+      "path": "/qualitative-transcript-derived-copies",
+      "label": "Transcript Derived Copies",
+      "html": "qualitative-transcript-derived-copies.html",
+      "markdown": "qualitative-transcript-derived-copies.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-11-29",
         "changefreq": "monthly",
         "priority": "0.6"
       }

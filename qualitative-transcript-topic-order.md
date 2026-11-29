@@ -63,3 +63,11 @@ Before sharing a topic view, state that its order is analyst-arranged. Retain th
 This is a manual guide. InstaScript can prepare editable English drafts from browser-decodable local audio or video up to 100 MB; it does not identify participants, assign research topics or rearrange an interview into a validated question-and-answer record. Model resources download on first use, and cached resources may still require initialization. Local files and edits stay in the browser. Instagram fetching involves servers; YouTube tools read existing captions, and successful queries may be cached for one hour. See [privacy](/privacy).
 
 For the separate decision about selecting evidence and context, use [the coding selection exercise](/qualitative-coding-evidence). For the distinction between display rows and source people, use [the counting-unit exercise](/qualitative-transcript-counting-units). Neither display position nor a topic heading should silently replace a source reference.
+
+## When a source passage changes
+
+A separately saved topic view does not update merely because its source transcript changes. The [derived-copy practice](/qualitative-transcript-derived-copies) separates declared descendants, unknown provenance and actions still pending.
+
+![Keep known descendants and unknown destinations separate](/assets/research-derived-copies/02-narrow.svg)
+
+Original fictional COPY-R29; no recording or deletion.
