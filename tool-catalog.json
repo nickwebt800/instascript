@@ -2577,6 +2577,36 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can Spreadsheet Import Change Research Transcript IDs?",
+      "url": "https://instascript.app/qualitative-transcript-id-import",
+      "summary": "Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet.",
+      "accepts": [
+        "fictional CSV reference table",
+        "manual destination inspection worksheet"
+      ],
+      "limits": [
+        "no spreadsheet importer or source repair",
+        "authored conversion is not an external application result",
+        "actual destination requires separate testing"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "transcript reference import"
+      ],
+      "path": "/qualitative-transcript-id-import",
+      "label": "Transcript Reference Import",
+      "html": "qualitative-transcript-id-import.html",
+      "markdown": "qualitative-transcript-id-import.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-11-30",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

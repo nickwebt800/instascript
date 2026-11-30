@@ -1,0 +1,103 @@
+{
+  "exercise": "ID-R30",
+  "scope": "Fictional standard-library CSV and authored conversion only; no external application or audio test",
+  "assertions": 20,
+  "checks": [
+    "four distinct literal source references",
+    "CSV preserves leading zeros as text in this reader",
+    "all source wording and fields survive CSV roundtrip",
+    "quote-all produces different CSV bytes",
+    "quote-all read preserves complete source table",
+    "authored conversion produces declared keys",
+    "four source keys collapse to two",
+    "gate references collide",
+    "shelf references collide",
+    "original exact 007 lookup becomes missing",
+    "numeric 7 lookup is ambiguous",
+    "collision retains conflicting fictional wording",
+    "quoted fields do not defeat a later explicit conversion",
+    "fixed padding does not recover variable-width source IDs",
+    "refuse empty",
+    "refuse spaces",
+    "refuse sign",
+    "refuse alphanumeric",
+    "same literal ref without version can remain ambiguous",
+    "full supplied scope resolves original record"
+  ],
+  "source": [
+    {
+      "transcript_ref": "007",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The paper gate stayed shut."
+    },
+    {
+      "transcript_ref": "7",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The wooden gate opened."
+    },
+    {
+      "transcript_ref": "000",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The blue shelf was empty."
+    },
+    {
+      "transcript_ref": "0",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The green shelf was full."
+    }
+  ],
+  "converted": [
+    {
+      "transcript_ref": "7",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The paper gate stayed shut."
+    },
+    {
+      "transcript_ref": "7",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The wooden gate opened."
+    },
+    {
+      "transcript_ref": "0",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The blue shelf was empty."
+    },
+    {
+      "transcript_ref": "0",
+      "version": "V1",
+      "passage": "P1",
+      "text": "The green shelf was full."
+    }
+  ],
+  "quotedCSV": "\"transcript_ref\",\"version\",\"passage\",\"text\"\n\"007\",\"V1\",\"P1\",\"The paper gate stayed shut.\"\n\"7\",\"V1\",\"P1\",\"The wooden gate opened.\"\n\"000\",\"V1\",\"P1\",\"The blue shelf was empty.\"\n\"0\",\"V1\",\"P1\",\"The green shelf was full.\"\n",
+  "paddedReferences": [
+    "007",
+    "007",
+    "000",
+    "000"
+  ],
+  "lookupOriginal": {
+    "status": "missing",
+    "candidates": 0,
+    "texts": []
+  },
+  "lookupConverted": {
+    "status": "ambiguous",
+    "candidates": 2,
+    "texts": [
+      "The paper gate stayed shut.",
+      "The wooden gate opened."
+    ]
+  },
+  "fixtureUTF8SHA256": "ee6c1c7c29d99b18e4ab01f9c02dd218cc00e69dfaa4468c9a2c4a7ffa3e14f3",
+  "destinationApplication": "NOT TESTED",
+  "recordingReview": "No recording exists",
+  "result": "PASS"
+}

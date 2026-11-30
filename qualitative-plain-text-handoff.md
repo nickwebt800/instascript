@@ -85,3 +85,11 @@ Use the [audio transcription tool](/audio-to-text) for a permitted English recor
 ![Import and project reopen are separate observations](/assets/g03-reopen-verified-narrow.svg)
 
 A file can preserve words without meeting a timed-import requirement. [Inspect the independent QualCoder workflow test](/qualitative-transcription-software-test).
+
+## When a companion table changes reference types
+
+A companion table also needs its reference fields preserved in the destination. The [reference-import practice](/qualitative-transcript-id-import) shows an authored conversion merging distinct fictional identifiers; an actual spreadsheet import still needs separate testing.
+
+![Preserve exact reference strings before joining passages](/assets/research-id-import/01-narrow.svg)
+
+Original fictional ID-R30; no participant or external application test.

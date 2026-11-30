@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Spreadsheet Import Change Research Transcript IDs? | InstaScript</title><meta name="description" content="Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet.">
+<link rel="canonical" href="https://instascript.app/qualitative-transcript-id-import"><link rel="alternate" type="text/markdown" href="/qualitative-transcript-id-import.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Can Spreadsheet Import Change Research Transcript IDs? | InstaScript"><meta property="og:description" content="Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet."><meta property="og:url" content="https://instascript.app/qualitative-transcript-id-import"><meta property="og:image" content="https://instascript.app/assets/logo-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can Spreadsheet Import Change Research Transcript IDs? | InstaScript"><meta name="twitter:description" content="Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=id-import-20261130-final"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can Spreadsheet Import Change Research Transcript IDs?", "description": "Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet.", "url": "https://instascript.app/qualitative-transcript-id-import", "inLanguage": "en", "author": {"@type": "Organization", "name": "InstaScript"}, "mainEntityOfPage": "https://instascript.app/qualitative-transcript-id-import", "datePublished": "2026-11-30", "dateModified": "2026-11-30"}</script></head>
+<body class="research-guide id-import-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Can Spreadsheet Import Change Research Transcript IDs?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header>
+<main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>Yes. A transcript reference such as 007 can lose its leading zeros when an importer treats it as a number. Keep reference columns as text, retain the original export, and compare the saved destination values with the original references before joining quotations to transcripts. A file opening successfully does not establish that its identifiers survived.</p><p><a class="btn-primary research-download" download href="/data/qualitative-transcript-id-import-worksheet.csv">Download reference-import worksheet (CSV)</a></p><p class="research-quick-link"><a href="#our-fictional-exercise-four-references-become-two-keys">Inspect the fictional practice</a> · <a download href="/data/qualitative-transcript-id-import-reproduce.py">Download Python runner</a></p></section><section class="content-card"><h2 id="what-is-the-practical-problem">What is the practical problem?</h2><p>Qualitative research transcription often produces more than dialogue. A team may keep an excerpt table with a transcript reference, version, passage reference and selected wording. A reference that looks numerical can still be a label. Calculating with it is unnecessary, and changing its characters can break the link between the table and the intended source.</p><p><a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti&#x27;s documentation guide</a> describes using participant codes and recording the history of transcripts and transformed datasets. <a href="https://atlasti.com/guides/interview-analysis-guide/transcription-formatting">Its formatting guide</a> discusses speaker labels, line references and metadata. Those are useful organizational principles. The narrower question here is whether a destination preserves the exact reference strings used by your project.</p><p><a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers">Microsoft&#x27;s guidance</a> describes automatic conversions and text-column import options. Available controls depend on the Excel version and route. Our practice below uses Python&#x27;s standard CSV library and an explicitly authored conversion rule. We did not import these files into Excel, Google Sheets or qualitative analysis software, and the results are not observations of those applications.</p><h2 id="our-fictional-exercise-four-references-become-two-keys">Our fictional exercise: four references become two keys</h2><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-id-import/01-narrow.svg"><img src="/assets/research-id-import/01-wide.svg" alt="Separate identifier text from an arithmetic value" width="1200" height="680" loading="lazy"></picture><figcaption>Original fictional ID-R30. No participant, recording or external application test.</figcaption></figure><p>ID-R30 is entirely invented. There are no participants, recordings, real source locations or reviewed quotations. The embedded table contains four different transcript references: 007, 7, 000 and 0. Each has version V1, passage P1 and its own invented wording. The declared rule is that these four strings identify four distinct fixture records. This is a teaching convention, not a recommendation to use confusing codes in a real project.</p><p>The first record, 007, says “The paper gate stayed shut.” The second, 7, says “The wooden gate opened.” The third, 000, says “The blue shelf was empty.” The fourth, 0, says “The green shelf was full.” These sentences were written for this practice. Their differences help reveal an incorrect source association; they are not transcribed speech or claims about recognition quality.</p><p>The runner reads its embedded CSV through csv.DictReader. In this ordinary configuration the four reference fields remain strings. It writes and reads a fresh CSV and compares the complete field values. This component roundtrip preserves all four identifiers and their distinct wording. It does not establish a successful download, a destination application&#x27;s import or a recording association.</p><p>Next, our authored numeric policy accepts only nonempty ASCII digit strings and replaces each with the decimal string of its integer value. It maps 007 to 7 and 000 to 0. The four distinct identifiers have become two keys. That loss is introduced by our explicit conversion step. It is not an unavoidable property of CSV, a measured failure rate or a simulation claimed to match any particular spreadsheet&#x27;s inference rules.</p><p>An exact lookup for original reference 007 now finds nothing in the converted keys. A numeric lookup for 7 finds two candidates, with conflicting invented wording. Selecting the first candidate would hide this ambiguity. Our lookup instead reports ambiguous. A legitimate association needs the original reference and the appropriate project scope, not whichever row happens to appear first.</p><h2 id="our-controls-quoting-and-padding-answer-different-questions">Our controls: quoting and padding answer different questions</h2><p>We also serialize every field with CSV quotation marks. Reading those bytes with the same library still returns the original strings. Applying the separate numeric policy afterward still merges the same pairs. Quotation marks delimit a field in this exercise; they do not prevent a later conversion that our own code explicitly requests. This demonstrates a separation of steps, not a universal guarantee about application import behavior.</p><p>Our second control tries to repair the converted identifiers by padding every key to three characters. Both 007 and 7 then become 007; both 000 and 0 become 000. The result looks consistently padded but cannot recover the original variable-width references. If a project instead declares that all references have a fixed width, that is a different source contract. Establish it from the authoritative project record before applying a repair. Visual uniformity alone cannot supply missing information.</p><p>The refusal controls matter too. The numeric policy rejects an empty string, a space-padded value, a signed number and an alphanumeric label. It does not silently turn a missing reference into zero or trim a value and declare it unchanged. These refusals belong to our authored policy. Real applications can behave differently, so test the actual route rather than borrowing these outcomes as product evidence.</p><p>Our lookup additionally requires version and passage fields. A control table adds another version of 007; a versionless lookup is then ambiguous even though the reference&#x27;s characters remain intact. This separates two problems: preserving a string and selecting the right record within its scope. The <a href="/qualitative-speaker-label-scope">speaker-label scope practice</a> explores scope collisions; the new experiment adds an explicit conversion that destroys formerly distinct keys.</p><h2 id="our-worksheet-inspect-the-destination-before-using-a-join">Our worksheet: inspect the destination before using a join</h2><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-id-import/02-narrow.svg"><img src="/assets/research-id-import/02-wide.svg" alt="Compare original values with the saved destination" width="1200" height="680" loading="lazy"></picture><figcaption>Original fictional ID-R30. No participant, recording or external application test.</figcaption></figure><p>Download the <a href="/data/qualitative-transcript-id-import-worksheet.csv">blank worksheet</a> and use it only in your approved project storage. Record the source version, exact reference field, intended text type, application and version, import route, observed stored value, inspected saved artifact and decision. Keep a copy of the original export. A screenshot of a padded display may not reveal the stored value used by a later export or join.</p><p>For a real destination test, declare the condition before importing: preserve each reference character, retain the required version and passage fields, and keep distinct source keys distinct. Inspect the stored values and a fresh export or equivalent saved artifact where the route permits it. Close and reopen the destination if persistence is part of the requirement. Record what you actually observed at each step; leave an inaccessible or untested step pending.</p><p>If two references collapse, stop using that converted field as an unambiguous join key. Return to the retained original and investigate the import settings. Do not infer an original length from the appearance of a repaired column, and do not fix every row by copying the first matching source. Record which artifact changed and which downstream associations still need review. This exercise does not scan a filesystem, repair a research project or discover every affected copy.</p><h2 id="how-can-i-reproduce-the-practice">How can I reproduce the practice?</h2><p>Download the <a href="/data/qualitative-transcript-id-import-reproduce.py">Python runner</a>, <a href="/data/qualitative-transcript-id-import-fixture.csv">fictional input CSV</a> and <a href="/data/qualitative-transcript-id-import-example.json">saved output</a>. Run the Python file with a standard Python 3 installation. It uses embedded strings and standard-library modules, accepts no study-file path and makes no network request. Compare its observations and check names with the saved JSON. The public CSV duplicates the embedded teaching input for inspection; the runner does not silently read a nearby file.</p><p>The checks cover literal roundtrip preservation, two conversion collisions, exact and ambiguous lookup, quoting, failed padding recovery, invalid-input refusals and version scope. Passing them establishes only these constructed properties. It does not establish accuracy, anonymity, disclosure permission or successful import into an external application. The <a href="/qualitative-transcription-software-test">workflow-selection guide</a> explains why component evidence and an observed destination result need separate decisions.</p><h2 id="does-instascript-import-research-reference-tables">Does InstaScript import research reference tables?</h2><p>No. This is a manual guide and a public fictional practice, not a new spreadsheet importer or project database. InstaScript&#x27;s local-media speech workflow produces editable English drafts from browser-decodable files up to 100 MB. Initial use downloads model resources; cached resources can still require initialization. It does not assign persistent participant identities, validate research joins or manage project versions. Local files and edits remain in the browser. Instagram URL fetching involves servers; YouTube tools read existing captions and successful queries may be cached for one hour. See the <a href="/privacy">privacy policy</a>.</p></section></main>
+<footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>

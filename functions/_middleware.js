@@ -404,6 +404,15 @@ async function handleMcp(request, env) {
 // Cloudflare Pages currently answers an unmatched path with the home page and
 // HTTP 200, which is a soft 404. Anything outside this list gets a real 404.
 const KNOWN_FILES = new Set([
+  "/assets/research-id-import/01-narrow.svg",
+  "/assets/research-id-import/01-wide.svg",
+  "/assets/research-id-import/02-narrow.svg",
+  "/assets/research-id-import/02-wide.svg",
+  "/data/qualitative-transcript-id-import-reproduce.py",
+  "/data/qualitative-transcript-id-import-example.json",
+  "/data/qualitative-transcript-id-import-fixture.csv",
+  "/data/qualitative-transcript-id-import-worksheet.csv",
+
   "/assets/research-derived-copies/01-wide-v2.svg",
   "/assets/research-derived-copies/02-wide-v2.svg",
   "/assets/research-derived-copies/01-narrow.svg",
