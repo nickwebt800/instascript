@@ -80,3 +80,11 @@ A local label alone does not establish a participant relationship across session
 ![Matching local labels and declared participant references can group different fictional cards](/assets/research-speaker-labels/01-narrow.svg)
 
 Fictional BRIDGE-R23; no recording or identity verification.
+
+## When the transcription convention changes
+
+A completed review under one convention may leave work pending under a later specification. The [convention-change practice](/qualitative-transcription-convention-change) separates new requirements from previously documented scope; changing a label supplies no new source evidence.
+
+![Keep the old convention and pending review visible](/assets/research-convention-change/02-narrow.svg)
+
+Original fictional SPEC-R32; no recording or human review.

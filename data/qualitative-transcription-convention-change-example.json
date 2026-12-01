@@ -1,0 +1,113 @@
+{
+  "fixture": "SPEC-R32",
+  "fictional": true,
+  "audioExists": false,
+  "humanReviewPerformed": false,
+  "conventions": {
+    "C1": [
+      "wording",
+      "speaker_labels"
+    ],
+    "C2": [
+      "wording",
+      "speaker_labels",
+      "fillers",
+      "restarts"
+    ]
+  },
+  "documents": [
+    {
+      "reference": "A",
+      "version": "V1",
+      "convention": "C1",
+      "text": "I filed the form.",
+      "review_scope": [
+        "wording",
+        "speaker_labels"
+      ]
+    },
+    {
+      "reference": "B",
+      "version": "V1",
+      "convention": "C1",
+      "text": "Um, I filed the form.",
+      "review_scope": [
+        "wording",
+        "speaker_labels",
+        "fillers"
+      ]
+    },
+    {
+      "reference": "C",
+      "version": "V1",
+      "convention": "C1",
+      "text": "I, I filed the form.",
+      "review_scope": [
+        "wording",
+        "speaker_labels",
+        "restarts"
+      ]
+    },
+    {
+      "reference": "D",
+      "version": "V1",
+      "convention": "C1",
+      "text": "I filed the form.",
+      "review_scope": []
+    }
+  ],
+  "results": [
+    {
+      "reference": "A",
+      "target": "C2",
+      "pending": [
+        "fillers",
+        "restarts"
+      ],
+      "source_truth": "not evaluated"
+    },
+    {
+      "reference": "B",
+      "target": "C2",
+      "pending": [
+        "restarts"
+      ],
+      "source_truth": "not evaluated"
+    },
+    {
+      "reference": "C",
+      "target": "C2",
+      "pending": [
+        "fillers"
+      ],
+      "source_truth": "not evaluated"
+    },
+    {
+      "reference": "D",
+      "target": "C2",
+      "pending": [
+        "fillers",
+        "restarts",
+        "speaker_labels",
+        "wording"
+      ],
+      "source_truth": "not evaluated"
+    }
+  ],
+  "relabelControl": {
+    "pending": [
+      "fillers",
+      "restarts"
+    ],
+    "textUnchanged": true,
+    "scopeUnchanged": true
+  },
+  "hypotheticalScopeControl": {
+    "pending": [
+      "restarts"
+    ],
+    "notCompletedReview": true
+  },
+  "assertions": 16,
+  "scope": "Authored set-difference recordkeeping exercise; not speech, source verification, research validity or review-quality testing."
+}

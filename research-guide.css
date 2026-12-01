@@ -84,3 +84,6 @@
 
 /* Reference import: readable prose, wrapping field references and visible keyboard actions. */
 .id-import-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.id-import-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.id-import-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.id-import-guide .research-download:hover{background:#843329}.id-import-guide .research-quick-link a{display:inline-block;padding:8px 0;color:#843329;text-decoration:underline}.id-import-guide .research-figure{max-width:600px}.id-import-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+
+/* Convention migration guide: readable prose, wrapping actions and visible focus. */
+.convention-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.convention-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.convention-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.convention-guide .research-download:hover{background:#843329}.convention-guide .research-quick-link a{display:inline-block;padding:8px 0;color:#843329;text-decoration:underline}.convention-guide .research-figure{max-width:600px}.convention-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}

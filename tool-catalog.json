@@ -2607,6 +2607,34 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "When a Research Transcription Convention Changes Midstudy",
+      "url": "https://instascript.app/qualitative-transcription-convention-change",
+      "summary": "Keep convention versions and review scope separate when a study changes transcription requirements. Fictional migration exercise and a pending-review worksheet.",
+      "accepts": [
+        "fictional convention migration worksheet"
+      ],
+      "limits": [
+        "manual guide; no automatic restoration",
+        "declared scope is not source verification"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "transcription convention change"
+      ],
+      "path": "/qualitative-transcription-convention-change",
+      "label": "Transcription Convention Changes",
+      "html": "qualitative-transcription-convention-change.html",
+      "markdown": "qualitative-transcription-convention-change.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-01",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }
