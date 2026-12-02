@@ -1,0 +1,209 @@
+{
+  "fixture": "MIX-R34",
+  "scope": "Authored numeric samples only. No recording, speech, decoding, browser component execution, listening or ASR measurement.",
+  "cases": {
+    "identical": {
+      "channels": [
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ],
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ]
+      ],
+      "mean": [
+        0.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        -0.5,
+        -1.0,
+        -0.5
+      ],
+      "input_rms": [
+        0.6123724356957945,
+        0.6123724356957945
+      ],
+      "mean_rms": 0.6123724356957945
+    },
+    "opposite": {
+      "channels": [
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ],
+        [
+          -0.0,
+          -0.5,
+          -1.0,
+          -0.5,
+          -0.0,
+          0.5,
+          1.0,
+          0.5
+        ]
+      ],
+      "mean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input_rms": [
+        0.6123724356957945,
+        0.6123724356957945
+      ],
+      "mean_rms": 0.0
+    },
+    "right_silent": {
+      "channels": [
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "mean": [
+        0.0,
+        0.25,
+        0.5,
+        0.25,
+        0.0,
+        -0.25,
+        -0.5,
+        -0.25
+      ],
+      "input_rms": [
+        0.6123724356957945,
+        0.0
+      ],
+      "mean_rms": 0.30618621784789724
+    },
+    "partial_opposite": {
+      "channels": [
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ],
+        [
+          -0.0,
+          -0.25,
+          -0.5,
+          -0.25,
+          -0.0,
+          0.25,
+          0.5,
+          0.25
+        ]
+      ],
+      "mean": [
+        0.0,
+        0.125,
+        0.25,
+        0.125,
+        0.0,
+        -0.125,
+        -0.25,
+        -0.125
+      ],
+      "input_rms": [
+        0.6123724356957945,
+        0.30618621784789724
+      ],
+      "mean_rms": 0.15309310892394862
+    },
+    "mono": {
+      "channels": [
+        [
+          0.0,
+          0.5,
+          1.0,
+          0.5,
+          0.0,
+          -0.5,
+          -1.0,
+          -0.5
+        ]
+      ],
+      "mean": [
+        0.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        -0.5,
+        -1.0,
+        -0.5
+      ],
+      "input_rms": [
+        0.6123724356957945
+      ],
+      "mean_rms": 0.6123724356957945
+    }
+  },
+  "assertions": 16,
+  "passed": [
+    "identical preserves frame count",
+    "identical finite output",
+    "opposite preserves frame count",
+    "opposite finite output",
+    "right_silent preserves frame count",
+    "right_silent finite output",
+    "partial_opposite preserves frame count",
+    "partial_opposite finite output",
+    "mono preserves frame count",
+    "mono finite output",
+    "identical unchanged",
+    "opposite exactly zero",
+    "silent right halves left",
+    "partial inverse quarters left",
+    "mono unchanged",
+    "opposite inputs nonzero"
+  ]
+}

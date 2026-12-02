@@ -138,6 +138,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Transcript Derived Copies](https://instascript.app/qualitative-transcript-derived-copies) — Check copied quotations, transformed summaries and unknown destinations after a transcript passage changes. Fictional dependency exercise and a review worksheet.
 - [Transcript Reference Import](https://instascript.app/qualitative-transcript-id-import) — Preserve transcript reference strings through table import. Fictional CSV collision exercise, explicit conversion controls and a destination-review worksheet.
 - [Transcription Convention Changes](https://instascript.app/qualitative-transcription-convention-change) — Keep convention versions and review scope separate when a study changes transcription requirements. Fictional migration exercise and a pending-review worksheet.
+- [Stereo Interview Channel Check](https://instascript.app/qualitative-stereo-mono-check) — Check original channels before interpreting missing transcript content. Reproduce a synthetic stereo averaging exercise and keep a channel-review worksheet.
 
 ### YouTube tools
 

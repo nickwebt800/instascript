@@ -2635,6 +2635,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can a Stereo Interview Lose Sound When Mixed to Mono?",
+      "url": "https://instascript.app/qualitative-stereo-mono-check",
+      "summary": "Check original channels before interpreting missing transcript content. Reproduce a synthetic stereo averaging exercise and keep a channel-review worksheet.",
+      "accepts": [
+        "synthetic numeric exercise",
+        "manual channel-review worksheet"
+      ],
+      "limits": [
+        "no channel selector or automatic repair",
+        "not a speech recognition measurement"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "stereo interview mono cancellation"
+      ],
+      "path": "/qualitative-stereo-mono-check",
+      "label": "Stereo Interview Channel Check",
+      "html": "qualitative-stereo-mono-check.html",
+      "markdown": "qualitative-stereo-mono-check.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-02",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

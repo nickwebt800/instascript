@@ -87,3 +87,6 @@
 
 /* Convention migration guide: readable prose, wrapping actions and visible focus. */
 .convention-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.convention-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.convention-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.convention-guide .research-download:hover{background:#843329}.convention-guide .research-quick-link a{display:inline-block;padding:8px 0;color:#843329;text-decoration:underline}.convention-guide .research-figure{max-width:600px}.convention-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+
+/* Stereo guide: readable body and visible wrapping download action. */
+.stereo-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.stereo-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.stereo-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.stereo-guide .research-download:hover{background:#843329}.stereo-guide .research-figure{max-width:600px}

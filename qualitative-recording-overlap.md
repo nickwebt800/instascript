@@ -59,3 +59,11 @@ For a timestamp after a cut within one recording, use the [edited-recording map]
 **Should I delete the alternate source passage?** This exercise retains both source records and documents a separate reading-copy choice. Your project's conventions govern its actual workflow; this teaching ledger does not authorize deletion or publication.
 
 **Does the checker review audio?** No. It checks invented coordinates and record states. It provides no synchronization service, accuracy measurement or human verification.
+
+## A different transformation: mixing channels
+
+Mapping two file clocks does not check what happens when channels within one file are averaged. Use the [synthetic channel-averaging exercise](/qualitative-stereo-mono-check) to distinguish source channels from a derived mono input. It supplies no recording or speech-recognition measurement.
+
+![Keep source channels separate from the mono conversion record](/assets/research-stereo-mono/02-narrow.svg)
+
+Synthetic MIX-R34; no speech or recognition test.
