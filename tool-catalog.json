@@ -2664,6 +2664,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can Lowering the Volume Restore a Clipped Interview Recording?",
+      "url": "https://instascript.app/qualitative-clipped-recording-review",
+      "summary": "Separate volume reduction from recovery of clipped samples. Reproduce a synthetic limiter exercise and document processing and wording reviews separately.",
+      "accepts": [
+        "synthetic limiter exercise",
+        "manual processing-review worksheet"
+      ],
+      "limits": [
+        "no clipping detector or audio repair",
+        "not a speech recognition measurement"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "clipped interview recording review"
+      ],
+      "path": "/qualitative-clipped-recording-review",
+      "label": "Clipped Recording Review",
+      "html": "qualitative-clipped-recording-review.html",
+      "markdown": "qualitative-clipped-recording-review.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-03",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

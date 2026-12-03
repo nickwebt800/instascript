@@ -1,0 +1,79 @@
+{
+  "fixture": "CLIP-R35",
+  "scope": "Authored numeric arrays; no recording, listening review, repair software, browser component or ASR measurement",
+  "a": [
+    0,
+    0.4,
+    1.2,
+    0.4,
+    0,
+    -0.4,
+    -1.2,
+    -0.4
+  ],
+  "b": [
+    0,
+    0.4,
+    1.8,
+    0.4,
+    0,
+    -0.4,
+    -1.8,
+    -0.4
+  ],
+  "clipped_a": [
+    0,
+    0.4,
+    1,
+    0.4,
+    0,
+    -0.4,
+    -1,
+    -0.4
+  ],
+  "clipped_b": [
+    0,
+    0.4,
+    1,
+    0.4,
+    0,
+    -0.4,
+    -1,
+    -0.4
+  ],
+  "reduced": [
+    0.0,
+    0.2,
+    0.5,
+    0.2,
+    0.0,
+    -0.2,
+    -0.5,
+    -0.2
+  ],
+  "pre_reduced_a": [
+    0.0,
+    0.2,
+    0.6,
+    0.2,
+    0.0,
+    -0.2,
+    -0.6,
+    -0.2
+  ],
+  "assertions": 12,
+  "checks": {
+    "different_sources": true,
+    "same_clipped_output": true,
+    "positive_limit": true,
+    "negative_limit": true,
+    "reduction_not_source_a": true,
+    "reduction_not_source_b": true,
+    "frames_preserved": true,
+    "bounded": true,
+    "linear_control": true,
+    "zero_control": true,
+    "small_control": true,
+    "finite": true
+  }
+}

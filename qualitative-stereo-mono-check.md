@@ -57,3 +57,11 @@ The current shared transcription flow decodes media in the browser and averages 
 [Audio to Text](/audio-to-text) makes editable English drafts from browser-decodable local media up to 100 MB. MP3, WAV, M4A, OGG, MP4, MOV and WebM support depends on browser decoding. First use downloads language-check and English recognition resources; cached resources may still require initialization. A successful decode or fluent draft does not certify completeness.
 
 Local files and edits stay in the browser. Public Instagram fetching uses servers. YouTube tools retrieve existing captions and may cache successful queries for one hour. See [privacy](/privacy) for those routes. Keep participant details and restricted recording references out of public search engines and practice materials.
+
+## Does reducing volume undo earlier clipping?
+
+Channel averaging and amplitude limiting are different operations. The [clipped-recording review](/qualitative-clipped-recording-review) uses two distinct synthetic peak arrays to show why making an already limited copy quieter cannot identify its lost original peaks. Keep the operation sequence and wording review separate.
+
+![Retain the source and document processing before a wording decision](/assets/research-clipped-recording/02-narrow.svg)
+
+Synthetic CLIP-R35; no audio or recognition test.

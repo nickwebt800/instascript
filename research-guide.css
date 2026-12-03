@@ -90,3 +90,6 @@
 
 /* Stereo guide: readable body and visible wrapping download action. */
 .stereo-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.stereo-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.stereo-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.stereo-guide .research-download:hover{background:#843329}.stereo-guide .research-figure{max-width:600px}
+
+/* Clipped recording review: readable prose, wrapping actions and visible focus. */
+.clipping-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.clipping-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.clipping-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.clipping-guide .research-download:hover{background:#843329}.clipping-guide .research-figure{max-width:600px}.clipping-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
