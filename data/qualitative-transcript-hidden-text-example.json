@@ -1,0 +1,74 @@
+{
+  "fixture": "HIDE-R37",
+  "scope": "Authored HTML bytes and standard-library parsing only; no browser rendering, real participant, audio, export software, or anonymity evaluation",
+  "cases": {
+    "css_hidden": {
+      "raw_marker_present": true,
+      "parsed_text_marker_present": true,
+      "source": "<p>Research note.</p><span style=\"display:none\">FICTIONAL-CEDAR-37</span>",
+      "parsed_text": "Research note.FICTIONAL-CEDAR-37",
+      "disclosure_review": "pending"
+    },
+    "html_hidden": {
+      "raw_marker_present": true,
+      "parsed_text_marker_present": true,
+      "source": "<p>Research note.</p><span hidden>FICTIONAL-CEDAR-37</span>",
+      "parsed_text": "Research note.FICTIONAL-CEDAR-37",
+      "disclosure_review": "pending"
+    },
+    "removed_control": {
+      "raw_marker_present": false,
+      "parsed_text_marker_present": false,
+      "source": "<p>Research note.</p><span>[identifier removed]</span>",
+      "parsed_text": "Research note.[identifier removed]",
+      "disclosure_review": "pending"
+    },
+    "comment_only": {
+      "raw_marker_present": true,
+      "parsed_text_marker_present": false,
+      "source": "<p>Research note.</p><!-- FICTIONAL-CEDAR-37 -->",
+      "parsed_text": "Research note.",
+      "disclosure_review": "pending"
+    },
+    "attribute_only": {
+      "raw_marker_present": true,
+      "parsed_text_marker_present": false,
+      "source": "<p data-original=\"FICTIONAL-CEDAR-37\">Research note.</p>",
+      "parsed_text": "Research note.",
+      "disclosure_review": "pending"
+    },
+    "entity_encoded": {
+      "raw_marker_present": false,
+      "parsed_text_marker_present": true,
+      "source": "<p>Research note.</p><span hidden>&#70;ICTIONAL-CEDAR-37</span>",
+      "parsed_text": "Research note.FICTIONAL-CEDAR-37",
+      "disclosure_review": "pending"
+    },
+    "indirect_detail_control": {
+      "raw_marker_present": false,
+      "parsed_text_marker_present": false,
+      "source": "<p>[identifier removed] works at the only violet observatory.</p>",
+      "parsed_text": "[identifier removed] works at the only violet observatory.",
+      "disclosure_review": "pending"
+    }
+  },
+  "checks": {
+    "css_hidden_marker_in_bytes": true,
+    "css_hidden_marker_in_parser": true,
+    "html_hidden_marker_in_bytes": true,
+    "html_hidden_marker_in_parser": true,
+    "removed_control_no_raw_marker": true,
+    "removed_control_no_parsed_marker": true,
+    "comment_raw_marker_present": true,
+    "comment_not_body_text": true,
+    "attribute_raw_marker_present": true,
+    "attribute_not_body_text": true,
+    "encoded_raw_exact_search_misses": true,
+    "encoded_parser_recovers_marker": true,
+    "indirect_detail_retained": true,
+    "all_disclosure_reviews_pending": true,
+    "seven_distinct_sources": true,
+    "css_and_attribute_have_same_parsed_text": true
+  },
+  "assertions": 16
+}

@@ -93,3 +93,6 @@
 
 /* Clipped recording review: readable prose, wrapping actions and visible focus. */
 .clipping-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.clipping-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.clipping-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.clipping-guide .research-download:hover{background:#843329}.clipping-guide .research-figure{max-width:600px}.clipping-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+
+/* HTML handoff review: keep long prose, navigation and download actions readable. */
+.hidden-text-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.hidden-text-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.hidden-text-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.hidden-text-guide .research-download:hover{background:#843329}.hidden-text-guide .research-figure{max-width:600px}.hidden-text-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}

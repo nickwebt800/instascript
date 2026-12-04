@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does Hiding HTML Text Remove an Identifier from a Research Transcript?</title><meta name="description" content="Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate.">
+<link rel="canonical" href="https://instascript.app/qualitative-transcript-hidden-text"><link rel="alternate" type="text/markdown" href="/qualitative-transcript-hidden-text.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Does Hiding HTML Text Remove an Identifier from a Research Transcript?"><meta property="og:description" content="Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate."><meta property="og:url" content="https://instascript.app/qualitative-transcript-hidden-text"><meta property="og:image" content="https://instascript.app/assets/logo-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Does Hiding HTML Text Remove an Identifier from a Research Transcript?"><meta name="twitter:description" content="Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=hidden-text-20261204"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Does Hiding HTML Text Remove an Identifier from a Research Transcript?", "description": "Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate.", "url": "https://instascript.app/qualitative-transcript-hidden-text", "inLanguage": "en", "datePublished": "2026-12-04", "author": {"@type": "Organization", "name": "InstaScript"}}</script></head>
+<body class="research-guide hidden-text-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Does Hiding HTML Text Remove an Identifier from a Research Transcript?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header>
+<main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>No. Hiding words with CSS or the HTML hidden attribute can leave those words in the file delivered to a recipient. For qualitative research transcription, inspect the actual copy intended for sharing and keep disclosure review pending until its contents and context have been checked. A clean-looking screen is insufficient evidence of removal.</p><p><a class="btn-primary research-download" download href="/data/qualitative-transcript-hidden-text-worksheet.csv">Download artifact-review worksheet (CSV)</a></p></section><section class="content-card"><p>This guide concerns an HTML handoff, not Word or PDF redaction. It supplies a fictional file-content exercise and a manual worksheet, not an anonymisation service or certification. No participant, recording, private transcript or human review is involved.</p><h2>Our controlled example: seven authored HTML fragments</h2><p>HIDE-R37 uses the invented marker FICTIONAL-CEDAR-37. It is an exercise token, not a person or project identifier. Each fragment contains a short research-note label. The variations change where the token is stored, so we can inspect the file text separately from text returned by a parser. The construction supplies the answer; it does not estimate how often real research files leak information.</p><p>The first fragment places the marker in a span styled with display:none. The second uses a span with the hidden attribute. Both source strings still contain the marker. Python&#x27;s standard-library HTMLParser returns its character data in both cases because the parser does not evaluate page styles or visibility. This is an observation about those supplied strings and that parser, not a test of clipboard behavior, assistive technology or browser search.</p><p>The removal control replaces the entire marker-bearing span with an explicit identifier-removed placeholder. The exact marker is absent from both its source and parsed text. That establishes a narrow result for this control only. It does not establish that the remaining wording, context or associated files are suitable to share.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-hidden-text/01-narrow.svg"><img src="/assets/research-hidden-text/01-wide.svg" alt="Seven authored fragments separate presentation, stored bytes and parsed text" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional HIDE-R37; file-content checks only.</figcaption></figure><h2>Our counterexamples: one search can miss retained information</h2><p>The comment-only variant retains the marker inside an HTML comment. It appears in the source string but not in the character-data output collected by our parser. The attribute-only variant places it in a data-original attribute. Again, the source contains it and the text collector omits it. Checking only collected body text would miss both locations in this exercise.</p><p>The encoded variant replaces the marker&#x27;s first letter with a numeric character reference. An exact search for the complete marker in the raw string now fails. Parsing with character-reference conversion enabled reconstructs the marker. This gives the opposite outcome: absence from a literal source search is insufficient evidence that the supplied character sequence cannot be recovered. The fixture is deliberately tiny and does not attempt comprehensive encoding detection.</p><p>Finally, the indirect-detail control contains no marker but retains an invented description: employment at the only violet observatory. No such observatory or person is asserted to exist. The phrase simply demonstrates a field outside the token check. A project-specific contextual review still has work to do even after a named token is absent. Our script leaves every disclosure-review state pending, including the removal control.</p><h2>Our worksheet: inspect the exact handoff artifact</h2><p>Start with a project-safe artifact reference, version and format. Name the copy actually intended for the recipient. Record which inspection was performed: file contents, parsed text, a rendered view or another declared scope. Do not write that all content was checked when only one literal token was searched. Keep actual private terms and restricted source mappings inside the project&#x27;s approved environment.</p><p>For this fictional worksheet, the source-marker, parsed-marker, context-review and release-decision fields all begin pending. If you run the supplied exercise, you may replace the first two fields with the reported observations for its artificial fragments. Keep the contextual and release fields pending. The script cannot approve a release, establish consent or judge whether a combination of details identifies someone.</p><p>If an intended release copy still contains information that should not be sent, prepare a separate copy through the project&#x27;s approved process and inspect that resulting artifact again. Keep a permitted source and a restricted change record under the actual retention arrangements. Do not treat a cosmetic adjustment, a changed filename or a successful export as evidence that unwanted contents disappeared.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-hidden-text/02-narrow.svg"><img src="/assets/research-hidden-text/02-wide.svg" alt="Record artifact, inspection scope and unresolved release decision separately" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional HIDE-R37; file-content checks only.</figcaption></figure><h2>Reproduce the observations</h2><p>Download the <a href="/data/qualitative-transcript-hidden-text-reproduce.py">Python exercise</a> and <a href="/data/qualitative-transcript-hidden-text-example.json">saved result</a>. Run the Python file with a standard Python 3 installation. It uses embedded fictional strings and HTMLParser, accepts no study-file path and makes no network request. Its sixteen assertions cover the retained marker, comment and attribute omissions, encoded-string counterexample, removal control and pending review states. Compare the printed JSON with the saved result. These checks establish consistency for HIDE-R37, not the safety of a real handoff.</p><p>No browser rendering, research application export, screen reader, clipboard, Word, PDF, archive, backup or server deletion behavior was measured. We have not built a sanitizer. A generalized scanner would require its own design and evaluation; adapting this token check would not make it one.</p><h2>Sources and related review questions</h2><p>The <a href="https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute">HTML Standard</a> describes hidden as a presentation state and explains that hidden elements can remain active. That specification supports the distinction between hiding and removing. It does not validate our research worksheet.</p><p><a href="https://atlasti.com/guides/interview-analysis-guide/transcription-formatting">ATLAS.ti&#x27;s formatting guide</a> discusses pseudonyms, metadata and anonymisation. <a href="https://ukdataservice.ac.uk/learning-hub/data-producer-support/preparing-data-for-sharing-and-reuse/anonymising-data-and-protecting-participants/">UK Data Service guidance</a> treats privacy protection as a combination of technical measures, participant communication and access governance. Neither source is evidence that our fictional removal control is anonymous.</p><p>The <a href="/qualitative-source-locators">source-locator guide</a> addresses separately protected mappings. The <a href="/qualitative-anonymization-meaning">anonymisation-meaning guide</a> addresses preserving analytical distinctions when choosing replacements. The <a href="/qualitative-transcript-derived-copies">derived-copy guide</a> addresses copies made elsewhere. This exercise asks a narrower artifact question: what remains inside this HTML copy after a presentation change?</p><h2>InstaScript boundaries</h2><p><a href="/audio-to-text">Audio to Text</a> makes English drafts from browser-decodable local files up to 100 MB. MP3, WAV, M4A, OGG, MP4, MOV and WebM support depends on browser decoding. First use loads model resources; cached resources can still require initialization. Local files and subtitle edits stay in the browser. InstaScript does not add HTML redaction, identifier scanning, disclosure approval or authenticated review history through this worksheet.</p><p>Public Instagram lookup involves servers and possible fallback services. The separate YouTube tools retrieve existing caption tracks and may cache successful queries for one hour. Read the <a href="/privacy">privacy explanation</a> for route-specific details. Use only the embedded fictional material for this practice.</p></section></main>
+<footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>

@@ -2693,6 +2693,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Does Hiding HTML Text Remove an Identifier from a Research Transcript?",
+      "url": "https://instascript.app/qualitative-transcript-hidden-text",
+      "summary": "Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate.",
+      "accepts": [
+        "fictional HTML source exercise",
+        "manual artifact-review worksheet"
+      ],
+      "limits": [
+        "not an HTML sanitizer or anonymisation service",
+        "no study-file inspection or release approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "hidden HTML transcript identifiers"
+      ],
+      "path": "/qualitative-transcript-hidden-text",
+      "label": "Hidden Transcript Text Review",
+      "html": "qualitative-transcript-hidden-text.html",
+      "markdown": "qualitative-transcript-hidden-text.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-04",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

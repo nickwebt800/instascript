@@ -60,3 +60,11 @@ No. A name can be removed while an unusual role, location, event or combination 
 ## Does InstaScript store the mapping?
 
 No. This is a manual research guide; InstaScript does not provide project accounts, a source-key vault, access permissions or saved research history. Its [Audio to Text tool](/audio-to-text) creates English drafts from browser-decodable local files up to 100 MB; actual format decoding depends on the browser. Model resources download on first use and cached resources may still need initialization. Local files and transcript edits stay in the browser. Instagram URL fetching involves servers; YouTube tools retrieve existing captions and successful queries may be cached for one hour. See the [privacy policy](/privacy).
+
+## Check what remains inside an HTML handoff
+
+Hiding an identifier on screen can leave its text inside the delivered file. The [HTML artifact practice](/qualitative-transcript-hidden-text) uses seven fictional fragments to separate retained source text, parsed body text and disclosure review. It does not inspect research files or certify anonymity. Keep the mapping review and the inspection of the intended copy as separate tasks.
+
+![Keep artifact inspection scope and release review separate](/assets/research-hidden-text/02-narrow.svg)
+
+Fictional HIDE-R37; file-content checks only.
