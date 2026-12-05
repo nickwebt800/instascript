@@ -67,3 +67,11 @@ Mapping two file clocks does not check what happens when channels within one fil
 ![Keep source channels separate from the mono conversion record](/assets/research-stereo-mono/02-narrow.svg)
 
 Synthetic MIX-R34; no speech or recognition test.
+
+## Before mapping clocks: what did the file comparison check?
+
+A changed whole-file digest does not identify changed audio samples. The [recording-checksum practice](/qualitative-recording-checksum) inserts a synthetic WAV container chunk without changing PCM frames or playback parameters, then separates sample and rate-label changes. It does not establish duplicate speech or replace the clock-map review above.
+
+![Keep byte comparison and source review separate](/assets/research-recording-checksum/02-narrow.svg)
+
+Synthetic HASH-R38; no speech or listening review.

@@ -1,0 +1,92 @@
+{
+  "exercise": "HASH-R38",
+  "scope": "Synthetic non-speech PCM; Python wave parser, not browser playback or ASR",
+  "assertions": 20,
+  "rows": {
+    "base": {
+      "file_bytes": 16044,
+      "file_sha256": "cc80907c1da1beae585461797d7cfe0c29e63c2ac49393e2344dbe5c61d4b2e1",
+      "pcm_sha256": "124845c7a5c7510cde4c5763c181417ecdb46c8a5360c02aa6acb0e52e4d7149",
+      "parameters": [
+        1,
+        2,
+        8000,
+        8000
+      ],
+      "duration_seconds": 1.0,
+      "file_bytes_equal_base": true,
+      "pcm_bytes_equal_base": true,
+      "parameters_equal_base": true,
+      "listening_review": "not performed",
+      "speech_equivalence": "not assessed"
+    },
+    "exact_copy": {
+      "file_bytes": 16044,
+      "file_sha256": "cc80907c1da1beae585461797d7cfe0c29e63c2ac49393e2344dbe5c61d4b2e1",
+      "pcm_sha256": "124845c7a5c7510cde4c5763c181417ecdb46c8a5360c02aa6acb0e52e4d7149",
+      "parameters": [
+        1,
+        2,
+        8000,
+        8000
+      ],
+      "duration_seconds": 1.0,
+      "file_bytes_equal_base": true,
+      "pcm_bytes_equal_base": true,
+      "parameters_equal_base": true,
+      "listening_review": "not performed",
+      "speech_equivalence": "not assessed"
+    },
+    "junk_chunk": {
+      "file_bytes": 16056,
+      "file_sha256": "03c244d2c0fba608c4d041f896f0f8faad3126105cc328ae41dcdf9c978d9d11",
+      "pcm_sha256": "124845c7a5c7510cde4c5763c181417ecdb46c8a5360c02aa6acb0e52e4d7149",
+      "parameters": [
+        1,
+        2,
+        8000,
+        8000
+      ],
+      "duration_seconds": 1.0,
+      "file_bytes_equal_base": false,
+      "pcm_bytes_equal_base": true,
+      "parameters_equal_base": true,
+      "listening_review": "not performed",
+      "speech_equivalence": "not assessed"
+    },
+    "one_sample_changed": {
+      "file_bytes": 16044,
+      "file_sha256": "6219a3953da196559a4900d1892ff80d0e244bb9b0ba03e078b9018d4d9b6c7e",
+      "pcm_sha256": "4a14a8cd974fb04dbc65f9aeeaf13c9050f1f960930756d005802adf0b8897bd",
+      "parameters": [
+        1,
+        2,
+        8000,
+        8000
+      ],
+      "duration_seconds": 1.0,
+      "file_bytes_equal_base": false,
+      "pcm_bytes_equal_base": false,
+      "parameters_equal_base": true,
+      "listening_review": "not performed",
+      "speech_equivalence": "not assessed"
+    },
+    "rate_label_changed": {
+      "file_bytes": 16044,
+      "file_sha256": "3bdf42e0d5bbcab1389d4b52da55f3ddcebb96183c68a71096811a36603b6da0",
+      "pcm_sha256": "124845c7a5c7510cde4c5763c181417ecdb46c8a5360c02aa6acb0e52e4d7149",
+      "parameters": [
+        1,
+        2,
+        16000,
+        8000
+      ],
+      "duration_seconds": 0.5,
+      "file_bytes_equal_base": false,
+      "pcm_bytes_equal_base": true,
+      "parameters_equal_base": false,
+      "listening_review": "not performed",
+      "speech_equivalence": "not assessed"
+    }
+  }
+}

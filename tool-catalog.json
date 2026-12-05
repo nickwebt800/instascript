@@ -2722,6 +2722,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Do Different Recording Checksums Mean Different Interview Audio?",
+      "url": "https://instascript.app/qualitative-recording-checksum",
+      "summary": "Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.",
+      "accepts": [
+        "synthetic WAV comparison exercise",
+        "manual comparison-scope worksheet"
+      ],
+      "limits": [
+        "not a recording comparison or deduplication service",
+        "no speech equivalence or listening review"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "recording checksum comparison"
+      ],
+      "path": "/qualitative-recording-checksum",
+      "label": "Recording Checksum Scope",
+      "html": "qualitative-recording-checksum.html",
+      "markdown": "qualitative-recording-checksum.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-05",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

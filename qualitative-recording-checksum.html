@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Different Recording Checksums Mean Different Interview Audio?</title><meta name="description" content="Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.">
+<link rel="canonical" href="https://instascript.app/qualitative-recording-checksum"><link rel="alternate" type="text/markdown" href="/qualitative-recording-checksum.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Do Different Recording Checksums Mean Different Interview Audio?"><meta property="og:description" content="Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings."><meta property="og:url" content="https://instascript.app/qualitative-recording-checksum"><meta property="og:image" content="https://instascript.app/assets/logo-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Do Different Recording Checksums Mean Different Interview Audio?"><meta name="twitter:description" content="Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=checksum-20261205"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Do Different Recording Checksums Mean Different Interview Audio?", "description": "Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.", "url": "https://instascript.app/qualitative-recording-checksum", "inLanguage": "en", "datePublished": "2026-12-05", "author": {"@type": "Organization", "name": "InstaScript"}}</script></head>
+<body class="research-guide checksum-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Do Different Recording Checksums Mean Different Interview Audio?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header>
+<main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>No. Different whole-file SHA-256 checksums establish that the supplied file bytes differ; they do not locate the difference or show that spoken words changed. For qualitative research transcription, record the artifact and comparison scope before deciding whether two recordings can share a transcript or source locator. Matching sample bytes also need their playback parameters.</p><p><a class="btn-primary research-download" download href="/data/qualitative-recording-checksum-worksheet.csv">Download comparison-scope worksheet (CSV)</a></p></section><section class="content-card"><p>This guide supplies synthetic non-speech WAV constructions and a blank comparison worksheet. No interview, participant, private transcript, human listening review or speech-recognition measurement is involved. InstaScript does not provide a recording-comparison service through this page.</p><h2>Our file comparison: a container change without a sample change</h2><p>HASH-R38 begins with 8,000 invented signed 16-bit values in one channel at 8,000 frames per second. The four-value pattern is zero, positive one thousand, negative one thousand, zero, repeated two thousand times. It is a numerical training signal, not speech or a recording of a person. Python writes these values into an in-memory PCM WAV file; no study-file path is accepted.</p><p>The base construction contains 16,044 bytes and has a declared duration of one second. Our exact-copy control has the same complete bytes, checksum, sample bytes and parameters. We compare the bytes directly as well as printing their digest. This control checks our construction; it does not authenticate an interview&#x27;s origin or establish who recorded it.</p><p>Next we insert a four-byte synthetic payload in a RIFF JUNK chunk before the data chunk and update the RIFF size. The new container contains 16,056 bytes. Its whole-file SHA-256 differs from the base. Python&#x27;s wave reader nevertheless returns identical PCM bytes, channel count, sample width, frame rate and frame count for these two supplied files. Their declared durations remain one second.</p><p>This is a concrete counterexample to interpreting every changed file checksum as changed audio samples. The extra container chunk accounts for the difference in this construction. We do not infer that any unexplained difference in a real recording is harmless metadata. Investigating a real pair requires its permitted files, their formats and a documented comparison; a digest alone does not identify the cause.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-recording-checksum/01-narrow.svg"><img src="/assets/research-recording-checksum/01-wide.svg" alt="Whole-file comparison and PCM comparison answer different questions" width="1200" height="680" loading="lazy"></picture><figcaption>Synthetic HASH-R38; no speech or listening review.</figcaption></figure><h2>Our controls: sample changes and playback interpretation</h2><p>The third variation changes the value at frame index four thousand from zero to two thousand. The complete file size and playback parameters remain the same, while both the whole-file digest and the PCM digest change. A size-only comparison would miss this change. The exercise does not measure audibility or ask whether any word changed: there are no words in the constructed signal.</p><p>The fourth variation writes the original sample values with a frame-rate label of 16,000 instead of 8,000. The PCM bytes match the base exactly, but the declared duration is now half a second. The rate is part of how those samples are interpreted. Equal frame bytes without equal parameters would therefore give an incomplete account of this pair. This is a header-label variation, not a resampling operation or an audio restoration technique.</p><p>These cases create four separate observations: exact file copy; changed container with equal PCM and parameters; changed sample with equal parameters; and equal samples with changed rate. They deliberately keep the cause inspectable. They are not a comprehensive WAV validator, a perceptual similarity algorithm or a detector of duplicate interviews. Other formats and decoders need their own investigation.</p><h2>Our worksheet: name the comparison before the decision</h2><p>Use a project-safe artifact reference and version for each side of a comparison. Record the algorithm and what bytes were supplied to it. A SHA-256 of an entire container and a SHA-256 of extracted sample bytes describe different inputs. Keep restricted filenames and storage locations inside the project&#x27;s approved environment rather than placing them in a public worksheet.</p><p>Keep fields for whole-file comparison, sample scope, parameter scope, listening review and relationship decision. Our blank row leaves all observations and decisions pending. If you run HASH-R38, you can record its reported synthetic observations in a separate practice record. Do not mark the listening field complete: no listening has occurred. A successful script run cannot establish that a real transcript belongs to either file.</p><p>Before reusing a transcript against a different artifact, establish the permitted source relationship and check the relevant timing and wording. Preserve the original source reference under the project&#x27;s actual retention arrangements. This worksheet neither authorizes deleting a source nor certifies a replacement. If the relationship remains unexplained, retain that unresolved state instead of treating an attractive filename, equal duration or checksum difference as a decision rule.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-recording-checksum/02-narrow.svg"><img src="/assets/research-recording-checksum/02-wide.svg" alt="Keep byte comparison, sample interpretation and source review separate" width="1200" height="680" loading="lazy"></picture><figcaption>Synthetic HASH-R38; no speech or listening review.</figcaption></figure><h2>Reproduce the observations</h2><p>Download the <a href="/data/qualitative-recording-checksum-reproduce.py">Python exercise</a> and <a href="/data/qualitative-recording-checksum-example.json">saved output</a>. Run the script with Python 3. It creates all five WAV byte strings in memory, uses standard-library wave and hashlib modules, reads no external file and makes no network request. Twenty assertions check the copy, chunk insertion, sizes, sample change, parameter change, durations and unperformed review states. Compare its printed JSON with the saved output.</p><p>The script reports declared PCM duration, not a stopwatch measurement. We did not test browser decoding, playback, MP3 or M4A conversion, recording-device behavior, speech identity, transcription accuracy or performance. The results apply to the embedded constructions and the declared parser scope. No hash is presented as proof of consent, authorship, anonymity or an independent listening check.</p><h2>Sources and related tasks</h2><p><a href="https://docs.python.org/3.13/library/wave.html">Python&#x27;s wave documentation</a> defines the PCM reader&#x27;s frame and parameter interfaces. <a href="https://docs.python.org/3.13/library/hashlib.html">Its hashlib documentation</a> explains digesting supplied bytes. These interfaces support the scope of our exercise; they do not validate research decisions. <a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti&#x27;s documentation guide</a> connects processing records to their sources. Our additional contribution is this reproducible container/sample counterexample and its pending-decision worksheet.</p><p>For two recordings with overlapping interview times, use the <a href="/qualitative-recording-overlap">recording-boundary guide</a>. For timestamps after a cut, use the <a href="/qualitative-edited-recording-timestamps">edited-recording guide</a>. Those tasks concern clock relationships. This page concerns the scope of a file comparison before a relationship has been established.</p><h2>InstaScript boundaries</h2><p><a href="/audio-to-text">Audio to Text</a> produces English drafts from browser-decodable local files up to 100 MB. MP3, WAV, M4A, OGG, MP4, MOV and WebM support depends on actual browser decoding. First use loads model resources; cached resources can still require initialization. This worksheet adds no checksum scanner, deduplication, waveform alignment or authenticated review history.</p><p>Local files and subtitle edits stay in the browser. Public Instagram lookup uses servers and possible fallback services. The separate YouTube tools retrieve existing caption tracks; successful queries may be cached for one hour. Read the <a href="/privacy">privacy explanation</a> for these route-specific boundaries. Use only the embedded synthetic values for this practice.</p></section></main>
+<footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a>
+<a href="/qualitative-recording-checksum">Recording Checksum Scope</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>
