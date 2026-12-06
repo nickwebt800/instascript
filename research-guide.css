@@ -99,3 +99,6 @@
 
 /* Recording comparison: keep first-screen scope and keyboard actions readable. */
 .checksum-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.checksum-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.checksum-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.checksum-guide .research-download:hover{background:#843329}.checksum-guide .research-figure{max-width:600px}.checksum-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+
+/* Scoring review: keep first-screen scope and keyboard actions readable. */
+.wer-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.wer-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.wer-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.wer-guide .research-download:hover{background:#843329}.wer-guide .research-figure{max-width:600px}.wer-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}

@@ -1,0 +1,2 @@
+reference_id,reference_version,hypothesis_id,hypothesis_version,token_rule,reference_tokens,minimum_edits,aggregation_scope,wer,meaning_review,listening_review,decision
+FICTIONAL-R,V1,FICTIONAL-H,V1,pending,pending,pending,pending,pending,pending,not_performed,pending

@@ -1,0 +1,74 @@
+{
+  "exercise": "SCORE-R39",
+  "scope": "Fictional text comparison, not recognition accuracy or human listening",
+  "token_rule": "case-sensitive whitespace split; punctuation retained unless explicit normalization control",
+  "assertions": 21,
+  "equal_score_rows": {
+    "delete_well": {
+      "reference": "well i did not enjoy the long journey home yesterday",
+      "hypothesis": "i did not enjoy the long journey home yesterday",
+      "reference_tokens": 10,
+      "minimum_edits": 1,
+      "wer_fraction": "1/10",
+      "wer_percent": 10.0
+    },
+    "delete_not": {
+      "reference": "well i did not enjoy the long journey home yesterday",
+      "hypothesis": "well i did enjoy the long journey home yesterday",
+      "reference_tokens": 10,
+      "minimum_edits": 1,
+      "wer_fraction": "1/10",
+      "wer_percent": 10.0
+    },
+    "exact": {
+      "reference": "well i did not enjoy the long journey home yesterday",
+      "hypothesis": "well i did not enjoy the long journey home yesterday",
+      "reference_tokens": 10,
+      "minimum_edits": 0,
+      "wer_fraction": "0",
+      "wer_percent": 0.0
+    }
+  },
+  "aggregation": {
+    "short": {
+      "reference": "i did not agree",
+      "hypothesis": "i did agree",
+      "reference_tokens": 4,
+      "minimum_edits": 1,
+      "wer_fraction": "1/4",
+      "wer_percent": 25.0
+    },
+    "long": {
+      "reference": "we discussed the route and the timetable before walking back to the station together after lunch",
+      "hypothesis": "we discussed the route and the timetable before walking back to the station together after lunch",
+      "reference_tokens": 16,
+      "minimum_edits": 0,
+      "wer_fraction": "0",
+      "wer_percent": 0.0
+    },
+    "pooled_fraction": "1/20",
+    "pooled_percent": 5.0,
+    "mean_fraction": "1/8",
+    "mean_percent": 12.5
+  },
+  "normalization": {
+    "raw": {
+      "reference": "We agreed.",
+      "hypothesis": "we agreed",
+      "reference_tokens": 2,
+      "minimum_edits": 2,
+      "wer_fraction": "1",
+      "wer_percent": 100.0
+    },
+    "normalized": {
+      "reference": "we agreed",
+      "hypothesis": "we agreed",
+      "reference_tokens": 2,
+      "minimum_edits": 0,
+      "wer_fraction": "0",
+      "wer_percent": 0.0
+    }
+  },
+  "listening_review": "not performed",
+  "research_approval": "not assessed"
+}

@@ -142,6 +142,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Clipped Recording Review](https://instascript.app/qualitative-clipped-recording-review) — Separate volume reduction from recovery of clipped samples. Reproduce a synthetic limiter exercise and document processing and wording reviews separately.
 - [Hidden Transcript Text Review](https://instascript.app/qualitative-transcript-hidden-text) — Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate.
 - [Recording Checksum Scope](https://instascript.app/qualitative-recording-checksum) — Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.
+- [Word Error Rate Review](https://instascript.app/qualitative-transcript-word-error-rate) — Reproduce equal-score and pooled-score counterexamples with fictional text before using word error rate to assess qualitative research transcription.
 
 ### YouTube tools
 

@@ -133,3 +133,11 @@ This addition does not change the QualCoder observations above or establish a so
 **Does a generated summary satisfy a transcript requirement?** Its presence alone does not. Inspect and retain the transcript artifact separately, then review it against the permitted source.
 
 **Was ChatGPT tested in this supplement?** No. Official documents were read on November 21, 2026. The three BEACON-G05 cards and their outputs are authored fiction; the Node checks test record consistency only.
+
+## Before using an accuracy score: retain its comparison rules
+
+An identical word error rate can conceal different missing words. The [word-error-rate practice](/qualitative-transcript-word-error-rate) compares authored equal-score candidates, pooled versus per-passage arithmetic and explicit preprocessing. It adds no recognition measurements or software ranking to the destination tests above.
+
+![Keep scoring rules and interpretation separate](/assets/research-word-error-rate/02-narrow.svg)
+
+Fictional SCORE-R39; no ASR or listening review.

@@ -2751,6 +2751,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Does Equal Word Error Rate Mean Equal Research Transcript Quality?",
+      "url": "https://instascript.app/qualitative-transcript-word-error-rate",
+      "summary": "Reproduce equal-score and pooled-score counterexamples with fictional text before using word error rate to assess qualitative research transcription.",
+      "accepts": [
+        "fictional text scoring exercise",
+        "manual scoring-review worksheet"
+      ],
+      "limits": [
+        "not a speech-recognition accuracy benchmark",
+        "no listening review or transcript approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "word error rate interpretation"
+      ],
+      "path": "/qualitative-transcript-word-error-rate",
+      "label": "Word Error Rate Review",
+      "html": "qualitative-transcript-word-error-rate.html",
+      "markdown": "qualitative-transcript-word-error-rate.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-06",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }
