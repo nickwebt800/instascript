@@ -1,0 +1,180 @@
+{
+  "exercise": "MERGE-R40",
+  "assertions": 18,
+  "scope": "Fictional text; not a Git implementation or listening test",
+  "base": {
+    "C01": "We waited by the board.",
+    "C02": "I left at six.",
+    "C03": "The door was open."
+  },
+  "left": {
+    "C01": "We waited by the noticeboard.",
+    "C02": "I left at six.",
+    "C03": "The door was open."
+  },
+  "right": {
+    "C01": "We waited by the board.",
+    "C02": "I left at seven.",
+    "C03": "The door was open."
+  },
+  "disjoint": [
+    {
+      "cue": "C01",
+      "base": "We waited by the board.",
+      "left": "We waited by the noticeboard.",
+      "right": "We waited by the board.",
+      "status": "left_only",
+      "candidate": "We waited by the noticeboard.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C02",
+      "base": "I left at six.",
+      "left": "I left at six.",
+      "right": "I left at seven.",
+      "status": "right_only",
+      "candidate": "I left at seven.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C03",
+      "base": "The door was open.",
+      "left": "The door was open.",
+      "right": "The door was open.",
+      "status": "unchanged",
+      "candidate": "The door was open.",
+      "listening": "not_performed",
+      "approval": "pending"
+    }
+  ],
+  "conflict": [
+    {
+      "cue": "C01",
+      "base": "We waited by the board.",
+      "left": "We waited by the noticeboard.",
+      "right": "We waited by the message board.",
+      "status": "conflict",
+      "candidate": null,
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C02",
+      "base": "I left at six.",
+      "left": "I left at six.",
+      "right": "I left at six.",
+      "status": "unchanged",
+      "candidate": "I left at six.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C03",
+      "base": "The door was open.",
+      "left": "The door was open.",
+      "right": "The door was open.",
+      "status": "unchanged",
+      "candidate": "The door was open.",
+      "listening": "not_performed",
+      "approval": "pending"
+    }
+  ],
+  "same_change": [
+    {
+      "cue": "C01",
+      "base": "We waited by the board.",
+      "left": "We waited by the noticeboard.",
+      "right": "We waited by the noticeboard.",
+      "status": "same_change",
+      "candidate": "We waited by the noticeboard.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C02",
+      "base": "I left at six.",
+      "left": "I left at six.",
+      "right": "I left at six.",
+      "status": "unchanged",
+      "candidate": "I left at six.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C03",
+      "base": "The door was open.",
+      "left": "The door was open.",
+      "right": "The door was open.",
+      "status": "unchanged",
+      "candidate": "The door was open.",
+      "listening": "not_performed",
+      "approval": "pending"
+    }
+  ],
+  "deletion": [
+    {
+      "cue": "C01",
+      "base": "We waited by the board.",
+      "left": "We waited by the board.",
+      "right": "We waited by the board.",
+      "status": "unchanged",
+      "candidate": "We waited by the board.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C02",
+      "base": "I left at six.",
+      "left": "I left at six.",
+      "right": "I left at six.",
+      "status": "unchanged",
+      "candidate": "I left at six.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C03",
+      "base": "The door was open.",
+      "left": "",
+      "right": "The door was open.",
+      "status": "left_only",
+      "candidate": "",
+      "listening": "not_performed",
+      "approval": "pending"
+    }
+  ],
+  "deletion_vs_edit": [
+    {
+      "cue": "C01",
+      "base": "We waited by the board.",
+      "left": "We waited by the board.",
+      "right": "We waited by the board.",
+      "status": "unchanged",
+      "candidate": "We waited by the board.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C02",
+      "base": "I left at six.",
+      "left": "I left at six.",
+      "right": "I left at six.",
+      "status": "unchanged",
+      "candidate": "I left at six.",
+      "listening": "not_performed",
+      "approval": "pending"
+    },
+    {
+      "cue": "C03",
+      "base": "The door was open.",
+      "left": "",
+      "right": "The door was closed.",
+      "status": "conflict",
+      "candidate": null,
+      "listening": "not_performed",
+      "approval": "pending"
+    }
+  ]
+}

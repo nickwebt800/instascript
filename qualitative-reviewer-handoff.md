@@ -73,3 +73,11 @@ Local files and same-origin editor transfers stay in the browser. Public Instagr
 Fictional timeline; no recording or listening.
 
 To distinguish checked passages from unreviewed recording intervals, use the [review scope exercise](/qualitative-review-scope).
+
+## Before handoff: preserve concurrent corrections
+
+Two returned transcript copies may each omit the other reviewer’s correction. The [concurrent-edit exercise](/qualitative-concurrent-transcript-edits) compares both with their shared base, retains conflicting proposals and leaves source review pending. It supplements this decision handoff without adding a shared editor.
+
+![Keep concurrent changes and approval separate](/assets/research-concurrent-edits/02-narrow.svg)
+
+Fictional MERGE-R40; no recording or listening review.

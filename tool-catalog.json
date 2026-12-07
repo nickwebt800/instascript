@@ -2780,6 +2780,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Concurrent Transcript Corrections: Keep Both Reviewers' Changes",
+      "url": "https://instascript.app/qualitative-concurrent-transcript-edits",
+      "summary": "Preserve concurrent corrections before replacing a qualitative research transcript. Reproduce lost edits and conflicts with a fictional three-way comparison.",
+      "accepts": [
+        "fictional three-way text comparison",
+        "manual concurrent-edit worksheet"
+      ],
+      "limits": [
+        "not a shared editor or automatic reconciliation service",
+        "no listening review or transcript approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "concurrent transcript corrections"
+      ],
+      "path": "/qualitative-concurrent-transcript-edits",
+      "label": "Concurrent Transcript Edits",
+      "html": "qualitative-concurrent-transcript-edits.html",
+      "markdown": "qualitative-concurrent-transcript-edits.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-07",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

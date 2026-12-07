@@ -143,6 +143,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Hidden Transcript Text Review](https://instascript.app/qualitative-transcript-hidden-text) — Check what remains in an HTML transcript after hiding text. Reproduce seven fictional file-content examples and keep disclosure review separate.
 - [Recording Checksum Scope](https://instascript.app/qualitative-recording-checksum) — Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.
 - [Word Error Rate Review](https://instascript.app/qualitative-transcript-word-error-rate) — Reproduce equal-score and pooled-score counterexamples with fictional text before using word error rate to assess qualitative research transcription.
+- [Concurrent Transcript Edits](https://instascript.app/qualitative-concurrent-transcript-edits) — Preserve concurrent corrections before replacing a qualitative research transcript. Reproduce lost edits and conflicts with a fictional three-way comparison.
 
 ### YouTube tools
 
