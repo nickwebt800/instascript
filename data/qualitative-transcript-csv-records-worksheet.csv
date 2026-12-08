@@ -1,0 +1,2 @@
+source_version,turn_reference,encoding,dialect,application_version,import_route,expected_records,observed_records,exact_field_check,saved_artifact_check,decision
+FICTIONAL-V1,T01,UTF-8,comma_doublequote_CRLF,not_tested,not_tested,3,pending,pending,pending,pending

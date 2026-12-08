@@ -2809,6 +2809,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can One Interview Answer Span Multiple CSV Lines?",
+      "url": "https://instascript.app/qualitative-transcript-csv-records",
+      "summary": "Keep multiline interview answers, commas and quotation marks in the correct CSV fields. Reproduce three fictional records and inspect a manual handoff worksheet.",
+      "accepts": [
+        "fictional CSV roundtrip exercise",
+        "manual CSV handoff worksheet"
+      ],
+      "limits": [
+        "no CSV importer or destination application test",
+        "no listening review or transcript approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "multiline transcript CSV"
+      ],
+      "path": "/qualitative-transcript-csv-records",
+      "label": "CSV Transcript Records",
+      "html": "qualitative-transcript-csv-records.html",
+      "markdown": "qualitative-transcript-csv-records.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-08",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

@@ -1,0 +1,2 @@
+# Keep the exercise's embedded CRLF field bytes intact in Git and releases.
+data/qualitative-transcript-csv-records-fixture.csv -text whitespace=cr-at-eol

@@ -1,0 +1,53 @@
+{
+  "fixture": "CELL-R41",
+  "assertions": 20,
+  "checks": [
+    "three logical data records",
+    "all fields roundtrip exactly",
+    "five physical lines including header",
+    "physical line count is not record count",
+    "embedded CRLF retained",
+    "embedded double quote retained",
+    "CSV escaping doubles embedded quotes",
+    "comma does not add a parsed field",
+    "naive splitting breaks field widths",
+    "naive splitting does not preserve records",
+    "empty final field retained",
+    "leading and trailing spaces retained",
+    "alternate quoting changes bytes",
+    "alternate quoting preserves values",
+    "flattening retains record count",
+    "flattening changes transcript text",
+    "trimming changes literal field",
+    "short row rejected",
+    "reordered header rejected",
+    "source rows not mutated"
+  ],
+  "logicalDataRecords": 3,
+  "physicalLinesIncludingHeader": 5,
+  "fieldCount": 4,
+  "parsedRows": [
+    [
+      "T01",
+      "P-A",
+      "I said \"wait, please.\"\r\nThen I left.",
+      "fictional"
+    ],
+    [
+      "T02",
+      "P-B",
+      "The gate stayed shut.",
+      "fictional"
+    ],
+    [
+      "T03",
+      "P-A",
+      "  No, I did not.  ",
+      ""
+    ]
+  ],
+  "serializedCSV": "turn,speaker,text,note\r\nT01,P-A,\"I said \"\"wait, please.\"\"\r\nThen I left.\",fictional\r\nT02,P-B,The gate stayed shut.,fictional\r\nT03,P-A,\"  No, I did not.  \",\r\n",
+  "allQuotedSameValues": true,
+  "flattenedSameCountDifferentText": true,
+  "scope": "Authored strings and Python csv component only; no spreadsheet/QDA import, recording, ASR or listening review."
+}

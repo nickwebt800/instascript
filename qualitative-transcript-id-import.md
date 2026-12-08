@@ -57,3 +57,11 @@ The checks cover literal roundtrip preservation, two conversion collisions, exac
 ## Does InstaScript import research reference tables?
 
 No. This is a manual guide and a public fictional practice, not a new spreadsheet importer or project database. InstaScript's local-media speech workflow produces editable English drafts from browser-decodable files up to 100 MB. Initial use downloads model resources; cached resources can still require initialization. It does not assign persistent participant identities, validate research joins or manage project versions. Local files and edits remain in the browser. Instagram URL fetching involves servers; YouTube tools read existing captions and successful queries may be cached for one hour. See the [privacy policy](/privacy).
+
+## Check field boundaries before identifier types
+
+Before checking reference types, confirm that each complete answer remains in its intended field. The [multiline CSV exercise](/qualitative-transcript-csv-records) shows why three invented turns can occupy five physical lines including the header, and why row count alone can miss changed wording. It adds no spreadsheet importer.
+
+![Preserve complete answer fields](/assets/research-csv-records/02-narrow.svg)
+
+Fictional CELL-R41; no recording or application import.

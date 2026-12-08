@@ -144,6 +144,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Recording Checksum Scope](https://instascript.app/qualitative-recording-checksum) — Compare whole-file checksums, PCM frames and playback parameters with a synthetic WAV exercise before drawing conclusions about interview recordings.
 - [Word Error Rate Review](https://instascript.app/qualitative-transcript-word-error-rate) — Reproduce equal-score and pooled-score counterexamples with fictional text before using word error rate to assess qualitative research transcription.
 - [Concurrent Transcript Edits](https://instascript.app/qualitative-concurrent-transcript-edits) — Preserve concurrent corrections before replacing a qualitative research transcript. Reproduce lost edits and conflicts with a fictional three-way comparison.
+- [CSV Transcript Records](https://instascript.app/qualitative-transcript-csv-records) — Keep multiline interview answers, commas and quotation marks in the correct CSV fields. Reproduce three fictional records and inspect a manual handoff worksheet.
 
 ### YouTube tools
 

@@ -108,3 +108,9 @@
 
 /* Existing reviewer handoff: larger reading text and darker download contrast. */
 .handoff-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.handoff-guide .research-download{background:#a53b2c;color:#fff}.handoff-guide .research-download:hover{background:#843329}
+
+/* CSV record boundaries: keep first-screen scope and keyboard actions readable. */
+.csv-records-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.csv-records-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.csv-records-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.csv-records-guide .research-download:hover{background:#843329}.csv-records-guide .research-figure{max-width:600px}.csv-records-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+
+/* Keep the CSV answer and worksheet visible without an oversized phone heading. */
+@media(max-width:600px){.csv-records-guide .page-h1{font-size:1.5rem;line-height:1.25}.csv-records-guide .tool-card p{font-size:1rem;line-height:1.65}}
