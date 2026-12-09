@@ -75,3 +75,11 @@ A changed whole-file digest does not identify changed audio samples. The [record
 ![Keep byte comparison and source review separate](/assets/research-recording-checksum/02-narrow.svg)
 
 Synthetic HASH-R38; no speech or listening review.
+
+## A starting offset does not check clock rate
+
+The fixed offsets above assume unchanged-speed segments. A matching start cannot establish equal clock rates. The [clock-drift exercise](/qualitative-recording-clock-drift) adds a fictional rate term and a held-out midpoint that can fail despite two fitted endpoints. It performs no audio synchronization.
+
+![Check an independent clock point](/assets/research-clock-drift/02-narrow.svg)
+
+Fictional DRIFT-R42; no audio or listening review.

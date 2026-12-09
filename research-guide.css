@@ -114,3 +114,8 @@
 
 /* Keep the CSV answer and worksheet visible without an oversized phone heading. */
 @media(max-width:600px){.csv-records-guide .page-h1{font-size:1.5rem;line-height:1.25}.csv-records-guide .tool-card p{font-size:1rem;line-height:1.65}}
+
+/* Recording clock checks: keep first-screen scope and keyboard actions readable. */
+.clock-drift-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.clock-drift-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.clock-drift-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.clock-drift-guide .research-download:hover{background:#843329}.clock-drift-guide .research-figure{max-width:600px}.clock-drift-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+@media(max-width:600px){.clock-drift-guide .page-h1{font-size:1.5rem;line-height:1.25}.clock-drift-guide .tool-card p{font-size:1rem;line-height:1.65}}
+.seam-guide .research-download{white-space:normal;overflow-wrap:anywhere}

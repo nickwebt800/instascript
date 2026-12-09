@@ -1,0 +1,33 @@
+{
+  "fixture": "DRIFT-R42",
+  "scope": "Fictional exact rational arithmetic; no audio or synchronization measurement",
+  "assertions": 20,
+  "checks": [
+    "declared scale",
+    "declared intercept",
+    "first anchor fits",
+    "last anchor fits",
+    "offset fits first point",
+    "offset misses last point",
+    "independent linear midpoint",
+    "midpoint offset error",
+    "mapped interval start",
+    "mapped interval end",
+    "interval scales",
+    "held out bend residual",
+    "declared tolerance rejects bend",
+    "endpoint fits do not validate middle",
+    "duplicate local anchor",
+    "reversed local anchors",
+    "nonpositive scale",
+    "negative local coordinate",
+    "no extrapolation",
+    "different version unresolved"
+  ],
+  "scale": "5001/5000",
+  "intercept": "5",
+  "offsetEndErrorSeconds": "0.72",
+  "heldOutResidualSeconds": "0.24",
+  "declaredToleranceSeconds": "0.05",
+  "audioReviewed": false
+}

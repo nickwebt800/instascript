@@ -2838,6 +2838,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can Interview Timestamps Drift After the Start Is Aligned?",
+      "url": "https://instascript.app/qualitative-recording-clock-drift",
+      "summary": "Check starting offset, clock-rate differences and an independent checkpoint before mapping interview transcript timestamps. Reproduce fictional arithmetic and use a review worksheet.",
+      "accepts": [
+        "fictional clock-map arithmetic",
+        "manual clock review worksheet"
+      ],
+      "limits": [
+        "no drift detection or audio alignment service",
+        "no listening review or transcript approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "recording clock drift"
+      ],
+      "path": "/qualitative-recording-clock-drift",
+      "label": "Recording Clock Drift",
+      "html": "qualitative-recording-clock-drift.html",
+      "markdown": "qualitative-recording-clock-drift.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-09",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }
