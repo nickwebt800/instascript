@@ -2867,6 +2867,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can a Transcript Open Successfully with the Wrong Characters?",
+      "url": "https://instascript.app/qualitative-transcript-encoding",
+      "summary": "A successful text decode can still change transcript characters. Reproduce a fictional encoding counterexample and use a worksheet to review source bytes and saved copies.",
+      "accepts": [
+        "fictional codec component checks",
+        "manual encoding review worksheet"
+      ],
+      "limits": [
+        "no encoding detection or repair service",
+        "no listening review or transcript approval"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "transcript character encoding"
+      ],
+      "path": "/qualitative-transcript-encoding",
+      "label": "Transcript Encoding Review",
+      "html": "qualitative-transcript-encoding.html",
+      "markdown": "qualitative-transcript-encoding.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-10",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

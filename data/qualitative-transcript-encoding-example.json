@@ -1,0 +1,36 @@
+{
+  "fixture": "BYTE-R43",
+  "scope": "Authored text and codec component checks only; no transcript approval or encoding detector",
+  "assertions": 20,
+  "checks": [
+    "declared UTF8 returns original",
+    "wrong strict codec completes with changed text",
+    "UTF8 accent bytes explicit",
+    "wrong character pair explicit",
+    "wrong text has no replacement marker",
+    "wrong codec roundtrip restores same bytes",
+    "saving wrong text as UTF8 changes bytes",
+    "valid UTF8 can retain wrong characters",
+    "UTF8 save alone does not recover source",
+    "reverse exact known path recovers fixture",
+    "ASCII control fits both codecs",
+    "FF strict rejects",
+    "FE strict rejects",
+    "different invalid bytes are distinct",
+    "replace maps distinct inputs to same string",
+    "replace inserts marker",
+    "resaving replacement does not restore bytes",
+    "ignore drops invalid byte",
+    "ignore also collapses distinct inputs",
+    "all authored labels preserved in wrong decode"
+  ],
+  "source": "P-A: The caf\u00e9 closed.",
+  "utf8_hex": "502d413a2054686520636166c3a920636c6f7365642e",
+  "wrong_codec": "P-A: The caf\u00c3\u00a9 closed.",
+  "wrong_utf8_hex": "502d413a2054686520636166c383c2a920636c6f7365642e",
+  "replacement": "P-C: \ufffd end.",
+  "invalid_hex": [
+    "502d433a20ff20656e642e",
+    "502d433a20fe20656e642e"
+  ]
+}

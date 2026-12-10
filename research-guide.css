@@ -119,3 +119,8 @@
 .clock-drift-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.clock-drift-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.clock-drift-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.clock-drift-guide .research-download:hover{background:#843329}.clock-drift-guide .research-figure{max-width:600px}.clock-drift-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
 @media(max-width:600px){.clock-drift-guide .page-h1{font-size:1.5rem;line-height:1.25}.clock-drift-guide .tool-card p{font-size:1rem;line-height:1.65}}
 .seam-guide .research-download{white-space:normal;overflow-wrap:anywhere}
+
+/* Transcript character checks: readable prose and keyboard actions. */
+.encoding-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.encoding-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.encoding-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.encoding-guide .research-download:hover{background:#843329}.encoding-guide .research-figure{max-width:600px}.encoding-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
+@media(max-width:600px){.encoding-guide .page-h1{font-size:1.5rem;line-height:1.25}.encoding-guide .tool-card p{font-size:1rem;line-height:1.65}}
+.encoding-guide .content-card a{text-decoration:underline;text-underline-offset:.18em}.encoding-guide .tool-card{border-left-width:4px}

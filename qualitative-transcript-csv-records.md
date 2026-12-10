@@ -63,3 +63,11 @@ Download the [Python runner](/data/qualitative-transcript-csv-records-reproduce.
 [Audio to Text](/audio-to-text) creates editable English drafts from browser-decodable local media up to 100 MB. Actual decoding determines support for MP3, WAV, M4A, OGG, MP4, MOV and WebM. First use loads language-check and English-recognition resources; cached model resources can still require initialization. This article provides manual practice downloads and no CSV import, spreadsheet export or project-history service.
 
 Local files and subtitle edits stay in the browser. Public Instagram URL fetching involves servers and possible fallback services. YouTube tools read existing captions, and successful queries may be cached for one hour. See the [privacy policy](/privacy). Keep private interview material within the storage and access arrangements approved for your project.
+
+## Check characters before parsing fields
+
+A CSV reader checks field structure after bytes have become text. A successful decode can still produce different characters. The [encoding exercise](/qualitative-transcript-encoding) demonstrates a strict-codec misreading and replacement collisions with authored text; it adds no automatic repair service.
+
+![Retain bytes and compare characters](/assets/research-encoding/02-narrow.svg)
+
+Fictional BYTE-R43; no interview or application trial.
