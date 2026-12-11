@@ -1,0 +1,67 @@
+{
+  "exercise": "ORDER-R45",
+  "assertions": 20,
+  "dependencies": {
+    "reportlab": "4.4.9",
+    "pypdf": "6.21.4"
+  },
+  "intendedTopToBottom": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "plainOrders": [
+    [
+      "T01",
+      "T02",
+      "T03",
+      "T04"
+    ],
+    [
+      "T03",
+      "T01",
+      "T04",
+      "T02"
+    ]
+  ],
+  "layoutOrders": [
+    [
+      "T01",
+      "T02",
+      "T03",
+      "T04"
+    ],
+    [
+      "T01",
+      "T02",
+      "T03",
+      "T04"
+    ]
+  ],
+  "turnCounts": [
+    4,
+    4
+  ],
+  "plainTexts": [
+    "One visible order, two stored orders\nORDER-R45 | Fictional practice only | Read numbered turns top to bottom\nT01\nI: Where did you wait?\nT02\nP: By the west door.\nT03\nI: What happened next?\nT04\nP: We moved to the courtyard.\nNo interview, audio, identity verification or listening review was used.\nThe two files deliberately place text in different content-stream sequences.\nThis untagged fixture is not an accessible-document certification or repair tool.\n",
+    "One visible order, two stored orders\nORDER-R45 | Fictional practice only | Read numbered turns top to bottom\nT03\nI: What happened next?\nT01\nI: Where did you wait?\nT04\nP: We moved to the courtyard.\nT02\nP: By the west door.\nNo interview, audio, identity verification or listening review was used.\nThe two files deliberately place text in different content-stream sequences.\nThis untagged fixture is not an accessible-document certification or repair tool.\n"
+  ],
+  "layoutTexts": [
+    "One visible order, two stored orders\n\nORDER-R45 | Fictional practice only | Read numbered turns top to bottom\n\n\n\n   T01         I: Where did you wait?\n\n\n\n\n\n   T02         P: By the west door.\n\n\n\n\n\n   T03         I: What happened next?\n\n\n\n\n\n   T04         P: We moved to the courtyard.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo interview, audio, identity verification or listening review was used.\nThe two files deliberately place text in different content-stream sequences.\nThis untagged fixture is not an accessible-document certification or repair tool.",
+    "One visible order, two stored orders\n\nORDER-R45 | Fictional practice only | Read numbered turns top to bottom\n\n\n\n   T01         I: Where did you wait?\n\n\n\n\n\n   T02         P: By the west door.\n\n\n\n\n\n   T03         I: What happened next?\n\n\n\n\n\n   T04         P: We moved to the courtyard.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNo interview, audio, identity verification or listening review was used.\nThe two files deliberately place text in different content-stream sequences.\nThis untagged fixture is not an accessible-document certification or repair tool."
+  ],
+  "files": [
+    {
+      "path": "qualitative-pdf-reading-order-control.pdf",
+      "sha256": "961bf8dd98aba7d826fead0d04c5f38fdf6ebd1098566039f7301aa6eb941580",
+      "bytes": 2811
+    },
+    {
+      "path": "qualitative-pdf-reading-order-permuted.pdf",
+      "sha256": "6d33a5d265a69ff5d35376abfd34d0209a9ae9e7b06b0e3a07dcc4a6be1f4bd7",
+      "bytes": 2811
+    }
+  ],
+  "limits": "Untagged authored one-page PDFs; actual parser modes only. No clipboard, screen reader, OCR, QDA import, speech or accessibility certification."
+}

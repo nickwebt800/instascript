@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can PDF Text Extraction Change an Interview's Turn Order?</title><meta name="description" content="Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet.">
+<link rel="canonical" href="https://instascript.app/qualitative-pdf-reading-order"><link rel="alternate" type="text/markdown" href="/qualitative-pdf-reading-order.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Can PDF Text Extraction Change an Interview's Turn Order?"><meta property="og:description" content="Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet."><meta property="og:url" content="https://instascript.app/qualitative-pdf-reading-order"><meta property="og:image" content="https://instascript.app/assets/logo-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can PDF Text Extraction Change an Interview's Turn Order?"><meta name="twitter:description" content="Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=pdf-order-20261211"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can PDF Text Extraction Change an Interview's Turn Order?", "description": "Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet.", "url": "https://instascript.app/qualitative-pdf-reading-order", "inLanguage": "en", "datePublished": "2026-12-11", "author": {"@type": "Organization", "name": "InstaScript"}}</script></head>
+<body class="research-guide pdf-order-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Can PDF Text Extraction Change an Interview's Turn Order?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header>
+<main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>Yes. A PDF can look correctly ordered while a text extractor returns its turns in another sequence. Keep the original file and compare the extracted passage order with the intended reading order before coding or quoting. Counting the same words or turns does not establish that their relationships survived.</p><p><a class="btn-primary research-download" download href="/data/qualitative-pdf-reading-order-worksheet.csv">Download PDF review worksheet</a></p></section><section class="content-card"><p>This qualitative research transcription companion supplies two fictional PDFs, actual extraction results and a manual review worksheet. It adds no PDF importer, OCR service or repair feature to InstaScript. No interview recording, participant material or listening review was used.</p><h2>What an attractive page cannot establish</h2><p>A page&#x27;s visible arrangement and an extractor&#x27;s returned text are different outputs. The locations where text is painted need not match the sequence in which an extraction route returns it. A successful export therefore needs a content check as well as a layout check. This matters when a research answer becomes separated from its preceding question.</p><p><a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti&#x27;s documentation guide</a> already covers recording transformations and preparation history. Its <a href="https://atlastihelp.helpscoutdocs.com/article/731-how-to-use-ai-summaries-in-atlas-ti">summary guidance</a> also warns that computers may misinterpret PDF text structure. Our contribution is a small reproducible example of order loss, not a claim that the general warning is missing.</p><h2>Our fictional page: four numbered turns</h2><p>ORDER-R45 contains four authored lines. T01 asks where somebody waited. T02 places the wait by the west door. T03 asks what happened next. T04 describes moving to the courtyard. The I and P tags are fictional roles supplied by the author. No voice, identity or spoken wording was verified.</p><p>Both practice files place these numbered turns in one vertical column, with T01 at the top and T04 at the bottom. The instructions explicitly request top-to-bottom reading. The question-and-answer relationships are deliberately simple so a reviewer can inspect the complete sequence without guessing how to navigate a complicated layout.</p><p>The control PDF draws its turn blocks in the order T01, T02, T03, T04. The second PDF draws the same blocks at the same coordinates, but issues them in the sequence T03, T01, T04, T02. The blocks do not overlap. Their visible locations, text and styling are unchanged. This is a deliberately constructed content-stream difference, not a damaged file or a reported failure in a research application.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-pdf-order/01-narrow.svg"><img src="/assets/research-pdf-order/01-wide.svg" alt="The same visible numbered page can yield different extracted sequences" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional ORDER-R45; actual PDF extraction, no speech review.</figcaption></figure><h2>Our actual extraction and rendering results</h2><p>We generated both one-page files with ReportLab 4.4.9 and read them with pypdf 6.21.4. The default extraction returned T01, T02, T03, T04 for the control. For the second file, it returned T03, T01, T04, T02. All four complete authored utterances remained in both returned strings, and every turn identifier occurred once.</p><p>That preservation is an important control. The failure is not an empty extraction or a missing answer. It is a change in relationships. In the returned second sequence, the next-event question precedes the location question, while the courtyard response precedes the west-door response. An analyst who treated adjacency as evidence of the original dialogue would be using a different sequence.</p><p>Counting four turns in each output passes. Comparing the collection of turn identifiers also passes. Neither comparison checks their order. Comparing the complete ordered identifier list with the declared reading sequence catches the change. The fixture&#x27;s explicit identifiers make that check easy; many real transcripts will need a different approved reference and direct review.</p><p>We separately rendered both complete pages with the same Poppler renderer at the same size. The resulting PNG file hashes matched exactly, and both pages were visually inspected. The PDF file hashes differ. This establishes identical rendered output under that particular renderer and configuration, alongside different default extraction results. It does not establish pixel equality in every PDF viewer or equivalence of every property in the two files.</p><h2>Our second route: a scoped layout-mode control</h2><p>Calling pypdf with extraction_mode set to layout returned T01, T02, T03, T04 for both files. In this authored single-column fixture, that route retained the intended order. It is a positive control for these files and this installed version, not a universal repair method or a comparison of research products.</p><p>Do not convert that result into a rule that sorting text by page coordinates always reconstructs dialogue. Multi-column pages, side notes, rotated text and other structures require their own checks. Our PDFs have no structural tag tree and no form annotations. We did not test tagged-document reading order, accessibility tools or any screen reader.</p><p>The two routes also demonstrate why a changed extraction setting belongs in a handoff record. A colleague needs to know which output was actually reviewed. Retain the exact source version, extraction tool and version, mode, output artifact and order-check result. A familiar filename or an attractive preview cannot substitute for that record.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-pdf-order/02-narrow.svg"><img src="/assets/research-pdf-order/02-wide.svg" alt="Compare ordered passages, not only the amount of extracted text" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional ORDER-R45; actual PDF extraction, no speech review.</figcaption></figure><h2>Our manual worksheet: check the receiving route</h2><p>The worksheet separates source version, PDF page, intended passage sequence, extractor and version, mode, observed sequence, receiving application, saved-copy check and decision. Leave an untested receiving application pending. Do not label an entire transcript reviewed because the first four turns or a selected page happened to match.</p><p>For permitted practice material, inspect the page and compare the actual extracted question-and-answer sequence. If you import that text elsewhere, inspect the destination as well. If a saved artifact is part of the handoff, reopen it and check again. Record the extent of the review and any unresolved regions. These receiving-application and save/reopen trials were not executed for this article.</p><p>If order differs, return to the retained source and investigate the real conversion route. Keep any proposed reordered copy separate and review the proposed relationships. The declared T01-to-T04 order belongs to this teaching fixture; a script cannot establish the conversational sequence of an unknown research document by inventing numbered turns.</p><h2>Reproduce the twenty checks</h2><p>Download the <a href="/data/qualitative-pdf-reading-order-reproduce.py">Python runner</a>, <a href="/data/qualitative-pdf-reading-order-example.json">saved JSON results</a>, <a href="/data/qualitative-pdf-reading-order-control.pdf">control PDF</a>, <a href="/data/qualitative-pdf-reading-order-permuted.pdf">permuted PDF</a> and <a href="/data/qualitative-pdf-reading-order-worksheet.csv">worksheet</a>. The runner creates two fixed-name fictional PDFs in its selected output directory. It accepts no study-file input and makes no network request. Its documented dependencies are ReportLab and pypdf; the recorded versions appear in the JSON.</p><p>Twenty assertions check the extracted sequences, retained utterances, counts, layout-mode control, one-page structure and repeatable fixture construction. Rendering equality was checked separately and is recorded here; the public extraction runner does not render or certify accessibility. <a href="https://pypdf.readthedocs.io/en/stable/user/extract-text.html">pypdf&#x27;s extraction documentation</a> describes its modes. <a href="https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF3">W3C&#x27;s PDF reading-order technique</a> addresses logical structure in tagged PDFs; it does not validate our untagged fixture or turn this test into a conformance assessment.</p><h2>Related checks and InstaScript boundaries</h2><p>The <a href="/qualitative-transcript-topic-order">topic-order guide</a> preserves source relationships when an analyst deliberately rearranges material. This exercise instead detects an extraction route that changes a displayed sequence. The <a href="/qualitative-transcript-hidden-text">HTML hidden-text guide</a> addresses retained content in an HTML handoff, and the <a href="/qualitative-plain-text-handoff">plain-text handoff guide</a> explains which context an export can lose. These are separate checks.</p><p><a href="/audio-to-text">Audio to Text</a> creates editable English drafts from browser-decodable local media up to 100 MB. Browser decoding determines actual support for MP3, WAV, M4A, OGG, MP4, MOV and WebM. First use loads language-check and English-recognition resources; cached resources can still require initialization. InstaScript does not accept a research PDF as a transcription input through this guide.</p><p>Local files and subtitle edits remain in the browser. Public Instagram URL fetching involves servers and possible fallback services. YouTube tools retrieve existing captions; successful queries may be cached for one hour. See the <a href="/privacy">privacy policy</a>. This component experiment measures neither speech accuracy nor transcription speed.</p></section></main>
+<footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a>
+<a href="/qualitative-recording-checksum">Recording Checksum Scope</a>
+<a href="/qualitative-transcript-word-error-rate">Word Error Rate Review</a>
+<a href="/qualitative-concurrent-transcript-edits">Concurrent Transcript Edits</a>
+<a href="/qualitative-transcript-csv-records">CSV Transcript Records</a>
+<a href="/qualitative-recording-clock-drift">Recording Clock Drift</a>
+<a href="/qualitative-transcript-encoding">Transcript Encoding Review</a>
+<a href="/qualitative-pdf-reading-order">PDF Transcript Reading Order</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>

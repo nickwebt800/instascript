@@ -147,6 +147,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [CSV Transcript Records](https://instascript.app/qualitative-transcript-csv-records) — Keep multiline interview answers, commas and quotation marks in the correct CSV fields. Reproduce three fictional records and inspect a manual handoff worksheet.
 - [Recording Clock Drift](https://instascript.app/qualitative-recording-clock-drift) — Check starting offset, clock-rate differences and an independent checkpoint before mapping interview transcript timestamps. Reproduce fictional arithmetic and use a review worksheet.
 - [Transcript Encoding Review](https://instascript.app/qualitative-transcript-encoding) — A successful text decode can still change transcript characters. Reproduce a fictional encoding counterexample and use a worksheet to review source bytes and saved copies.
+- [PDF Transcript Reading Order](https://instascript.app/qualitative-pdf-reading-order) — Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet.
 
 ### YouTube tools
 

@@ -71,3 +71,11 @@ A separately saved topic view does not update merely because its source transcri
 ![Keep known descendants and unknown destinations separate](/assets/research-derived-copies/02-narrow.svg)
 
 Original fictional COPY-R29; no recording or deletion.
+
+## Check order before building a topic view
+
+Before deliberately rearranging a transcript, check the order delivered by its import route. The [PDF reading-order exercise](/qualitative-pdf-reading-order) supplies two fictional PDFs with identical rendered pages and different default extracted sequences. It adds no PDF importer or automatic repair service.
+
+![Check the extracted sequence before rearranging it](/assets/research-pdf-order/02-narrow.svg)
+
+Fictional ORDER-R45; actual PDF extraction, no speech review.

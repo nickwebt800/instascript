@@ -2896,6 +2896,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can PDF Text Extraction Change an Interview's Turn Order?",
+      "url": "https://instascript.app/qualitative-pdf-reading-order",
+      "summary": "Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet.",
+      "accepts": [
+        "fictional PDF extraction practice",
+        "manual reading order worksheet"
+      ],
+      "limits": [
+        "no PDF transcription input or OCR service",
+        "no accessibility certification or speech review"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "PDF transcript reading order"
+      ],
+      "path": "/qualitative-pdf-reading-order",
+      "label": "PDF Transcript Reading Order",
+      "html": "qualitative-pdf-reading-order.html",
+      "markdown": "qualitative-pdf-reading-order.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-11",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

@@ -1,2 +1,5 @@
 # Keep the exercise's embedded CRLF field bytes intact in Git and releases.
 data/qualitative-transcript-csv-records-fixture.csv -text whitespace=cr-at-eol
+
+# Preserve the authored PDF fixtures as binary bytes, including xref spacing.
+data/qualitative-pdf-reading-order-*.pdf binary

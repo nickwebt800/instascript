@@ -124,3 +124,7 @@
 .encoding-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.encoding-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.encoding-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.encoding-guide .research-download:hover{background:#843329}.encoding-guide .research-figure{max-width:600px}.encoding-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}
 @media(max-width:600px){.encoding-guide .page-h1{font-size:1.5rem;line-height:1.25}.encoding-guide .tool-card p{font-size:1rem;line-height:1.65}}
 .encoding-guide .content-card a{text-decoration:underline;text-underline-offset:.18em}.encoding-guide .tool-card{border-left-width:4px}
+
+/* PDF order guide: readable prose, wrapping downloads, explicit link focus. */
+.pdf-order-guide .page-nav{flex-wrap:wrap;white-space:normal;overflow:visible}.pdf-order-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.pdf-order-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.pdf-order-guide .research-download:hover{background:#843329}.pdf-order-guide .research-figure{max-width:600px}.pdf-order-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}.pdf-order-guide .content-card a{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:600px){.pdf-order-guide .page-h1{font-size:1.5rem;line-height:1.25}.pdf-order-guide .tool-card p{font-size:1rem;line-height:1.65}}
