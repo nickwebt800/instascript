@@ -1,0 +1,16 @@
+LITERAL-R46 | Manual transcript handoff review
+Labels only. Keep completed research records in approved storage.
+
+Source version: [pending]
+Turn reference: [pending]
+Exact expected characters: [pending]
+Application and version: [pending]
+Entry or import route: [pending]
+Declared text setting: [pending]
+Observed stored type and evidence: [pending]
+Observed complete value: [pending]
+Saved artifact reference: [pending]
+Reopened copy result: [pending]
+Untested steps: [pending]
+Transformation record: [pending]
+Decision: [pending]

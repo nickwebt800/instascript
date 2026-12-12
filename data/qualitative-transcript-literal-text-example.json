@@ -1,0 +1,146 @@
+{
+  "fixture": "LITERAL-R46",
+  "scope": "Authored observations and policy only; no formula evaluation or spreadsheet trial",
+  "source": {
+    "turn": "T01",
+    "version": "V1",
+    "text": "=1+1"
+  },
+  "observations": {
+    "literal": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "text",
+      "stored_text": "=1+1",
+      "reopened": true
+    },
+    "formula_with_same_characters": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "formula",
+      "stored_text": "=1+1",
+      "reopened": true
+    },
+    "result_only": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "number",
+      "stored_text": "2",
+      "reopened": true
+    },
+    "display_matches_but_type_unknown": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": null,
+      "stored_text": "=1+1",
+      "reopened": true
+    },
+    "literal_prefix_added": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "text",
+      "stored_text": "'=1+1",
+      "reopened": true
+    },
+    "first_view_only": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "text",
+      "stored_text": "=1+1",
+      "reopened": false
+    },
+    "wrong_turn": {
+      "turn": "T02",
+      "version": "V1",
+      "stored_type": "text",
+      "stored_text": "=1+1",
+      "reopened": true
+    },
+    "wrong_version": {
+      "turn": "T01",
+      "version": "V2",
+      "stored_type": "text",
+      "stored_text": "=1+1",
+      "reopened": true
+    },
+    "missing_stored_text": {
+      "turn": "T01",
+      "version": "V1",
+      "stored_type": "text",
+      "reopened": true
+    }
+  },
+  "decisions": {
+    "literal": {
+      "decision": "accept fixture handoff",
+      "reasons": []
+    },
+    "formula_with_same_characters": {
+      "decision": "hold",
+      "reasons": [
+        "literal text not established"
+      ]
+    },
+    "result_only": {
+      "decision": "hold",
+      "reasons": [
+        "literal text not established",
+        "wording mismatch"
+      ]
+    },
+    "display_matches_but_type_unknown": {
+      "decision": "hold",
+      "reasons": [
+        "literal text not established"
+      ]
+    },
+    "literal_prefix_added": {
+      "decision": "hold",
+      "reasons": [
+        "wording mismatch"
+      ]
+    },
+    "first_view_only": {
+      "decision": "hold",
+      "reasons": [
+        "saved copy not checked"
+      ]
+    },
+    "wrong_turn": {
+      "decision": "hold",
+      "reasons": [
+        "turn mismatch"
+      ]
+    },
+    "wrong_version": {
+      "decision": "hold",
+      "reasons": [
+        "version mismatch"
+      ]
+    },
+    "missing_stored_text": {
+      "decision": "hold",
+      "reasons": [
+        "wording mismatch"
+      ]
+    }
+  },
+  "checks": [
+    "literal text and checked saved copy accepted",
+    "formula_with_same_characters held",
+    "result_only held",
+    "display_matches_but_type_unknown held",
+    "literal_prefix_added held",
+    "first_view_only held",
+    "wrong_turn held",
+    "wrong_version held",
+    "missing_stored_text held",
+    "same characters do not establish text type",
+    "a prefix changes literal source characters",
+    "review does not modify observations",
+    "unknown observation stays held",
+    "missing reopen evidence stays held",
+    "JSON literal roundtrip preserves the equals sign"
+  ],
+  "assertions": 15
+}

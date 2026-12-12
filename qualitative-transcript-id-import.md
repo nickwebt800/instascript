@@ -65,3 +65,11 @@ Before checking reference types, confirm that each complete answer remains in it
 ![Preserve complete answer fields](/assets/research-csv-records/02-narrow.svg)
 
 Fictional CELL-R41; no recording or application import.
+
+## Check the passage type as well as its reference
+
+An intact reference does not establish that the associated passage remains literal text. The [literal-text handoff practice](/qualitative-transcript-literal-text) separates source characters, destination type and saved-copy evidence using fictional observations. It adds no spreadsheet importer or formula sanitizer.
+
+![Check the stored passage as well as its reference](/assets/research-literal-text/02-narrow.svg)
+
+Fictional LITERAL-R46; no application import or formula execution.

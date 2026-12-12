@@ -2925,6 +2925,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can a Transcript Passage Become a Spreadsheet Formula?",
+      "url": "https://instascript.app/qualitative-transcript-literal-text",
+      "summary": "Keep transcript passages as literal text during spreadsheet handoffs. Original fictional review decisions, reproducible policy checks and a manual worksheet.",
+      "accepts": [
+        "manual literal-text review worksheet",
+        "fictional handoff decisions"
+      ],
+      "limits": [
+        "no spreadsheet importer or formula sanitizer",
+        "no application import or formula execution measurement"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "transcript spreadsheet formula"
+      ],
+      "path": "/qualitative-transcript-literal-text",
+      "label": "Literal Transcript Text Review",
+      "html": "qualitative-transcript-literal-text.html",
+      "markdown": "qualitative-transcript-literal-text.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-12",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }
