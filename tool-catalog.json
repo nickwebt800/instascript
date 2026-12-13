@@ -2954,6 +2954,35 @@
         "changefreq": "monthly",
         "priority": "0.6"
       }
+    },
+    {
+      "title": "Can Unicode Normalization Move a Coded Transcript Quote?",
+      "url": "https://instascript.app/qualitative-transcript-normalization",
+      "summary": "Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.",
+      "accepts": [
+        "manual quotation-position worksheet",
+        "fictional Unicode string practice"
+      ],
+      "limits": [
+        "no annotation importer or code migration",
+        "no QDA application or listening test"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "Unicode transcript quote offsets"
+      ],
+      "path": "/qualitative-transcript-normalization",
+      "label": "Unicode Transcript Quote Positions",
+      "html": "qualitative-transcript-normalization.html",
+      "markdown": "qualitative-transcript-normalization.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-13",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
     }
   ]
 }

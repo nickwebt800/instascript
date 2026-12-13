@@ -1,0 +1,17 @@
+NORM-R47 | Manual quotation-position review
+Labels only; keep completed study records in approved storage.
+
+Retained source/version: [pending]
+Destination/version: [pending]
+Transformation/NFC or NFD: [pending]
+Runtime/Unicode database: [pending]
+Coordinate unit and end rule: [pending]
+Exact expected quote: [pending]
+Original span: [pending]
+All destination candidates: [pending]
+Observed selection: [pending]
+Context inspected: [pending]
+Saved/reopened copy: [pending]
+Locator decision: [pending]
+Code decision: [pending]
+Untested steps: [pending]

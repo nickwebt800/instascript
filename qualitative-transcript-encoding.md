@@ -59,3 +59,11 @@ Download the [Python runner](/data/qualitative-transcript-encoding-reproduce.py)
 [Audio to Text](/audio-to-text) creates editable English drafts from browser-decodable local media up to 100 MB. Actual browser decoding determines support for MP3, WAV, M4A, OGG, MP4, MOV and WebM. First use loads language-check and English-recognition resources; cached resources can still require initialization. This article supplies manual practice downloads and no transcript encoding import or repair service.
 
 Local files and subtitle edits stay in the browser. Public Instagram URL fetching involves servers and possible fallback services. YouTube tools read existing captions; successful queries may be cached for one hour. See the [privacy policy](/privacy). Keep private research material within the storage and access arrangements approved for your project.
+
+## Check positions after a documented text transformation
+
+Correct decoding does not establish that an annotation still selects the intended passage. The [normalization and quote-position exercise](/qualitative-transcript-normalization) demonstrates canonically equivalent fictional text with a shifted code-point span. Retain the source and inspect destination selections; this adds no annotation importer.
+
+![Keep source and destination quotation positions separate](/assets/research-normalization/02-narrow.svg)
+
+Fictional NORM-R47; no application import.

@@ -149,6 +149,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Transcript Encoding Review](https://instascript.app/qualitative-transcript-encoding) — A successful text decode can still change transcript characters. Reproduce a fictional encoding counterexample and use a worksheet to review source bytes and saved copies.
 - [PDF Transcript Reading Order](https://instascript.app/qualitative-pdf-reading-order) — Compare two fictional PDFs with identical rendered pages but different extracted turn sequences. Download the files, reproducible checks and manual review worksheet.
 - [Literal Transcript Text Review](https://instascript.app/qualitative-transcript-literal-text) — Keep transcript passages as literal text during spreadsheet handoffs. Original fictional review decisions, reproducible policy checks and a manual worksheet.
+- [Unicode Transcript Quote Positions](https://instascript.app/qualitative-transcript-normalization) — Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.
 
 ### YouTube tools
 

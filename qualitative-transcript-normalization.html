@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Unicode Normalization Move a Coded Transcript Quote?</title><meta name="description" content="Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.">
+<link rel="canonical" href="https://instascript.app/qualitative-transcript-normalization"><link rel="alternate" type="text/markdown" href="/qualitative-transcript-normalization.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Can Unicode Normalization Move a Coded Transcript Quote?"><meta property="og:description" content="Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet."><meta property="og:url" content="https://instascript.app/qualitative-transcript-normalization"><meta property="og:image" content="https://instascript.app/assets/logo-512.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can Unicode Normalization Move a Coded Transcript Quote?"><meta name="twitter:description" content="Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=normalization-20261213"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can Unicode Normalization Move a Coded Transcript Quote?", "description": "Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.", "url": "https://instascript.app/qualitative-transcript-normalization", "inLanguage": "en", "datePublished": "2026-12-13", "author": {"@type": "Organization", "name": "InstaScript"}}</script></head>
+<body class="research-guide normalization-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Can Unicode Normalization Move a Coded Transcript Quote?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header>
+<main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>Yes. Canonically equivalent text can use different numbers of Unicode code points. An unchanged-looking passage can therefore have a new character position after normalization. Retain the source version, name the counting unit and inspect the selected quotation in the receiving copy before transferring its code.</p><p><a class="btn-primary research-download" download href="/data/qualitative-transcript-normalization-worksheet.txt">Download quotation-position worksheet</a></p><p class="research-quick-link"><a href="#fictional-practice">Inspect the fictional practice</a></p></section><section class="content-card"><p>This qualitative research transcription companion supplies an original fictional string experiment and a manual worksheet. It adds no normalization service, quotation migrator or automatic research coding to InstaScript. No participant recording, listening verification or qualitative-analysis application was used.</p><h2>The handoff question: which text does this position address?</h2><p>A character position belongs to a particular string and counting rule. A review record that says only start 18 leaves out both. A destination might count Unicode code points, UTF-16 code units or another unit. Even when both sides count code points, a text transformation can change the positions. A readable imported transcript and an attached code label do not establish that the old position still selects the intended quotation.</p><p>The <a href="https://www.unicode.org/reports/tr15/">Unicode normalization specification</a> distinguishes canonical equivalence and explicitly discusses equivalent offsets. This is different from an encoding mistake: both strings below are valid Unicode, and both survive their own strict UTF-8 roundtrip. The question is whether an annotation still addresses the intended span after a documented transformation.</p><h2 id="fictional-practice">Our fictional source: a combining accent before the quote</h2><p>NORM-R47 begins with the authored line P-A: Café opens. The door stays shut. In the retained source, the accented letter is deliberately written as U+0065, LATIN SMALL LETTER E, followed by U+0301, COMBINING ACUTE ACCENT. The runner spells that sequence explicitly, so its input does not depend on how a text editor happens to save an accented letter. P-A is an invented label; there is no speaker or recording behind this sentence.</p><p>We create a separate copy with Python&#x27;s NFC normalization. In that copy the two-code-point sequence becomes U+00E9, LATIN SMALL LETTER E WITH ACUTE. The strings are canonically equivalent, but they are not identical code-point sequences. Correct rendering should represent the same accented letter; this experiment does not measure the behavior of a font or assert that every application displays the strings identically.</p><p>Our selected quotation is The door stays shut. It contains only ASCII characters and has no accent itself. In the original, its zero-based code-point span is 18 to 38, with 38 excluded. In the normalized copy its span is 17 to 37. The transformation before the quote has shortened the prefix by one code point. The selected words did not change, yet the locator did.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-normalization/01-narrow.svg"><img src="/assets/research-normalization/01-wide.svg" alt="A combining accent changes the prefix length" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional NORM-R47; Python code-point experiment, no application import.</figcaption></figure><h2>Our stale-location control: the code survives but the selection does not</h2><p>Reusing 18 to 38 on the normalized copy selects he door stays shut. The initial T is missing. Python slicing also accepts an end beyond the end of this particular string, so the operation finishes without an exception. A successful operation is therefore a poor acceptance test: inspect the selected characters. Another environment could reject an out-of-range end instead; we observed Python string slicing, not a universal annotation-import behavior.</p><p>The runner then locates the exact quotation in the normalized copy. Selecting 17 to 37 returns the complete expected quotation. That establishes a new exact match in this fixture. It does not authorize the old analytical code, verify that the line represents speech, or demonstrate an automatic mapping for arbitrary text. Retain the old span and record the new candidate separately so a reviewer can see the transformation.</p><p>Our second control appends the same quotation to the invented source before normalization. The resulting copy contains two exact matches. Finding identical words now cannot determine which occurrence an annotation intended. The saved output lists both positions. Do not silently choose the first: use the retained source context and an approved mapping process, then leave the decision pending if the evidence is insufficient.</p><h2>Our controls: equivalence, preservation and limits</h2><p>Applying NFC again to the normalized copy leaves it unchanged. That idempotence check describes the operation; it does not mean old offsets can be reused. A stable destination string still differs from the original string on which those offsets were measured. Likewise, both strings encode and decode strictly as UTF-8 without error. Encoding success cannot resolve a position mismatch caused after decoding.</p><p>The UTF-8 hashes of the two strings differ. Here that is expected because the actual sequences differ; it is not evidence that somebody changed the intended words or that either string is corrupt. Hashes support exact-artifact identification. Canonical equivalence answers a different question. Keep both observations rather than changing the source until a convenient hash matches.</p><p>For this deliberately decomposed fixture, NFD of the NFC copy reproduces the source sequence. That is a narrow control, not a general promise to recover every original sequence from normalized text. A normalization process can map different starting representations into one result. Retain the original instead of relying on a later reversal as your only source record.</p><p>The ASCII-only control remains unchanged by NFC. Two additional checks show that NFC does not remove the difference between cafe and café, and does not fold straight and curved apostrophes into one form. Do not turn normalization into an undocumented accent-removal or punctuation-replacement rule. Those are different transformations that may matter to a project&#x27;s transcription convention.</p><figure class="research-figure"><picture><source media="(max-width:640px)" srcset="/assets/research-normalization/02-narrow.svg"><img src="/assets/research-normalization/02-wide.svg" alt="Keep source, transformation and destination selection together" width="1200" height="680" loading="lazy"></picture><figcaption>Fictional NORM-R47; Python code-point experiment, no application import.</figcaption></figure><h2>Our worksheet: separate the locator from the coding decision</h2><p>Record the retained source and destination versions, transformation and normalization form, runtime and Unicode database version, coordinate unit, exact expected quotation, original span, destination candidates, inspected selection, surrounding context and unresolved review decision. Download the <a href="/data/qualitative-transcript-normalization-worksheet.txt">manual worksheet</a>. Its labels contain no study material and submit nothing to a server.</p><p>Use permitted practice text before testing an actual destination route. Inspect the complete selection after import and, where relevant, after saving and reopening. This article did not execute those application trials. Leave those fields pending rather than treating a component result as evidence that a named research package preserves annotations. A successful locator check also remains separate from deciding whether a code is appropriate.</p><h2>Reproduce the sixteen checks</h2><p>Download the <a href="/data/qualitative-transcript-normalization-reproduce.py">Python runner</a> and <a href="/data/qualitative-transcript-normalization-example.json">saved output</a>. Run the script with Python 3. It accepts no study-file path, performs no network request and prints its inputs, code-point sequences, positions, runtime versions and sixteen named assertions. Its only inputs are the authored fictional strings.</p><p><a href="https://docs.python.org/3/library/unicodedata.html">Python&#x27;s unicodedata reference</a> documents the normalization operation. The public runner records the database actually used; the latest documentation&#x27;s version need not equal the local interpreter&#x27;s version. These are component checks, not a speech-accuracy test, application certification or performance benchmark.</p><h2>Related research checks and tool boundaries</h2><p><a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti&#x27;s documentation guide</a> already addresses preparation and transformations. <a href="https://guides.library.harvard.edu/c.php?g=796889&amp;p=10476360">Harvard&#x27;s recording guide</a> connects transcription choices with the study method. Our contribution is the explicit combining-sequence offset experiment and review worksheet, rather than a claim that those broader principles are missing.</p><p>The <a href="/qualitative-transcript-corrections">corrections guide</a> treats edited wording and quote migration. The <a href="/qualitative-transcript-encoding">encoding guide</a> treats bytes read as the wrong characters. The <a href="/qualitative-transcript-search-limits">search guide</a> scopes literal retrieval. Here the original words can remain canonically equivalent while an unchanged numerical locator becomes stale. These checks address different acceptance questions.</p><p><a href="/audio-to-text">Audio to Text</a> creates editable English drafts from browser-decodable local media up to 100 MB. First use downloads language-check and English-recognition resources; cached resources can still require initialization. This manual companion adds no Unicode importer or annotation migration engine. Local files and edits stay in the browser. Instagram URL retrieval involves servers and possible fallback services; YouTube tools read existing captions and successful queries may be cached for one hour. See <a href="/privacy">privacy</a>.</p></section></main>
+<footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a>
+<a href="/qualitative-recording-checksum">Recording Checksum Scope</a>
+<a href="/qualitative-transcript-word-error-rate">Word Error Rate Review</a>
+<a href="/qualitative-concurrent-transcript-edits">Concurrent Transcript Edits</a>
+<a href="/qualitative-transcript-csv-records">CSV Transcript Records</a>
+<a href="/qualitative-recording-clock-drift">Recording Clock Drift</a>
+<a href="/qualitative-transcript-encoding">Transcript Encoding Review</a>
+<a href="/qualitative-pdf-reading-order">PDF Transcript Reading Order</a>
+<a href="/qualitative-transcript-literal-text">Literal Transcript Text Review</a>
+<a href="/qualitative-transcript-normalization">Unicode Transcript Quote Positions</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>
