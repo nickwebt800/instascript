@@ -1,0 +1,25 @@
+{
+  "fixture": "UNIT-R48 authored fiction",
+  "source": "P-A: \ud83d\ude42 The door stays shut.",
+  "quote": "The door stays shut.",
+  "codepointSpan": [
+    7,
+    27
+  ],
+  "utf16Span": [
+    8,
+    28
+  ],
+  "wrongSelection": "he door stays shut.",
+  "assertions": 8,
+  "checks": {
+    "codepoint_start": true,
+    "utf16_start": true,
+    "codepoint_selection": true,
+    "utf16_selection": true,
+    "wrong_unit_changes_selection": true,
+    "NFC_leaves_source_unchanged": true,
+    "ASCII_quote_units_agree": true,
+    "source_preserved": true
+  }
+}

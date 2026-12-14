@@ -56,6 +56,24 @@ Download the [Python runner](/data/qualitative-transcript-normalization-reproduc
 
 [Python's unicodedata reference](https://docs.python.org/3/library/unicodedata.html) documents the normalization operation. The public runner records the database actually used; the latest documentation's version need not equal the local interpreter's version. These are component checks, not a speech-accuracy test, application certification or performance benchmark.
 
+## Control: unchanged text, different counting rules
+
+A locator can disagree without any normalization. UNIT-R48 uses one authored fictional line with the prefix P-A:, a space, U+1F642 and another space before The door stays shut. In the runnable source U+1F642 is one supplementary Unicode character. There is no participant or recording. NFC leaves this supplied string unchanged.
+
+The quotation starts at zero-based code-point position 7, but at position 8 when the same prefix is counted as UTF-16 code units. Its end-exclusive spans are 7 to 27 and 8 to 28 respectively. Both correctly interpreted spans select the same words from the same source. The extra unit is before the ASCII quotation.
+
+Using the UTF-16 numbers as Python code-point indices instead selects he door stays shut. The initial T is missing. This resembles the stale-span failure above, but the source text has not changed. A source version and normalization form alone cannot resolve an unstated counting rule.
+
+The separate runner executes eight checks: both correct selections, the two declared starts, a wrong-unit counterexample, an unchanged NFC control, an ASCII-length control and source preservation. These are Python string operations on authored fiction. They do not establish the locator contract of a research application, font rendering or annotation import behavior.
+
+In your manual handoff record, add the exporting unit, receiving unit, zero-based or one-based convention, end-inclusive or end-exclusive convention, expected quotation and inspected selection. Leave unknown units unresolved. Do not subtract one everywhere: another prefix may contain a different number of supplementary characters. Test a permitted practice copy through the actual destination, including save and reopen, before relying on its locator contract.
+
+[Download the eight-check control](/data/qualitative-transcript-unit-control.py) and [executed output](/data/qualitative-transcript-unit-control.json). [MDN documents JavaScript string length in UTF-16 code units](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length); this Python exercise is not a JavaScript application trial.
+
+![Unchanged source: code-point span 7 to 27, UTF-16 span 8 to 28](/assets/research-normalization/03-units.svg)
+
+Fictional UNIT-R48; zero-based, end-exclusive spans.
+
 ## Related research checks and tool boundaries
 
 [ATLAS.ti's documentation guide](https://atlasti.com/research-hub/data-documentation-qualitative-research) already addresses preparation and transformations. [Harvard's recording guide](https://guides.library.harvard.edu/c.php?g=796889&p=10476360) connects transcription choices with the study method. Our contribution is the explicit combining-sequence offset experiment and review worksheet, rather than a claim that those broader principles are missing.
