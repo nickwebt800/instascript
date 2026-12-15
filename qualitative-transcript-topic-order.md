@@ -79,3 +79,13 @@ Before deliberately rearranging a transcript, check the order delivered by its i
 ![Check the extracted sequence before rearranging it](/assets/research-pdf-order/02-narrow.svg)
 
 Fictional ORDER-R45; actual PDF extraction, no speech review.
+
+## When a topic matrix cell stays empty
+
+An empty topic cell does not explain whether its source is unfinished or its charting is pending. The new four-card practice keeps those histories separate from a recorded negative statement. It adds no automatic response classifier.
+
+[Inspect the empty-cell practice](/qualitative-empty-answer-cells)
+
+![Retain source, state, wording and next action](/assets/research-empty-cells/02-handoff.svg)
+
+Authored fictional CELL-R49; no participant or listening.

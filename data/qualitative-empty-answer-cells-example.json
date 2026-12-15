@@ -1,0 +1,46 @@
+{
+  "fixture": "CELL-R49",
+  "fictional": true,
+  "cards": [
+    {
+      "case": "A",
+      "version": "G1",
+      "source": "A/G1",
+      "state": "prompt_not_asked",
+      "words": null,
+      "cell": ""
+    },
+    {
+      "case": "B",
+      "version": "V1",
+      "source": "B/V1",
+      "state": "transcription_pending",
+      "words": null,
+      "cell": ""
+    },
+    {
+      "case": "C",
+      "version": "V1",
+      "source": "C/V1/T08",
+      "state": "charting_pending",
+      "words": "The parcel arrived late.",
+      "cell": ""
+    },
+    {
+      "case": "D",
+      "version": "V1",
+      "source": "D/V1/T03",
+      "state": "negative_statement_omitted",
+      "words": "I had no delivery problem.",
+      "cell": ""
+    }
+  ],
+  "lossyProjection": [
+    "",
+    "",
+    "",
+    ""
+  ],
+  "assertions": 13,
+  "limit": "Declared records only; no listening, classification, application import or population inference."
+}

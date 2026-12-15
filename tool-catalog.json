@@ -2327,7 +2327,7 @@
       "home": true,
       "footer": true,
       "sitemap": {
-        "lastmod": "2026-11-29",
+        "lastmod": "2026-12-15",
         "changefreq": "monthly",
         "priority": "0.8"
       },
@@ -2980,6 +2980,35 @@
       "footer": true,
       "sitemap": {
         "lastmod": "2026-12-14",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
+    },
+    {
+      "title": "Does an Empty Interview Matrix Cell Mean No Answer?",
+      "url": "https://instascript.app/qualitative-empty-answer-cells",
+      "summary": "Keep blank interview matrix cells distinct from recorded negative answers. A fictional four-card exercise, runnable checks and a manual status worksheet.",
+      "accepts": [
+        "manual cell-status worksheet",
+        "fictional four-card practice"
+      ],
+      "limits": [
+        "no response classification or matrix coding",
+        "no listening or QDA application test"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "empty interview matrix cells"
+      ],
+      "path": "/qualitative-empty-answer-cells",
+      "label": "Empty Interview Matrix Cells",
+      "html": "qualitative-empty-answer-cells.html",
+      "markdown": "qualitative-empty-answer-cells.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-15",
         "changefreq": "monthly",
         "priority": "0.6"
       }
