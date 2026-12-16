@@ -1,0 +1,84 @@
+{
+  "exercise": "JOIN-R50",
+  "fiction": true,
+  "python": "3.13.15",
+  "sqlite": "3.50.4",
+  "loose_query": "SELECT c.code_id,p.case_ref,p.version AS source_version,c.version AS coding_version,p.passage,p.words,c.label FROM codes c JOIN passages p ON c.case_ref=p.case_ref AND c.passage=p.passage ORDER BY c.code_id,p.version",
+  "exact_query": "SELECT c.code_id,p.case_ref,p.version AS source_version,c.version AS coding_version,p.passage,p.words,c.label FROM codes c JOIN passages p ON c.case_ref=p.case_ref AND c.passage=p.passage AND c.version=p.version ORDER BY c.code_id,p.version",
+  "loose_rows": [
+    {
+      "code_id": "C1",
+      "case_ref": "F01",
+      "source_version": "V1",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "navigation"
+    },
+    {
+      "code_id": "C1",
+      "case_ref": "F01",
+      "source_version": "V2",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "navigation"
+    },
+    {
+      "code_id": "C2",
+      "case_ref": "F01",
+      "source_version": "V1",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "accessibility"
+    },
+    {
+      "code_id": "C2",
+      "case_ref": "F01",
+      "source_version": "V2",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "accessibility"
+    }
+  ],
+  "exact_rows": [
+    {
+      "code_id": "C1",
+      "case_ref": "F01",
+      "source_version": "V2",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "navigation"
+    },
+    {
+      "code_id": "C2",
+      "case_ref": "F01",
+      "source_version": "V2",
+      "coding_version": "V2",
+      "passage": "T01",
+      "words": "The signs were small.",
+      "label": "accessibility"
+    }
+  ],
+  "assertions": 14,
+  "checks": [
+    "two source-version records",
+    "two coding records",
+    "loose join returns four rows",
+    "each code has two loose matches",
+    "two loose matches have wrong version",
+    "exact join returns two code attachments",
+    "both coding IDs survive",
+    "exact version matches",
+    "one source passage behind exact attachments",
+    "text-only distinct loses a code attachment",
+    "declared complete key resolves",
+    "missing version refused",
+    "unknown version refused",
+    "duplicate full key refused"
+  ],
+  "limits": "Constructed SQLite join only; not a study finding, listening check or application import."
+}

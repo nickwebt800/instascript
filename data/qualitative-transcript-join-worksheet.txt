@@ -1,0 +1,17 @@
+JOIN-R50 / Manual join review / Authored fiction
+
+Purpose and intended output unit:
+Input tables and versions:
+Complete source key:
+Coding-record key:
+Expected matches per coding record:
+Duplicate source keys found:
+Unmatched coding IDs:
+Before/after row totals:
+Before/after distinct source keys:
+Version mismatch checks:
+Saved query and output reference:
+Unresolved matches and next action:
+Actual reviewer/date only if performed:
+
+Two coding attachments may refer to one source passage. Do not delete valid codes by wording alone. No participant data required.

@@ -47,3 +47,51 @@ No. [Nicmanis (2024), in the section on counting analytic strata](https://journa
 If your approach does not call for counts, keep the source identifiers for traceability and omit the tally. If a report uses a count, state what it counts and preserve enough provenance to reproduce that count. The fictional strings here establish no research findings.
 
 [Download the practice worksheet](/data/qualitative-transcript-counting-units-worksheet.md). Read the [existing guide to selecting evidence and context](https://instascript.app/qualitative-coding-evidence) for the separate question of what text supports a code.
+
+
+## Can merging transcript tables multiply the same quotation?
+
+Yes. When a coding row matches several source rows, a table join can repeat the passage without adding another interview occurrence. Inspect the matching keys and expected matches before interpreting the joined row total. A complete source key can remove unintended version matches, while several legitimate coding labels may still refer to one source passage.
+
+This supplement extends the copied-row example above. JOIN-R50 is a new authored fictional exercise, executed with Python and its standard-library SQLite engine. It contains no recording, research participant, listening review or external qualitative-software import. The numbers describe the supplied tables only. It is not a new transcription feature or a recommendation that every qualitative method should report counts.
+
+## Our two-version, two-code counterexample
+
+The source table has two rows: case F01, passage T01, versions V1 and V2. Both deliberately contain the invented sentence The signs were small. The coding table has records C1 and C2, both pointing to F01/V2/T01, with the authored labels navigation and accessibility. The labels are teaching inputs, not findings inferred from the sentence. The source versions have equal wording so that looking only at the words will not reveal a wrong version match.
+
+Our incomplete query joins on case and passage but omits version. Each coding row matches both source versions. The saved output has four rows: C1 with V1, C1 with V2, C2 with V1 and C2 with V2. Two rows pair a V2 coding reference with a V1 source. No new interview, person, passage occurrence or coding decision was added. The multiplication comes entirely from the declared join condition.
+
+Our corrected query includes version. It returns two rows, one for C1 and one for C2, both with source V2. These are two coding attachments to the same versioned passage. They are not automatically two independent pieces of testimony. Nor are they necessarily an accidental duplicate: two distinct labels can be intentionally attached to one passage. Name the output unit before deciding whether its row count is useful.
+
+Selecting only distinct wording from that two-row result returns one string and discards the distinction between C1 and C2. Keeping both rows and calling them two source passages would make the opposite mistake. Retain coding identity separately from source identity. A deduplication rule based only on the sentence cannot answer both questions.
+
+![Two codes match two source versions before the version condition is added](/assets/research-join/01-multiplication.svg)
+
+Authored fictional JOIN-R50; no study or application import.
+
+## Run the controls before adapting the worksheet
+
+Run the downloaded Python file with Python 3; it uses an in-memory database, embedded fictional rows and no network or study-file input. Compare the two saved queries and every output row with the supplied JSON. Fourteen checks cover input totals, multiplication, version mismatches, retained code identities, source identity, text-only collapse and refusal cases. The saved output records the Python and SQLite versions used.
+
+The lookup control requires a nonempty case, version and passage reference and exactly one source row. It refuses a missing version and an unknown version. Finally, the exercise deliberately inserts a duplicate full source key; lookup then refuses that ambiguity too. Adding more columns to a join does not guarantee uniqueness if those columns still identify multiple rows. In a real workflow, define the key and check its actual uniqueness rather than copying this field list unexamined.
+
+The fixture has no unmatched coding rows initially. Its unknown-version refusal is a separate lookup control, not a measured count of unmatched study records. For a real export, keep an explicit unmatched-record report: a join that silently drops unmatched codes can shrink a table just as incomplete matching can expand it. A desired final row total alone does not prove the right records survived.
+
+Use the blank join-review worksheet to record the intended output unit, input versions, complete source key, coding key, expected matches per coding row, duplicates, unmatched records and before/after totals. Retain the query or exact transformation instructions with the saved output. Keep the source table unchanged while investigating. Restricted identity keys and private file paths belong only in approved project storage.
+
+![Check output unit, complete keys, exceptions and valid coding labels](/assets/research-join/02-checks.svg)
+
+Authored fictional JOIN-R50; no study or application import.
+
+## What these results establish
+
+The checks establish the declared behavior of this small SQLite example. They do not authenticate source references, assess a code, validate a research method, certify privacy or show how Excel, Google Sheets or any qualitative-analysis application imports a table. Test the actual destination separately when it matters. InstaScript does not merge research tables or manage project identifiers.
+
+ATLAS.ti already explains documenting source preparation and transformations, and Harvard Library relates transcription choices to the study method. SQLite documents how joins combine matching rows. Our additional material is the executed two-version counterexample, explicit refusal controls and manual worksheet. It supplies no competitor-wide absence claim, market statistic or promise of search indexing.
+
+- [Download the Python join exercise](/data/qualitative-transcript-join-reproduce.py)
+- [Inspect the executed JSON](/data/qualitative-transcript-join-example.json)
+- [Download the join-review worksheet](/data/qualitative-transcript-join-worksheet.txt)
+- [SQLite join documentation](https://www.sqlite.org/lang_select.html#determination_of_input_data_from_clause_processing)
+- [ATLAS.ti data documentation](https://atlasti.com/research-hub/data-documentation-qualitative-research)
+- [Harvard recording and transcription](https://guides.library.harvard.edu/c.php?g=796889&p=10476360)

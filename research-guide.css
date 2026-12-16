@@ -139,3 +139,6 @@
 
 /* Empty-cell practice: keep status cards legible and source labels wrapped. */
 .empty-cells-guide .research-figure{max-width:640px}.empty-cells-guide .content-card h2{scroll-margin-top:24px}.empty-cells-guide .tool-card{margin-bottom:28px}
+
+/* Counting practice: stronger action contrast and comfortable long-form reading. */
+.counting-guide .content-card p{font-size:1.125rem;line-height:1.65;overflow-wrap:anywhere}.counting-guide .research-download{background:#a53b2c;color:#fff;white-space:normal;line-height:1.5}.counting-guide .research-download:hover{background:#843329}.counting-guide .research-quick-link a,.counting-guide .content-card a{text-decoration:underline;text-underline-offset:.18em}.counting-guide a:focus-visible{outline:3px solid #843329;outline-offset:4px}.counting-guide .research-figure{max-width:640px}.counting-guide #join-practice{scroll-margin-top:24px}
