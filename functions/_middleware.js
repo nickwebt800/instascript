@@ -1364,6 +1364,7 @@ export async function onRequest(ctx) {
                 Link: `<${page.url}>; rel="canonical"`,
                 "x-markdown-tokens": estimateTokens(body),
                 "Cache-Control": "public, max-age=600",
+                ...(url.hostname.toLowerCase().endsWith(".instascript.pages.dev") ? { "X-Robots-Tag": "noindex" } : {}),
               },
             });
           }
