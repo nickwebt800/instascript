@@ -282,7 +282,7 @@ async function tracksFromPlainFetch(videoId, debug) {
 // YouTube treats Cloudflare's own fetch as a datacenter request and answers the
 // player call with LOGIN_REQUIRED. A real browser on the same network does not
 // get that answer, so fall back to Cloudflare's managed headless Chrome.
-async function tracksFromBrowserRendering(videoId, env, debug) {
+async function tracksFromBrowserRendering(videoId, env, debug, context) {
   const accountId = env?.CF_ACCOUNT_ID;
   const token = env?.CF_BROWSER_RENDERING_TOKEN;
   if (!accountId || !token) {
@@ -312,12 +312,13 @@ async function tracksFromBrowserRendering(videoId, env, debug) {
         {
           method: "POST",
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          signal: context.request.signal,
           body: JSON.stringify({
             url: `https://www.youtube.com/watch?v=${videoId}&hl=en&gl=US`,
             rejectResourceTypes: ["image", "media", "font", "stylesheet"],
             gotoOptions: attempt,
           }),
-        }
+        }, { waitUntil: promise => context.waitUntil(promise) }
       );
       const browserMs = Number(res.headers.get("X-Browser-Ms-Used") || 0) || 0;
       if (browserMs) recordBrowserSpend(browserMs);
@@ -480,7 +481,7 @@ function orderTracks(tracks) {
   return tracks.slice().sort((a, b) => score(a) - score(b));
 }
 
-async function handle(input, env, diag) {
+async function handle(input, env, diag, context) {
   const debug = [];
   const videoId = extractVideoId(input);
   if (!videoId) {
@@ -489,7 +490,7 @@ async function handle(input, env, diag) {
 
   const found =
     (await tracksFromPlainFetch(videoId, debug)) ||
-    (await tracksFromBrowserRendering(videoId, env, debug));
+    (await tracksFromBrowserRendering(videoId, env, debug, context));
 
   // The browser fallback is rationed. When it is unavailable or did not come
   // back with a usable page, the honest answer is "unavailable", not a fake
@@ -552,7 +553,8 @@ async function handle(input, env, diag) {
   );
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
   const url = new URL(request.url);
   const input = url.searchParams.get("v") || url.searchParams.get("url");
   const diag = diagAllowed(url.searchParams.get("diag"), env);
@@ -567,7 +569,7 @@ export async function onRequestGet({ request, env }) {
     const hit = await caches.default.match(cacheUrl);
     if (hit) return hit;
   }
-  const response = await handle(input, env, diag);
+  const response = await handle(input, env, diag, context);
   if (!diag && response.ok) {
     try {
       await caches.default.put(cacheUrl, response.clone());
@@ -578,7 +580,8 @@ export async function onRequestGet({ request, env }) {
   return response;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   let body = {};
   try {
     body = await request.json();
@@ -598,7 +601,7 @@ export async function onRequestPost({ request, env }) {
     const hit = await caches.default.match(cacheUrl);
     if (hit) return hit;
   }
-  const response = await handle(input, env, diag);
+  const response = await handle(input, env, diag, context);
   if (!diag && response.ok) {
     try {
       await caches.default.put(cacheUrl, response.clone());

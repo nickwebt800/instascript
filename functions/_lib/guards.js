@@ -58,7 +58,15 @@ async function settleBrowser(env, lease, usedMs) {
   localBrowser.leases.delete(lease.id);
 }
 
-export async function guardedBrowserFetch(env, url, options, { deadline = Infinity } = {}) {
+export function guardedBrowserFetch(env, url, options, { deadline = Infinity, waitUntil } = {}) {
+  // Keep reservation, upstream body read and settlement in the same lifetime.
+  // waitUntil is best effort; unknown usage always retains the full reservation.
+  const task = runGuardedBrowserFetch(env, url, options, deadline);
+  if (waitUntil) waitUntil(task.then(() => {}, () => {}));
+  return task;
+}
+
+async function runGuardedBrowserFetch(env, url, options, deadline) {
   let lease;
   try { lease = await reserveBrowser(env); } catch { throw new Error("Browser quota guard unavailable"); }
   if (!lease.allowed) throw new Error("Browser lookup quota temporarily unavailable");

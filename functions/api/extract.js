@@ -7,7 +7,8 @@ import { herascrapeReady, instagramShortcode, resolveHerascrape } from "../_lib/
 // Resolves playable media; caption metadata is not a speech transcript.
 // Returns JSON { videoUrl, caption, type: "video" } or a non-success { error }.
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -135,7 +136,7 @@ export async function onRequestPost({ request, env }) {
             },
             signal: request.signal,
             body: JSON.stringify({ url: `${embedUrl.toString()}?__a=1`, gotoOptions: { timeout: Math.min(30000, remaining()), waitUntil: "domcontentloaded" } }),
-          }, { deadline }
+          }, { deadline, waitUntil: promise => context.waitUntil(promise) }
         );
         if (renderResponse.ok) {
           const rendered = await renderResponse.json();
