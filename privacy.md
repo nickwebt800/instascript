@@ -8,7 +8,7 @@ Canonical: <https://instascript.app/privacy>
 
 Turn video and audio into text — free, in your browser
 
-Last updated: November 17, 2026
+Last updated: December 17, 2026
 
 ### 1. Data We Collect
 
@@ -20,6 +20,8 @@ We do not require an account or ask for your name, email address or phone number
 
 **Instagram:** the public post URL is sent to our extraction endpoint. It fetches the page and resolves playable media, using the fallbacks in section 3 when needed. The media proxy streams the file to your browser with a 100 MB transfer limit. Oversized transfers are rejected or interrupted. Its responses use `Cache-Control: no-store`; the application does not save the media to persistent storage. Audio decoding and speech recognition then happen in your browser. A written post description is not a speech transcript.
 
+If the optional HeraScrape fallback is enabled, an unresolved public Instagram link may cause our server to send its post shortcode (an identifier derived from the link) to HeraScrape. It receives that identifier and our server connection and API-account information. Local files, generated transcripts, user cookies and Instagram login details are not sent to HeraScrape. Returned media is streamed from Instagram/Meta CDN through our proxy; speech recognition stays in your browser.
+
 **YouTube:** the link is sent to our caption lookup endpoint. The server queries YouTube, may use Cloudflare Browser Rendering, and may fetch existing caption text. Successful lookup responses, including caption URLs and any caption text returned by YouTube, may be cached by Cloudflare for up to one hour. When the browser fetches a selected caption track directly from YouTube, it may also contact Google services for a browser bot check. TXT, Markdown and SRT exports are created locally. This workflow reads existing captions; it does not upload or transcribe video audio, and it does not create an account history.
 
 ### 3. Third-Party Services
@@ -28,6 +30,7 @@ We do not require an account or ask for your name, email address or phone number
 - **jsDelivr** — delivers the Transformers.js library to your browser for speech recognition.
 - **Cloudflare** — hosts the website and Functions, provides CDN caching, and may fetch public Instagram or YouTube pages through Browser Rendering. It may measure aggregate traffic and set cookies needed for security and bot protection.
 - **Jina AI Reader** — may receive the public Instagram embed URL as a fallback when the site's normal and Cloudflare fetches cannot resolve it. It returns page content to the extraction function; uploaded files and transcripts are not sent there.
+- **HeraScrape** — HeraScrape is an optional media lookup provider, disabled by default. Its privacy policy permits operational logs containing queried identifiers. It does not publish a fixed operational-log retention period or complete processing locations; contact HeraScrape for details. Our application does not persist its raw API responses or signed media URLs. See its [privacy policy](https://herascrape.com/legal/privacy).
 - **YouTube and Google** — receive video and caption requests and, when needed, browser bot-check requests. These requests are subject to their own privacy policies; your local media files and subtitle edits are not sent to them.
 
 ### Public-page analytics
@@ -66,7 +69,9 @@ If you have questions about this Privacy Policy, or you want to ask what data we
 
 ## Local review and abuse protection
 
-Local recording playback and subtitle edits remain in the browser. Opening Subtitle Editor passes the transcript and recording directly between same-origin tabs without uploading or saving a project. Abuse protection uses short-lived request counters keyed by a daily rotating IP digest, and browser lookup quota counters; it does not store raw IP addresses, submitted URLs, media or transcript text in these counters. Shared counters, when configured, expire after inactivity or at the end of the UTC day.
+When configured, the optional paid media lookup uses shared aggregate daily and monthly attempt counters, with no submitted URLs, shortcodes, media or transcript text stored in those counters. Daily counts reset on the next request in a new UTC day; monthly counts reset in a new UTC month. The compact counter record can remain until month-end cleanup. Hosting providers may maintain separate operational access records; application no-store responses do not determine their retention.
+
+Local recording playback and subtitle edits remain in the browser. Opening Subtitle Editor passes the transcript and recording directly between same-origin tabs without uploading or saving a project. Abuse protection uses short-lived request counters keyed by a daily rotating IP digest, and browser lookup quota counters; it does not store raw IP addresses, submitted URLs, media or transcript text in these counters. Shared request and Browser Rendering counters, when configured, expire after inactivity or at the end of the UTC day.
 
 ## Prepared sample and transcript search
 

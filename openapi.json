@@ -58,6 +58,7 @@
         "tags": ["media"],
         "summary": "Resolve a public Instagram URL to a media URL and caption",
         "operationId": "extractInstagram",
+        "description": "May use an optional server-side HeraScrape fallback (disabled by default) after other lookups fail. Only the shortcode is sent; provider logs may retain identifiers. Shared limits are 500 attempts per UTC day and 5,000 per UTC month. Local media and transcripts are not sent. Media downloads and English recognition are separate steps. See /privacy.",
         "requestBody": {
           "required": true,
           "content": { "application/json": {
@@ -72,9 +73,13 @@
               "properties": { "videoUrl": { "type": "string" }, "caption": { "type": "string" },
                               "type": { "type": "string" } } } } } },
           "400": { "description": "Missing, malformed or non-Instagram URL." },
-          "404": { "description": "The public post was reachable, but no usable media or caption was found." },
+          "404": { "description": "No usable public video was resolved. Written captions are not speech transcripts." },
           "500": { "description": "The extraction service encountered an unexpected error." },
-          "502": { "description": "Instagram or a fallback fetch service could not be reached." }
+          "502": { "description": "Instagram or a fallback fetch service could not be reached." },
+          "503": { "description": "Request guard or optional media source unavailable, disabled by budget, or returned an unusable service response." },
+          "504": { "description": "Instagram lookup deadline exceeded." },
+          "429": { "description": "Too many link requests." },
+          "499": { "description": "The client cancelled media lookup." }
         }
       }
     }

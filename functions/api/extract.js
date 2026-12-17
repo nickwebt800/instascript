@@ -1,5 +1,6 @@
 import { boundedFetch, readBoundedBody, upstreamError } from "../_lib/http.js";
 import { guardedBrowserFetch } from "../_lib/guards.js";
+import { herascrapeReady, instagramShortcode, resolveHerascrape } from "../_lib/herascrape.js";
 
 // Cloudflare Pages Function: /api/extract
 // Accepts POST { url: "https://instagram.com/reel/..." }
@@ -20,7 +21,8 @@ export async function onRequestPost({ request, env }) {
     return new Response(null, { headers: corsHeaders });
   }
 
-  const deadline = Date.now() + 55000;
+  const overallDeadline = Date.now() + 55000;
+  let deadline = overallDeadline;
   const remaining = () => { const ms = deadline - Date.now(); if (ms <= 0) throw upstreamError("upstream_timeout"); return ms; };
   try {
     let body;
@@ -45,6 +47,10 @@ export async function onRequestPost({ request, env }) {
         { status: 400, headers: corsHeaders }
       );
     }
+
+    const shortcode = instagramShortcode(parsedUrl);
+    const useHerascrape = herascrapeReady(env) && !!shortcode;
+    if (useHerascrape) deadline = Math.min(overallDeadline, Date.now() + 35000);
 
     const fetchPage = async (targetUrl) => {
       const target = new URL(targetUrl); target.protocol = "https:";
@@ -159,7 +165,16 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
-    if (!videoUrl && Date.now() >= deadline) return Response.json({ code: "upstream_timeout", error: "Instagram lookup timed out. Retry or upload a saved file." }, { status: 504, headers: corsHeaders });
+    if (request.signal.aborted) return Response.json({ code: "cancelled", error: "Media lookup cancelled." }, { status: 499, headers: corsHeaders });
+    if (!videoUrl && useHerascrape) {
+      const fallback = await resolveHerascrape(shortcode, env, { signal: request.signal, deadline: overallDeadline });
+      if (fallback?.videoUrl) return Response.json(fallback, { headers: corsHeaders });
+      if (fallback?.http) {
+        const { http, ...body } = fallback;
+        return Response.json(body, { status: http, headers: corsHeaders });
+      }
+    }
+    if (!videoUrl && Date.now() >= overallDeadline) return Response.json({ code: "upstream_timeout", error: "Instagram lookup timed out. Retry or upload a saved file." }, { status: 504, headers: corsHeaders });
 
     // Step 2: Extract video URL from meta tags
     // Extract caption/description

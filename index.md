@@ -218,3 +218,7 @@ cue timing or exports.
 ## Export Markdown notes
 
 Choose Markdown to save a .md note with a title and your latest edited words, one paragraph per speech cue (or the available untimed text). Include timestamps in TXT, Markdown and Copy adds only available start times; missing times are not estimated. Markdown punctuation and HTML-like words are escaped as text. The note is built in your browser without uploading content or adding it to a history. This exports a transcript, not an AI summary.
+
+## Public link lookup privacy
+
+Public links use a server fetch and media proxy, with third-party lookup services when needed. An optional HeraScrape fallback, disabled by default, can receive the post shortcode when other lookup methods fail. Speech recognition stays in your browser. See the [Privacy Policy](https://instascript.app/privacy) for provider logging and local-file boundaries.

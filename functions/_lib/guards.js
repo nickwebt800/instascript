@@ -3,16 +3,26 @@ import { boundedFetch } from "./http.js";
 const localClients = new Map();
 let localBrowser = { day: "", used: 0, next: 0, leases: new Map() };
 
-async function shared(env, name, action, data = {}) {
+async function shared(env, name, action, data = {}, signal) {
+  if (signal?.aborted) throw new Error("Cancelled");
   const binding = env?.REQUEST_GUARD;
   const stub = binding.get(binding.idFromName(name));
   const controller = new AbortController();
+  const abort = () => controller.abort();
+  signal?.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
     const response = await stub.fetch("https://guard.internal" + action, { method: "POST", body: JSON.stringify(data), signal: controller.signal });
     if (!response.ok) throw new Error("Guard unavailable");
     return await response.json();
-  } finally { clearTimeout(timer); }
+  } finally { clearTimeout(timer); signal?.removeEventListener("abort", abort); }
+}
+
+export async function reserveHerascrape(env, signal) {
+  // There is deliberately no isolate-local fallback for paid requests.
+  if (!env?.REQUEST_GUARD) return { allowed: false };
+  try { return await shared(env, "herascrape-budget-v1", "/herascrape-reserve", {}, signal); }
+  catch { return { allowed: false }; }
 }
 
 export async function checkRequestLimit(request, env) {

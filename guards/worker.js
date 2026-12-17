@@ -7,6 +7,21 @@ export class RequestGuard {
     const action = new URL(request.url).pathname;
     const body = await request.json().catch(() => ({}));
     const now = Date.now(), day = new Date(now).toISOString().slice(0, 10);
+    if (action === "/herascrape-reserve") {
+      const month = day.slice(0, 7);
+      const nextMonth = Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)), 1);
+      const result = await this.state.storage.transaction(async storage => {
+        let paid = await storage.get("herascrape");
+        if (!paid || paid.month !== month) paid = { month, day, daily: 0, monthly: 0 };
+        if (paid.day !== day) { paid.day = day; paid.daily = 0; }
+        if (paid.daily >= 500 || paid.monthly >= 5000) return { allowed: false };
+        paid.daily++; paid.monthly++;
+        await storage.put("herascrape", paid);
+        await this.state.storage.setAlarm(nextMonth);
+        return { allowed: true };
+      });
+      return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+    }
     const result = await this.state.storage.transaction(async storage => {
       let current = await storage.get("counter");
       if (action === "/request") {
@@ -35,5 +50,16 @@ export class RequestGuard {
     await this.state.storage.setAlarm(action === "/request" ? now + 120000 : midnight);
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   }
-  async alarm() { await this.state.storage.deleteAll(); }
+  async alarm() {
+    const existing = await this.state.storage.get("herascrape");
+    if (!existing) { await this.state.storage.deleteAll(); return; }
+    await this.state.storage.transaction(async storage => {
+      const paid = await storage.get("herascrape");
+      if (!paid) return;
+      const now = new Date(), month = now.toISOString().slice(0, 7);
+      // A midnight browser-budget alarm must never erase this month's paid quota.
+      if (paid.month !== month) await storage.delete("herascrape");
+      else await this.state.storage.setAlarm(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
+    });
+  }
 }
