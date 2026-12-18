@@ -72,6 +72,13 @@ try {
   const unknown=await bc('/reserve'); assert.equal(unknown.allowed,true);
   assert.equal((await bc('/settle',{id:unknown.id,usedMs:null})).allowed,true);
   assert.equal((await bc('/test-state')).counter.used,111000,'missing usage retains entire reservation');
+  await bc('/test-seed', {time:'2040-05-11T23:59:50Z'});
+  const alarmLease=await bc('/reserve'); assert.equal(alarmLease.allowed,true);
+  await bc('/test-seed', {time:'2040-05-12T00:00:01Z'});
+  await bc('/test-alarm');
+  assert.equal((await bc('/settle',{id:alarmLease.id,usedMs:3000})).allowed,false,'midnight cleanup rejects old settlement');
+  assert.equal((await bc('/reserve')).allowed,true);
+  assert.equal((await bc('/test-state')).counter.used,50000,'midnight cleanup does not refund a new reservation');
   console.log('PASS: prior-day settlement rejected, new-day isolated, duplicate rejected, over-reservation and missing usage retained.');
 
 } finally { await mf.dispose(); }
