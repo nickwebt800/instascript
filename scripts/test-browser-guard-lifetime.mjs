@@ -31,6 +31,15 @@ try {
   job = run(); await job.task; await job.background;
   assert.equal(used, 50000); assert.equal(outstanding, false, 'unknown use retains reservation');
 
+  for (const header of ['-1', '0', 'NaN', 'Infinity', '1e999', '0x10', '12ms']) {
+    used = 0; globalThis.fetch = async () => new Response('{}', { headers: { 'X-Browser-Ms-Used': header } });
+    job = run(); await job.task; await job.background;
+    assert.equal(used, 50000, 'invalid usage must retain the reservation');
+  }
+  used = 0; globalThis.fetch = async () => new Response('{}', { headers: { 'X-Browser-Ms-Used': '61000.5' } });
+  job = run(); await job.task; await job.background;
+  assert.equal(used, 61000.5, 'measured usage above the reservation is fully charged');
+
   used = 0;
   const controller = new AbortController();
   const began = new Promise(resolve => { started = resolve; });

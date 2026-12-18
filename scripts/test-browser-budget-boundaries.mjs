@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const modulePath = process.env.MINIFLARE_MODULE;
+if (!modulePath) throw Error('Set MINIFLARE_MODULE to an installed Miniflare module file.');
+const { Miniflare, WorkerOptionsSchema } = await import(pathToFileURL(modulePath).href);
+const worker = await fs.readFile(new URL('../guards/worker.js', import.meta.url), 'utf8');
+// Test controls exist only in this in-memory harness, never in the shipped Worker.
+const harness = `
+const RealDate = Date;
+let testTime = RealDate.parse('2040-05-10T12:00:00Z');
+globalThis.Date = class extends RealDate {
+  constructor(...args) { super(...(args.length ? args : [testTime])); }
+  static now() { return testTime; }
+};
+${worker.replace('export default { fetch() { return new Response("Not found", { status: 404 }); } };', '')}
+export default { async fetch(request, env) {
+  const url = new URL(request.url);
+  const name = url.searchParams.get('name') || 'herascrape-budget-v1';
+  url.search = '';
+  return env.BUDGET.get(env.BUDGET.idFromName(name)).fetch(new Request(url, request));
+} };
+export class TestGuard extends RequestGuard {
+  async fetch(request) {
+    try {
+    const path = new URL(request.url).pathname;
+    if (path === '/test-seed') {
+      const input = await request.json(); testTime = RealDate.parse(input.time);
+      if (input.paid) await this.state.storage.put('herascrape', input.paid);
+      return Response.json({ok:true});
+    }
+    if (path === '/test-alarm') { await this.alarm(); return Response.json({ok:true}); }
+    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter')});
+    return await super.fetch(request);
+    } catch (error) { return Response.json({ error: String(error.stack) }, {status:500}); }
+  }
+}`;
+const legacyOptions = { modules: true, script: harness,
+  compatibilityDate: '2026-09-21', durableObjects: { BUDGET: { className: 'TestGuard', useSQLite: true } },
+};
+const mf = new Miniflare(WorkerOptionsSchema?.shape?.config ? { handleStructuredLogs: log => console.error(JSON.stringify(log)), workers: [{ config: {
+  name: 'quota-test', compatibilityDate: '2026-09-21',
+  manifest: { mainModule: 'worker.js', modules: { 'worker.js': { type: 'esm', contents: harness } } },
+  exports: { TestGuard: { type: 'durable-object', storage: 'sqlite' } },
+  env: { BUDGET: { type: 'durable-object', worker: 'quota-test', exportName: 'TestGuard' } },
+} }] } : legacyOptions);
+try {
+  const stub = { fetch: (url, init) => mf.dispatchFetch(url, init) };
+  const call = async (path, body = {}) => {
+    const response = await stub.fetch('https://guard.internal' + path, { method: 'POST', body: JSON.stringify(body) });
+    const result = await response.json(); assert.equal(response.status, 200, JSON.stringify(result)); return result;
+  };
+  const bc = async (path, body = {}) => {
+    const response = await mf.dispatchFetch('https://guard.internal' + path + '?name=browser-boundary-test', { method: 'POST', body: JSON.stringify(body) });
+    assert.equal(response.status, 200); return response.json();
+  };
+  await bc('/test-seed', {time:'2040-05-10T23:59:50Z'});
+  const previous = await bc('/reserve'); assert.equal(previous.allowed, true);
+  assert.equal((await bc('/test-state')).counter.used, 50000);
+  await bc('/test-seed', {time:'2040-05-11T00:00:01Z'});
+  assert.equal((await bc('/settle', {id:previous.id, usedMs:3000})).allowed, false, 'late prior-day settlement is rejected');
+  let state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-10'); assert.equal(state.used,50000);
+  const today=await bc('/reserve'); assert.equal(today.allowed,true);
+  state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,50000);
+  assert.equal((await bc('/settle',{id:previous.id,usedMs:3000})).allowed,false);
+  assert.equal((await bc('/test-state')).counter.used,50000,'old lease cannot reduce new-day usage');
+  assert.equal((await bc('/settle',{id:today.id,usedMs:61000})).allowed,true);
+  state=(await bc('/test-state')).counter; assert.equal(state.used,61000,'usage over reservation is counted');
+  assert.equal((await bc('/settle',{id:today.id,usedMs:1})).allowed,false,'duplicate settlement rejected');
+  await bc('/test-seed', {time:'2040-05-11T00:00:20Z'});
+  const unknown=await bc('/reserve'); assert.equal(unknown.allowed,true);
+  assert.equal((await bc('/settle',{id:unknown.id,usedMs:null})).allowed,true);
+  assert.equal((await bc('/test-state')).counter.used,111000,'missing usage retains entire reservation');
+  console.log('PASS: prior-day settlement rejected, new-day isolated, duplicate rejected, over-reservation and missing usage retained.');
+
+} finally { await mf.dispose(); }

@@ -76,8 +76,9 @@ async function runGuardedBrowserFetch(env, url, options, deadline) {
     if (timeout <= 0) throw new Error("Browser lookup timed out");
     const { response, bytes } = await boundedFetch(url, { options, timeout, maximum: 5 * 1024 * 1024,
       allowUrl: target => target.protocol === "https:" && target.hostname === "api.cloudflare.com", maxRedirects: 0 });
-    const measured = Number(response.headers.get("X-Browser-Ms-Used"));
-    if (measured > 0) usedMs = measured;
+    const header = response.headers.get("X-Browser-Ms-Used");
+    const measured = header && /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(header.trim()) ? Number(header) : NaN;
+    if (Number.isFinite(measured) && measured > 0) usedMs = measured;
     return new Response(bytes, { status: response.status, headers: { "Content-Type": "application/json", "X-Browser-Ms-Used": String(usedMs || 0), "Cache-Control": "no-store" } });
   } finally { try { await settleBrowser(env, lease, usedMs); } catch { /* Keep the conservative reservation. */ } }
 }
