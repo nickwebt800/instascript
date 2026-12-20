@@ -42,7 +42,7 @@ export class RequestGuard {
       } else if (action === "/settle") {
         const gate = await storage.get("browserGate");
         if (body.protocol !== 2 || !gate?.pending || gate.pending !== body.id) return { allowed: false, protocol: 2 };
-        if (current?.day === day && current.leases?.[body.id]) {
+        if (body.complete === true && current?.day === day && current.leases?.[body.id]) {
           const reserved = current.leases[body.id];
           const actual = Number(body.usedMs);
           if (Number.isFinite(actual) && actual > 0) current.used += actual - reserved;

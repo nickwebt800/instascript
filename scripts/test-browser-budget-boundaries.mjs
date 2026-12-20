@@ -95,6 +95,7 @@ try {
   await bc('/test-seed',{time:'2040-05-13T00:00:21Z'});
   const afterCooldown=await bc('/reserve');assert.equal(afterCooldown.allowed,true,'request resumes after cooldown');
   await bc('/settle',{id:afterCooldown.id,usedMs:null,complete:false});
+  assert.ok((await bc('/test-state')).counter.leases[afterCooldown.id], 'unknown outcome remains visible as an outstanding reservation');
   await bc('/test-seed',{time:'2040-05-14T00:00:21Z'});await bc('/test-alarm');
   assert.equal((await bc('/reserve')).allowed,false,'unknown outcome remains locked after midnight');
   await bc('/settle',{id:afterCooldown.id,usedMs:null,complete:true,retryUntil:Date.parse('2040-05-14T00:01:00Z')});
