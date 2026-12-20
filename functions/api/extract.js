@@ -64,6 +64,7 @@ export async function onRequestPost(context) {
     // Instagram increasingly serves a login/429 page at the canonical URL.
     // The public embed URL still contains the media JSON for public posts.
     let html = "";
+    let browserUnavailable = false;
     let pageResponse;
     try {
       pageResponse = await fetchPage(parsedUrl.toString());
@@ -142,9 +143,9 @@ export async function onRequestPost(context) {
           const rendered = await renderResponse.json();
           html = typeof rendered.result === "string" ? rendered.result : "";
           videoUrl = extractVideoUrl(html);
-        }
+        } else browserUnavailable = true;
       } catch {
-        // Report the normal not-found message below.
+        browserUnavailable = true;
       }
     }
 
@@ -205,6 +206,8 @@ export async function onRequestPost(context) {
         { headers: corsHeaders }
       );
     }
+
+    if (browserUnavailable) return Response.json({ code: "lookup_unavailable", error: "Instagram video lookup is temporarily unavailable. Retry later or upload a saved file. The post may also be private or unavailable." }, { status: 503, headers: corsHeaders });
 
     // A post description is metadata, never a substitute for spoken audio.
     if (caption) {

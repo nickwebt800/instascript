@@ -410,7 +410,7 @@ async function runUrlTranscription(instagramUrl) {
     }
 
     if (!extractRes.ok) {
-      showError(data?.error || `Instagram lookup returned ${extractRes.status}. Retry later or upload a saved file.`, true, "link");
+      showError(data?.error || "Instagram lookup is temporarily unavailable. Retry later or upload a saved file.", true, "link");
       return;
     }
 

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+const root=new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const ig=await import(pathToFileURL(root+'functions/api/extract.js').href);
+const yt=await import(pathToFileURL(root+'functions/api/youtube-transcript.js').href+'?quota-local');
+const guard=await import(pathToFileURL(root+'functions/_lib/guards.js').href);
+const actualFetch=globalThis.fetch, ActualDate=Date;
+let now=ActualDate.parse('2040-05-10T23:59:30Z'), browserMode='daily', browserCalls=0, jinaSuccess=false, plainSuccess=false, guardFailed=false, reserved=0,settled=0;
+globalThis.Date=class extends ActualDate {constructor(...a){super(...(a.length?a:[now]));} static now(){return now;}};
+globalThis.caches={default:{async match(){return undefined},async put(){}}};
+const binding={idFromName:n=>n,get(){return{async fetch(url){if(guardFailed)throw Error('simulated quota');if(String(url).endsWith('/reserve')){reserved++;return Response.json({allowed:true,id:'synthetic'})}if(String(url).endsWith('/settle')){settled++;return Response.json({allowed:true})}return Response.json({allowed:true})}}}};
+const env={CF_ACCOUNT_ID:'synthetic-account',CF_BROWSER_RENDERING_TOKEN:'synthetic-token',REQUEST_GUARD:binding};
+const meta='<meta property="og:video" content="https://video.cdninstagram.com/synthetic.mp4">';
+const pr={videoDetails:{title:'Sample'},playabilityStatus:{status:'OK'},captions:{playerCaptionsTracklistRenderer:{captionTracks:[{languageCode:'en',baseUrl:'https://www.youtube.com/api/timedtext?x=1',name:{simpleText:'English'}}]}}};
+const orig=globalThis.fetch;
+globalThis.fetch=async (url)=>{const s=String(url);if(s.includes('api.cloudflare.com')){browserCalls++;if(browserMode==='daily')return new Response('Browser time limit exceeded for today',{status:429});if(browserMode==='rate')return new Response('Rate limit exceeded',{status:429,headers:{'Retry-After':'30'}});if(browserMode==='ytsuccess')return Response.json({result:'ytInitialPlayerResponse = '+JSON.stringify(pr)},{headers:{'X-Browser-Ms-Used':'1000'}});if(browserMode==='igsuccess')return Response.json({result:meta},{headers:{'X-Browser-Ms-Used':'1000'}});return new Response('',{status:503})}if(s.includes('r.jina.ai'))return new Response(jinaSuccess?meta:'');if(s.includes('instagram.com'))return new Response('');if(s.includes('youtube.com/api/timedtext'))return Response.json({events:[{tStartMs:0,dDurationMs:1000,segs:[{utf8:'Example'}]}]});if(s.includes('youtube.com/youtubei/'))return Response.json(plainSuccess?pr:{});return new Response('',{status:200})};
+const ytcall=async()=>{let request=new Request('https://test.invalid/api/youtube-transcript',{method:'POST',body:JSON.stringify({v:'dQw4w9WgXcQ'})});let r=await yt.onRequestPost({request,env,waitUntil(){}});return {status:r.status,body:await r.json()}};
+const igcall=async()=>{let request=new Request('https://test.invalid/api/extract',{method:'POST',body:JSON.stringify({url:'https://www.instagram.com/reel/Test123/'})});let r=await ig.onRequestPost({request,env,waitUntil(){}});return {status:r.status,body:await r.json()}};
+try {
+ assert.equal(guard.browserRetryDelay(null, now),12000);assert.equal(guard.browserRetryDelay('bad',now),12000);assert.equal(guard.browserRetryDelay('0',now),12000);assert.equal(guard.browserRetryDelay('30',now),30000);assert.equal(guard.browserRetryDelay(new ActualDate(now+45000).toUTCString(),now),45000);assert.ok(guard.browserRetryDelay('999999999999999999999999',now)>30000);
+ let y=await ytcall();assert.equal(y.status,503);assert.equal(y.body.code,'lookup_unavailable');assert.equal(browserCalls,1);let old=browserCalls;
+ y=await ytcall();assert.equal(y.status,503);assert.equal(browserCalls,old,'daily 429 blocks retry until UTC day');
+ now=ActualDate.parse('2040-05-11T00:00:01Z');browserMode='ytsuccess';y=await ytcall();assert.equal(y.status,200);assert.equal(y.body.ok,true);assert.equal(browserCalls,old+1,'browser called again after UTC midnight');plainSuccess=true;y=await ytcall();assert.equal(y.status,200);assert.equal(y.body.source,'innertube');
+ plainSuccess=false;browserMode='rate';now+=13000;y=await ytcall();assert.equal(y.status,503);old=browserCalls;y=await ytcall();assert.equal(browserCalls,old,'rate 429 has short cooldown');
+ now+=13000;browserMode='ytsuccess';y=await ytcall();assert.equal(y.status,503);assert.equal(browserCalls,old,'30 second Retry-After survives the 12 second default');now+=18000;y=await ytcall();assert.equal(y.status,200);browserMode='igsuccess';let a=await igcall();assert.equal(a.status,200);assert.ok(a.body.videoUrl);
+ now+=13000;browserMode='daily';jinaSuccess=true;a=await igcall();assert.equal(a.status,200,'Jina success after browser 429');
+ jinaSuccess=false;a=await igcall();assert.equal(a.status,503);assert.equal(a.body.code,'lookup_unavailable');assert.match(a.body.error,/temporarily unavailable/);
+ now=ActualDate.parse('2040-05-11T23:59:50Z');browserMode='rate';y=await ytcall();assert.equal(y.status,503);old=browserCalls;now=ActualDate.parse('2040-05-12T00:00:05Z');browserMode='ytsuccess';y=await ytcall();assert.equal(y.status,503);assert.equal(browserCalls,old,'Retry-After remains effective across UTC midnight');now=ActualDate.parse('2040-05-12T00:00:21Z');y=await ytcall();assert.equal(y.status,200);assert.equal(browserCalls,old+1);
+ now+=13000;guardFailed=true;let r=await guard.checkRequestLimit(new Request('https://test.invalid/api/extract'),env);assert.equal(r.allowed,false);assert.equal(r.unavailable,true);let before=browserCalls;a=await igcall();assert.equal(a.status,503);assert.equal(browserCalls,before,'guard failure prevents costly browser call');
+ guardFailed=false;r=await guard.checkRequestLimit(new Request('https://test.invalid/api/extract'),env);assert.equal(r.allowed,true,'guard recovers');assert.ok(settled>0);console.log(JSON.stringify({youtube_daily429:'503_lookup_unavailable',youtube_cooldown_and_utc:'pass',youtube_free_source_recovery:'pass',instagram_browser429_jina:'200',instagram_browser429_all_failed:'503_unavailable',guard_unavailable:'denied',guarded_browser_not_called:true,workers_platform_1027:'not_exercised'}));
+} finally {globalThis.fetch=actualFetch;globalThis.Date=ActualDate;}

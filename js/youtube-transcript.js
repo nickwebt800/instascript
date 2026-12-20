@@ -303,16 +303,23 @@ async function run(event) {
   }
 
   setStatus("Looking up the caption tracks for this video...");
-  let meta;
+  let meta, response;
   try {
-    const response = await fetch(API + "?v=" + encodeURIComponent(url));
-    meta = await response.json();
+    response = await fetch(API + "?v=" + encodeURIComponent(url));
   } catch (err) {
     setBusy(false);
     fail("Could not reach this site's caption service. Check your connection and try again.");
     return;
   }
-  if (!meta.ok) {
+  try {
+    meta = await response.json();
+    if (!meta || typeof meta !== "object" || Array.isArray(meta)) throw new Error("Invalid response");
+  } catch (err) {
+    setBusy(false);
+    fail("The caption lookup service returned an unreadable response. Try again later.");
+    return;
+  }
+  if (!response.ok || !meta.ok) {
     setBusy(false);
     fail(meta.message || "This lookup did not return a readable caption track. Try again.");
     return;

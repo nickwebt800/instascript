@@ -1,4 +1,4 @@
-import { guardedBrowserFetch } from "../_lib/guards.js";
+import { guardedBrowserFetch, browserRetryDelay } from "../_lib/guards.js";
 
 // Cloudflare Pages Function: /api/youtube-transcript
 // Reads the caption track a YouTube video already has. It never transcribes
@@ -49,7 +49,6 @@ const CONSENT_COOKIE =
 // Spend is per-isolate, so it is an approximation: the 8 minute line sits well
 // inside the 10 minute cap to leave room for other isolates.
 const BROWSER_BUDGET_MS = 8 * 60 * 1000;
-const BROWSER_RATE_PAUSE_MS = 12_000;
 let spend = { day: "", ms: 0, blockedUntil: 0, rateLimitedUntil: 0 };
 
 function utcDay() {
@@ -68,7 +67,7 @@ function msUntilUtcMidnight() {
 
 function rollSpend() {
   const day = utcDay();
-  if (spend.day !== day) spend = { day, ms: 0, blockedUntil: 0, rateLimitedUntil: 0 };
+  if (spend.day !== day) spend = { day, ms: 0, blockedUntil: 0, rateLimitedUntil: spend.rateLimitedUntil };
 }
 
 function browserBudgetLeft() {
@@ -95,9 +94,9 @@ function markBrowserExhausted() {
 //   everything else - the Free plan rate limit (1 request every 10 seconds).
 //    Pause briefly and carry on; shutting the page down for a day over that
 //    would be far worse than the limit itself.
-function markRateLimited() {
+function markRateLimited(retryAfter) {
   rollSpend();
-  spend.rateLimitedUntil = Date.now() + BROWSER_RATE_PAUSE_MS;
+  spend.rateLimitedUntil = Math.max(spend.rateLimitedUntil, Date.now() + browserRetryDelay(retryAfter));
 }
 
 function json(body, status = 200, extra = {}) {
@@ -329,7 +328,7 @@ async function tracksFromBrowserRendering(videoId, env, debug, context) {
           debug.push({ step: "browser-rendering", status: 429, exhausted: "daily limit" });
           return { budgetExhausted: true };
         }
-        markRateLimited();
+        markRateLimited(res.headers.get("Retry-After"));
         debug.push({ step: "browser-rendering", status: 429, rateLimited: true });
         break;
       }

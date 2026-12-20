@@ -2,6 +2,17 @@ import { boundedFetch } from "./http.js";
 
 const localClients = new Map();
 let localBrowser = { day: "", used: 0, next: 0, leases: new Map() };
+let browserRetryUntil = 0;
+
+export function browserRetryDelay(value, now = Date.now()) {
+  if (!value) return 12000;
+  const text = value.trim();
+  let delay = NaN;
+  if (/^\d+$/.test(text)) delay = Math.min(Number(text) * 1000, Number.MAX_SAFE_INTEGER - now);
+  else if (/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4} \d{2}:\d{2}:\d{2} GMT$/.test(text)) delay = Date.parse(text) - now;
+  if (!Number.isFinite(delay)) return 12000;
+  return Math.max(12000, Math.min(delay, Number.MAX_SAFE_INTEGER - now));
+}
 
 async function shared(env, name, action, data = {}, signal) {
   if (signal?.aborted) throw new Error("Cancelled");
@@ -67,6 +78,7 @@ export function guardedBrowserFetch(env, url, options, { deadline = Infinity, wa
 }
 
 async function runGuardedBrowserFetch(env, url, options, deadline) {
+  if (Date.now() < browserRetryUntil) throw new Error("Browser lookup temporarily rate-limited");
   let lease;
   try { lease = await reserveBrowser(env); } catch { throw new Error("Browser quota guard unavailable"); }
   if (!lease.allowed) throw new Error("Browser lookup quota temporarily unavailable");
@@ -79,6 +91,10 @@ async function runGuardedBrowserFetch(env, url, options, deadline) {
     const header = response.headers.get("X-Browser-Ms-Used");
     const measured = header && /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(header.trim()) ? Number(header) : NaN;
     if (Number.isFinite(measured) && measured > 0) usedMs = measured;
-    return new Response(bytes, { status: response.status, headers: { "Content-Type": "application/json", "X-Browser-Ms-Used": String(usedMs || 0), "Cache-Control": "no-store" } });
+    const retryAfter = response.headers.get("Retry-After");
+    if (response.status === 429) browserRetryUntil = Math.max(browserRetryUntil, Date.now() + browserRetryDelay(retryAfter));
+    const headers = { "Content-Type": "application/json", "X-Browser-Ms-Used": String(usedMs || 0), "Cache-Control": "no-store" };
+    if (retryAfter !== null) headers["Retry-After"] = retryAfter;
+    return new Response(bytes, { status: response.status, headers });
   } finally { try { await settleBrowser(env, lease, usedMs); } catch { /* Keep the conservative reservation. */ } }
 }
