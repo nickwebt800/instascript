@@ -54,15 +54,23 @@ export async function checkRequestLimit(request, env) {
 
 export async function reserveBrowser(env) {
   const day = new Date().toISOString().slice(0, 10);
-  if (env?.REQUEST_GUARD) return shared(env, "browser-budget", "/reserve");
+  if (env?.REQUEST_GUARD) {
+    const result = await shared(env, "browser-budget", "/reserve", { protocol: 2 });
+    if (result?.protocol !== 2) throw new Error("Browser guard upgrade required");
+    return result;
+  }
   if (localBrowser.day !== day) localBrowser = { day, used: 0, next: 0, leases: new Map() };
   if (Date.now() < localBrowser.next || localBrowser.used + 50000 > 480000) return { allowed: false };
   const id = crypto.randomUUID(); localBrowser.used += 50000; localBrowser.next = Date.now() + 12000;
   localBrowser.leases.set(id, 50000); return { allowed: true, id };
 }
 
-async function settleBrowser(env, lease, usedMs) {
-  if (env?.REQUEST_GUARD) { await shared(env, "browser-budget", "/settle", { id: lease.id, usedMs }); return; }
+async function settleBrowser(env, lease, usedMs, complete, retryUntil) {
+  if (env?.REQUEST_GUARD) {
+    const result = await shared(env, "browser-budget", "/settle", { protocol: 2, id: lease.id, usedMs, complete, retryUntil });
+    if (result?.protocol !== 2 || !result.allowed) throw new Error("Browser guard settlement failed");
+    return;
+  }
   const reserved = localBrowser.leases.get(lease.id);
   if (!reserved) return;
   if (Number.isFinite(usedMs) && usedMs > 0) localBrowser.used += usedMs - reserved;
@@ -83,6 +91,7 @@ async function runGuardedBrowserFetch(env, url, options, deadline) {
   try { lease = await reserveBrowser(env); } catch { throw new Error("Browser quota guard unavailable"); }
   if (!lease.allowed) throw new Error("Browser lookup quota temporarily unavailable");
   let usedMs = null;
+  let complete = false, retryUntil = 0;
   try {
     const timeout = Math.min(50000, deadline - Date.now());
     if (timeout <= 0) throw new Error("Browser lookup timed out");
@@ -92,9 +101,13 @@ async function runGuardedBrowserFetch(env, url, options, deadline) {
     const measured = header && /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(header.trim()) ? Number(header) : NaN;
     if (Number.isFinite(measured) && measured > 0) usedMs = measured;
     const retryAfter = response.headers.get("Retry-After");
-    if (response.status === 429) browserRetryUntil = Math.max(browserRetryUntil, Date.now() + browserRetryDelay(retryAfter));
+    if (response.status === 429) {
+      retryUntil = Math.floor(Date.now() + browserRetryDelay(retryAfter));
+      browserRetryUntil = Math.max(browserRetryUntil, retryUntil);
+    }
+    complete = true;
     const headers = { "Content-Type": "application/json", "X-Browser-Ms-Used": String(usedMs || 0), "Cache-Control": "no-store" };
     if (retryAfter !== null) headers["Retry-After"] = retryAfter;
     return new Response(bytes, { status: response.status, headers });
-  } finally { try { await settleBrowser(env, lease, usedMs); } catch { /* Keep the conservative reservation. */ } }
+  } finally { try { await settleBrowser(env, lease, usedMs, complete, retryUntil); } catch { /* Keep the conservative reservation and shared lock. */ } }
 }

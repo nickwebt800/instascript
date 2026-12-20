@@ -8,7 +8,7 @@ const actualFetch=globalThis.fetch, ActualDate=Date;
 let now=ActualDate.parse('2040-05-10T23:59:30Z'), browserMode='daily', browserCalls=0, jinaSuccess=false, plainSuccess=false, guardFailed=false, reserved=0,settled=0;
 globalThis.Date=class extends ActualDate {constructor(...a){super(...(a.length?a:[now]));} static now(){return now;}};
 globalThis.caches={default:{async match(){return undefined},async put(){}}};
-const binding={idFromName:n=>n,get(){return{async fetch(url){if(guardFailed)throw Error('simulated quota');if(String(url).endsWith('/reserve')){reserved++;return Response.json({allowed:true,id:'synthetic'})}if(String(url).endsWith('/settle')){settled++;return Response.json({allowed:true})}return Response.json({allowed:true})}}}};
+const binding={idFromName:n=>n,get(){return{async fetch(url){if(guardFailed)throw Error('simulated quota');if(String(url).endsWith('/reserve')){reserved++;return Response.json({allowed:true,id:'synthetic',protocol:2})}if(String(url).endsWith('/settle')){settled++;return Response.json({allowed:true,protocol:2})}return Response.json({allowed:true,protocol:2})}}}};
 const env={CF_ACCOUNT_ID:'synthetic-account',CF_BROWSER_RENDERING_TOKEN:'synthetic-token',REQUEST_GUARD:binding};
 const meta='<meta property="og:video" content="https://video.cdninstagram.com/synthetic.mp4">';
 const pr={videoDetails:{title:'Sample'},playabilityStatus:{status:'OK'},captions:{playerCaptionsTracklistRenderer:{captionTracks:[{languageCode:'en',baseUrl:'https://www.youtube.com/api/timedtext?x=1',name:{simpleText:'English'}}]}}};

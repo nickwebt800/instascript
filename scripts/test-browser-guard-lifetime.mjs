@@ -6,13 +6,13 @@ let used = 0, outstanding = false, failSettle = false, started;
 const env = { REQUEST_GUARD: { idFromName: name => name, get(name) {
   assert.equal(name, 'browser-budget');
   return { async fetch(url, options) {
-    if (url.endsWith('/reserve')) { used += 50000; outstanding = true; return Response.json({ allowed: true, id: 'test-lease' }); }
+    if (url.endsWith('/reserve')) { used += 50000; outstanding = true; return Response.json({ allowed: true, id: 'test-lease', protocol: 2 }); }
     assert.ok(url.endsWith('/settle'));
     if (failSettle) throw Error('unavailable');
     const body = JSON.parse(options.body);
     if (body.usedMs > 0) used += body.usedMs - 50000;
     outstanding = false;
-    return Response.json({ allowed: true });
+    return Response.json({ allowed: true, protocol: 2 });
   } };
 } } };
 const run = (options = {}) => {

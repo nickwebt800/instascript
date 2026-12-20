@@ -31,7 +31,8 @@ export class TestGuard extends RequestGuard {
       return Response.json({ok:true});
     }
     if (path === '/test-alarm') { await this.alarm(); return Response.json({ok:true}); }
-    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter')});
+    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter'), gate: await this.state.storage.get('browserGate')});
+    if (path === '/test-restart-reserve') return new RequestGuard(this.state).fetch(new Request('https://guard.internal/reserve', {method:'POST',body:JSON.stringify({protocol:2})}));
     return await super.fetch(request);
     } catch (error) { return Response.json({ error: String(error.stack) }, {status:500}); }
   }
@@ -52,33 +53,54 @@ try {
     const result = await response.json(); assert.equal(response.status, 200, JSON.stringify(result)); return result;
   };
   const bc = async (path, body = {}) => {
-    const response = await mf.dispatchFetch('https://guard.internal' + path + '?name=browser-boundary-test', { method: 'POST', body: JSON.stringify(body) });
+    const response = await mf.dispatchFetch('https://guard.internal' + path + '?name=browser-boundary-test', { method: 'POST', body: JSON.stringify({...body,protocol:2}) });
     assert.equal(response.status, 200); return response.json();
   };
   await bc('/test-seed', {time:'2040-05-10T23:59:50Z'});
   const previous = await bc('/reserve'); assert.equal(previous.allowed, true);
   assert.equal((await bc('/test-state')).counter.used, 50000);
   await bc('/test-seed', {time:'2040-05-11T00:00:01Z'});
-  assert.equal((await bc('/settle', {id:previous.id, usedMs:3000})).allowed, false, 'late prior-day settlement is rejected');
+  assert.equal((await bc('/reserve')).allowed, false, 'pending lock survives UTC midnight');
+  assert.equal((await bc('/settle', {id:previous.id, usedMs:3000, complete:true})).allowed, true, 'late outcome releases lock without altering prior day');
   let state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-10'); assert.equal(state.used,50000);
   const today=await bc('/reserve'); assert.equal(today.allowed,true);
   state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,50000);
   assert.equal((await bc('/settle',{id:previous.id,usedMs:3000})).allowed,false);
   assert.equal((await bc('/test-state')).counter.used,50000,'old lease cannot reduce new-day usage');
-  assert.equal((await bc('/settle',{id:today.id,usedMs:61000})).allowed,true);
+  assert.equal((await bc('/settle',{id:today.id,usedMs:61000,complete:true})).allowed,true);
   state=(await bc('/test-state')).counter; assert.equal(state.used,61000,'usage over reservation is counted');
   assert.equal((await bc('/settle',{id:today.id,usedMs:1})).allowed,false,'duplicate settlement rejected');
   await bc('/test-seed', {time:'2040-05-11T00:00:20Z'});
   const unknown=await bc('/reserve'); assert.equal(unknown.allowed,true);
-  assert.equal((await bc('/settle',{id:unknown.id,usedMs:null})).allowed,true);
+  assert.equal((await bc('/settle',{id:unknown.id,usedMs:null,complete:true})).allowed,true);
   assert.equal((await bc('/test-state')).counter.used,111000,'missing usage retains entire reservation');
   await bc('/test-seed', {time:'2040-05-11T23:59:50Z'});
   const alarmLease=await bc('/reserve'); assert.equal(alarmLease.allowed,true);
   await bc('/test-seed', {time:'2040-05-12T00:00:01Z'});
   await bc('/test-alarm');
-  assert.equal((await bc('/settle',{id:alarmLease.id,usedMs:3000})).allowed,false,'midnight cleanup rejects old settlement');
+  assert.equal((await bc('/reserve')).allowed,false,'midnight alarm preserves pending lock');
+  assert.equal((await bc('/settle',{id:alarmLease.id,usedMs:3000,complete:true})).allowed,true,'old outcome releases lock without refund');
   assert.equal((await bc('/reserve')).allowed,true);
   assert.equal((await bc('/test-state')).counter.used,50000,'midnight cleanup does not refund a new reservation');
+  await bc('/test-seed', {time:'2040-05-12T00:01:00Z'});
+  const recovery = (await bc('/test-state')).gate.pending;
+  await bc('/settle',{id:recovery,usedMs:null,complete:true});
+  const concurrent=await Promise.all(Array.from({length:8},()=>bc('/reserve')));
+  assert.equal(concurrent.filter(v=>v.allowed).length,1,'only one browser request can be in flight');
+  const lease=concurrent.find(v=>v.allowed);
+  assert.equal((await bc('/test-restart-reserve')).allowed,false,'new guard instance reads persisted pending lock');
+  await bc('/settle',{id:lease.id,usedMs:2000,complete:true,retryUntil:Date.parse('2040-05-13T00:00:20Z')});
+  await bc('/test-seed',{time:'2040-05-13T00:00:01Z'});await bc('/test-alarm');
+  assert.equal((await bc('/test-restart-reserve')).allowed,false,'cooldown survives midnight alarm and guard restart');
+  await bc('/test-seed',{time:'2040-05-13T00:00:21Z'});
+  const afterCooldown=await bc('/reserve');assert.equal(afterCooldown.allowed,true,'request resumes after cooldown');
+  await bc('/settle',{id:afterCooldown.id,usedMs:null,complete:false});
+  await bc('/test-seed',{time:'2040-05-14T00:00:21Z'});await bc('/test-alarm');
+  assert.equal((await bc('/reserve')).allowed,false,'unknown outcome remains locked after midnight');
+  await bc('/settle',{id:afterCooldown.id,usedMs:null,complete:true,retryUntil:Date.parse('2040-05-14T00:01:00Z')});
+  assert.equal((await bc('/reserve')).allowed,false,'recovered settlement installs cooldown atomically');
+  await bc('/test-seed',{time:'2040-05-14T00:01:01Z'});assert.equal((await bc('/reserve')).allowed,true);
+  console.log('PASS: concurrent reservation, persisted lock, restart, UTC rollover, unknown outcome and recovered cooldown.');
   console.log('PASS: prior-day settlement rejected, new-day isolated, duplicate rejected, over-reservation and missing usage retained.');
 
 } finally { await mf.dispose(); }

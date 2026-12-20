@@ -29,19 +29,34 @@ export class RequestGuard {
         if (current.count >= 20) return { allowed: false, retryAfter: Math.max(1, Math.ceil((current.until - now) / 1000)) };
         current.count++;
       } else if (action === "/reserve") {
+        const gate = await storage.get("browserGate");
+        if (body.protocol !== 2) return { allowed: false, protocol: 2 };
+        if (gate?.pending || now < (gate?.retryUntil || 0)) return { allowed: false, protocol: 2 };
         if (!current || current.day !== day) current = { day, used: 0, next: 0, leases: {} };
-        if (now < current.next || current.used + 50000 > 480000) return { allowed: false };
+        if (now < current.next || current.used + 50000 > 480000) return { allowed: false, protocol: 2 };
         const id = crypto.randomUUID();
         current.used += 50000; current.next = now + 12000; current.leases[id] = 50000;
         await storage.put("counter", current);
-        return { allowed: true, id };
+        await storage.put("browserGate", { pending: id, retryUntil: gate?.retryUntil || 0 });
+        return { allowed: true, id, protocol: 2 };
       } else if (action === "/settle") {
-        if (!current || current.day !== day || !current.leases?.[body.id]) return { allowed: false };
-        const reserved = current.leases[body.id];
-        // Missing usage headers retain the full reservation; never assume zero.
-        const actual = Number(body.usedMs);
-        if (Number.isFinite(actual) && actual > 0) current.used += actual - reserved;
-        delete current.leases[body.id];
+        const gate = await storage.get("browserGate");
+        if (body.protocol !== 2 || !gate?.pending || gate.pending !== body.id) return { allowed: false, protocol: 2 };
+        if (current?.day === day && current.leases?.[body.id]) {
+          const reserved = current.leases[body.id];
+          const actual = Number(body.usedMs);
+          if (Number.isFinite(actual) && actual > 0) current.used += actual - reserved;
+          delete current.leases[body.id];
+          await storage.put("counter", current);
+        }
+        // Unknown upstream outcomes remain locked until an operator investigates.
+        if (body.complete === true) {
+          const until = Number(body.retryUntil);
+          gate.retryUntil = Number.isSafeInteger(until) && until > now ? Math.max(gate.retryUntil || 0, until) : gate.retryUntil || 0;
+          gate.pending = null;
+          await storage.put("browserGate", gate);
+        }
+        return { allowed: true, protocol: 2, locked: !!gate.pending };
       } else return { allowed: false };
       await storage.put("counter", current);
       return { allowed: true };
@@ -52,7 +67,17 @@ export class RequestGuard {
   }
   async alarm() {
     const existing = await this.state.storage.get("herascrape");
-    if (!existing) { await this.state.storage.deleteAll(); return; }
+    const gate = await this.state.storage.get("browserGate");
+    if (!existing && !gate) { await this.state.storage.deleteAll(); return; }
+    if (gate) {
+      const now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
+      const counter = await this.state.storage.get("counter");
+      if (counter?.day && counter.day !== today) await this.state.storage.delete("counter");
+      if (!gate.pending && now >= (gate.retryUntil || 0)) await this.state.storage.delete("browserGate");
+      if (counter?.day === today) await this.state.storage.setAlarm(Date.parse(today + "T00:00:00Z") + 86400000);
+      else if (!gate.pending && gate.retryUntil > now) await this.state.storage.setAlarm(gate.retryUntil);
+    }
+    if (!existing) return;
     await this.state.storage.transaction(async storage => {
       const paid = await storage.get("herascrape");
       if (!paid) return;
