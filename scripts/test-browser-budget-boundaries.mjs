@@ -64,18 +64,18 @@ try {
   assert.equal((await bc('/reserve')).allowed, false, 'pending lock survives UTC midnight');
   assert.equal((await bc('/settle', {id:previous.id, usedMs:3000, complete:true})).allowed, true, 'late outcome releases lock without altering prior day');
   assert.equal((await bc('/test-state')).gate.startedAt,null,'resolved lock no longer carries start time');
-  let state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-10'); assert.equal(state.used,50000);
+  let state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,50000,'cross-day completion reserves new-day usage');
   const today=await bc('/reserve'); assert.equal(today.allowed,true);
-  state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,50000);
+  state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,100000);
   assert.equal((await bc('/settle',{id:previous.id,usedMs:3000})).allowed,false);
-  assert.equal((await bc('/test-state')).counter.used,50000,'old lease cannot reduce new-day usage');
+  assert.equal((await bc('/test-state')).counter.used,100000,'old lease cannot reduce new-day usage');
   assert.equal((await bc('/settle',{id:today.id,usedMs:61000,complete:true})).allowed,true);
-  state=(await bc('/test-state')).counter; assert.equal(state.used,61000,'usage over reservation is counted');
+  state=(await bc('/test-state')).counter; assert.equal(state.used,111000,'usage over reservation is counted');
   assert.equal((await bc('/settle',{id:today.id,usedMs:1})).allowed,false,'duplicate settlement rejected');
   await bc('/test-seed', {time:'2040-05-11T00:00:20Z'});
   const unknown=await bc('/reserve'); assert.equal(unknown.allowed,true);
   assert.equal((await bc('/settle',{id:unknown.id,usedMs:null,complete:true})).allowed,true);
-  assert.equal((await bc('/test-state')).counter.used,111000,'missing usage retains entire reservation');
+  assert.equal((await bc('/test-state')).counter.used,161000,'missing usage retains entire reservation');
   await bc('/test-seed', {time:'2040-05-11T23:59:50Z'});
   const alarmLease=await bc('/reserve'); assert.equal(alarmLease.allowed,true);
   await bc('/test-seed', {time:'2040-05-12T00:00:01Z'});
@@ -83,7 +83,7 @@ try {
   assert.equal((await bc('/reserve')).allowed,false,'midnight alarm preserves pending lock');
   assert.equal((await bc('/settle',{id:alarmLease.id,usedMs:3000,complete:true})).allowed,true,'old outcome releases lock without refund');
   assert.equal((await bc('/reserve')).allowed,true);
-  assert.equal((await bc('/test-state')).counter.used,50000,'midnight cleanup does not refund a new reservation');
+  assert.equal((await bc('/test-state')).counter.used,100000,'midnight cleanup retains both cross-day and new reservation');
   await bc('/test-seed', {time:'2040-05-12T00:01:00Z'});
   const recovery = (await bc('/test-state')).gate.pending;
   await bc('/settle',{id:recovery,usedMs:null,complete:true});
@@ -100,10 +100,11 @@ try {
   assert.ok((await bc('/test-state')).counter.leases[afterCooldown.id], 'unknown outcome remains visible as an outstanding reservation');
   await bc('/test-seed',{time:'2040-05-14T00:00:21Z'});await bc('/test-alarm');
   assert.equal((await bc('/reserve')).allowed,false,'unknown outcome remains locked after midnight');
-  await bc('/settle',{id:afterCooldown.id,usedMs:null,complete:true,retryUntil:Date.parse('2040-05-14T00:01:00Z')});
+  await bc('/settle',{id:afterCooldown.id,usedMs:61000,complete:true,retryUntil:Date.parse('2040-05-14T00:01:00Z')});
+  assert.equal((await bc('/test-state')).counter.used,61000,'cross-day measured usage above reservation is not underestimated');
   assert.equal((await bc('/reserve')).allowed,false,'recovered settlement installs cooldown atomically');
   await bc('/test-seed',{time:'2040-05-14T00:01:01Z'});assert.equal((await bc('/reserve')).allowed,true);
   console.log('PASS: concurrent reservation, persisted lock, restart, UTC rollover, unknown outcome and recovered cooldown.');
-  console.log('PASS: prior-day settlement rejected, new-day isolated, duplicate rejected, over-reservation and missing usage retained.');
+  console.log('PASS: cross-day conservative charge, duplicate rejection, over-reservation and missing usage retained.');
 
 } finally { await mf.dispose(); }

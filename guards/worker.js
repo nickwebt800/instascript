@@ -48,6 +48,14 @@ export class RequestGuard {
           if (Number.isFinite(actual) && actual > 0) current.used += actual - reserved;
           delete current.leases[body.id];
           await storage.put("counter", current);
+        } else if (body.complete === true) {
+          // A request spanning midnight may consume time on both UTC days.
+          // Keep the prior reservation and charge the new day conservatively.
+          const actual = Number(body.usedMs);
+          const charge = Number.isFinite(actual) && actual > 0 ? Math.max(50000, actual) : 50000;
+          if (!current || current.day !== day) current = { day, used: 0, next: now, leases: {} };
+          current.used += charge;
+          await storage.put("counter", current);
         }
         // Unknown upstream outcomes remain locked until an operator investigates.
         if (body.complete === true) {
