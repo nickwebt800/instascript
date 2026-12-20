@@ -37,7 +37,7 @@ export class RequestGuard {
         const id = crypto.randomUUID();
         current.used += 50000; current.next = now + 12000; current.leases[id] = 50000;
         await storage.put("counter", current);
-        await storage.put("browserGate", { pending: id, retryUntil: gate?.retryUntil || 0 });
+        await storage.put("browserGate", { pending: id, startedAt: now, updatedAt: now, retryUntil: gate?.retryUntil || 0 });
         return { allowed: true, id, protocol: 2 };
       } else if (action === "/settle") {
         const gate = await storage.get("browserGate");
@@ -54,6 +54,8 @@ export class RequestGuard {
           const until = Number(body.retryUntil);
           gate.retryUntil = Number.isSafeInteger(until) && until > now ? Math.max(gate.retryUntil || 0, until) : gate.retryUntil || 0;
           gate.pending = null;
+          gate.startedAt = null;
+          gate.updatedAt = now;
           await storage.put("browserGate", gate);
         }
         return { allowed: true, protocol: 2, locked: !!gate.pending };

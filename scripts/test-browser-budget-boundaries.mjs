@@ -59,9 +59,11 @@ try {
   await bc('/test-seed', {time:'2040-05-10T23:59:50Z'});
   const previous = await bc('/reserve'); assert.equal(previous.allowed, true);
   assert.equal((await bc('/test-state')).counter.used, 50000);
+  assert.equal((await bc('/test-state')).gate.startedAt,Date.parse('2040-05-10T23:59:50Z'));
   await bc('/test-seed', {time:'2040-05-11T00:00:01Z'});
   assert.equal((await bc('/reserve')).allowed, false, 'pending lock survives UTC midnight');
   assert.equal((await bc('/settle', {id:previous.id, usedMs:3000, complete:true})).allowed, true, 'late outcome releases lock without altering prior day');
+  assert.equal((await bc('/test-state')).gate.startedAt,null,'resolved lock no longer carries start time');
   let state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-10'); assert.equal(state.used,50000);
   const today=await bc('/reserve'); assert.equal(today.allowed,true);
   state=(await bc('/test-state')).counter; assert.equal(state.day,'2040-05-11'); assert.equal(state.used,50000);
