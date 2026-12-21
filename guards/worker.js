@@ -39,6 +39,34 @@ export class RequestGuard {
         await storage.put("counter", current);
         await storage.put("browserGate", { pending: id, startedAt: now, updatedAt: now, retryUntil: gate?.retryUntil || 0 });
         return { allowed: true, id, protocol: 2 };
+      } else if (action === "/operator-recover") {
+        // Internal binding only. The caller must independently verify termination,
+        // usage and upstream cooldown; these assertions are not provider proof.
+        const gate = await storage.get("browserGate");
+        const amount = body.conservativeMs, until = body.retryUntil;
+        if (body.protocol !== 2 || body.evidenceConfirmed !== true || !gate?.pending ||
+            typeof body.id !== "string" || body.id !== gate.pending ||
+            !Number.isSafeInteger(gate.startedAt) || !Number.isSafeInteger(gate.updatedAt) ||
+            body.startedAt !== gate.startedAt || body.updatedAt !== gate.updatedAt ||
+            gate.updatedAt < gate.startedAt || gate.updatedAt > now || now - gate.startedAt < 120000 ||
+            !Number.isSafeInteger(amount) || amount < 50000 ||
+            !Number.isSafeInteger(until) || until < now + 12000) return { allowed: false, protocol: 2 };
+        if (!current || current.day !== day) current = { day, used: 0, next: now, leases: {} };
+        const reserved = current.leases?.[body.id];
+        if (reserved !== undefined && (!Number.isFinite(reserved) || reserved <= 0)) return { allowed: false, protocol: 2 };
+        const extra = reserved ? Math.max(reserved, amount) - reserved : amount;
+        if (!Number.isFinite(current.used) || current.used < 0 || !Number.isFinite(extra) || extra < 0 ||
+            current.used + extra > Number.MAX_SAFE_INTEGER) return { allowed: false, protocol: 2 };
+        if (reserved) {
+          current.used += extra;
+          delete current.leases[body.id];
+        } else current.used += amount;
+        gate.pending = null; gate.startedAt = null; gate.updatedAt = now;
+        gate.retryUntil = Math.max(gate.retryUntil || 0, until);
+        await storage.put("counter", current);
+        await storage.put("browserGate", gate);
+        await storage.put("browserRecoveryAudit", { day, recoveredAt: now, conservativeMs: amount });
+        return { allowed: true, protocol: 2 };
       } else if (action === "/settle") {
         const gate = await storage.get("browserGate");
         if (body.protocol !== 2 || !gate?.pending || gate.pending !== body.id) return { allowed: false, protocol: 2 };
@@ -82,6 +110,8 @@ export class RequestGuard {
     if (gate) {
       const now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
       const counter = await this.state.storage.get("counter");
+      const audit = await this.state.storage.get("browserRecoveryAudit");
+      if (audit && audit.day !== today) await this.state.storage.delete("browserRecoveryAudit");
       if (counter?.day && counter.day !== today) await this.state.storage.delete("counter");
       if (!gate.pending && now >= (gate.retryUntil || 0)) await this.state.storage.delete("browserGate");
       if (counter?.day === today) await this.state.storage.setAlarm(Date.parse(today + "T00:00:00Z") + 86400000);

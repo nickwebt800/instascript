@@ -31,7 +31,7 @@ export class TestGuard extends RequestGuard {
       return Response.json({ok:true});
     }
     if (path === '/test-alarm') { await this.alarm(); return Response.json({ok:true}); }
-    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter'), gate: await this.state.storage.get('browserGate')});
+    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter'), gate: await this.state.storage.get('browserGate'), audit: await this.state.storage.get('browserRecoveryAudit')});
     if (path === '/test-restart-reserve') return new RequestGuard(this.state).fetch(new Request('https://guard.internal/reserve', {method:'POST',body:JSON.stringify({protocol:2})}));
     return await super.fetch(request);
     } catch (error) { return Response.json({ error: String(error.stack) }, {status:500}); }
@@ -104,6 +104,28 @@ try {
   assert.equal((await bc('/test-state')).counter.used,61000,'cross-day measured usage above reservation is not underestimated');
   assert.equal((await bc('/reserve')).allowed,false,'recovered settlement installs cooldown atomically');
   await bc('/test-seed',{time:'2040-05-14T00:01:01Z'});assert.equal((await bc('/reserve')).allowed,true);
+  const pending=(await bc('/test-state')).gate;
+  const recoveryArgs={id:pending.pending,startedAt:pending.startedAt,updatedAt:pending.updatedAt,evidenceConfirmed:true,conservativeMs:50000,retryUntil:Date.parse('2040-05-15T00:05:00Z')};
+  assert.equal((await bc('/operator-recover',recoveryArgs)).allowed,false,'early recovery denied');
+  await bc('/test-seed',{time:'2040-05-15T00:04:00Z'});await bc('/test-alarm');
+  for(const invalid of [{id:'wrong'},{startedAt:pending.startedAt+1},{updatedAt:pending.updatedAt+1},{evidenceConfirmed:false},{conservativeMs:49999},{retryUntil:Date.parse('2040-05-15T00:04:01Z')}])
+    assert.equal((await bc('/operator-recover',{...recoveryArgs,...invalid})).allowed,false,'unproven or stale recovery denied');
+  assert.equal((await bc('/reserve')).allowed,false,'failed recovery leaves lock in place');
+  assert.equal((await bc('/operator-recover',{...recoveryArgs,conservativeMs:61000})).allowed,true);
+  state=await bc('/test-state');assert.equal(state.counter.used,61000,'cross-day recovery never refunds unknown use');assert.equal(state.gate.pending,null);
+  assert.deepEqual(Object.keys(state.audit).sort(),['conservativeMs','day','recoveredAt']);
+  assert.equal((await bc('/operator-recover',recoveryArgs)).allowed,false,'recovery cannot be replayed');
+  assert.equal((await bc('/reserve')).allowed,false,'recovery respects confirmed cooldown');
+  await bc('/test-seed',{time:'2040-05-15T00:05:01Z'});assert.equal((await bc('/reserve')).allowed,true);
+  const sameDay=await bc('/test-state'), gate=sameDay.gate;
+  await bc('/test-seed',{time:'2040-05-15T00:07:02Z'});
+  const args={id:gate.pending,startedAt:gate.startedAt,updatedAt:gate.updatedAt,evidenceConfirmed:true,conservativeMs:50000,retryUntil:Date.parse('2040-05-15T00:08:00Z')};
+  const simultaneous=await Promise.all([bc('/operator-recover',args),bc('/operator-recover',args)]);
+  assert.equal(simultaneous.filter(x=>x.allowed).length,1,'only one simultaneous recovery succeeds');
+  assert.equal((await bc('/test-state')).counter.used,sameDay.counter.used,'same-day recovery never refunds the reservation');
+  await bc('/test-seed',{time:'2040-05-16T00:00:01Z'});await bc('/test-alarm');
+  assert.equal((await bc('/test-state')).audit,undefined,'aggregate recovery record is removed after UTC day-end');
+  console.log('PASS: conservative private recovery, evidence checks, compare-and-set, replay and cooldown.');
   console.log('PASS: concurrent reservation, persisted lock, restart, UTC rollover, unknown outcome and recovered cooldown.');
   console.log('PASS: cross-day conservative charge, duplicate rejection, over-reservation and missing usage retained.');
 
