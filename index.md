@@ -151,6 +151,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Literal Transcript Text Review](https://instascript.app/qualitative-transcript-literal-text) — Keep transcript passages as literal text during spreadsheet handoffs. Original fictional review decisions, reproducible policy checks and a manual worksheet.
 - [Unicode Transcript Quote Positions](https://instascript.app/qualitative-transcript-normalization) — Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.
 - [Empty Interview Matrix Cells](https://instascript.app/qualitative-empty-answer-cells) — Keep blank interview matrix cells distinct from recorded negative answers. A fictional four-card exercise, runnable checks and a manual status worksheet.
+- [Confidence Review and Missing Speech](https://instascript.app/qualitative-confidence-review-omissions) — Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet.
 
 ### YouTube tools
 

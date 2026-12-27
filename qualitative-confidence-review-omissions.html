@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Low-Confidence Word Review Miss an Interview Passage?</title><meta name="description" content="Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet.">
+<link rel="canonical" href="https://instascript.app/qualitative-confidence-review-omissions"><link rel="alternate" type="text/markdown" href="/qualitative-confidence-review-omissions.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Can Low-Confidence Word Review Miss an Interview Passage?"><meta property="og:description" content="Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet."><meta property="og:url" content="https://instascript.app/qualitative-confidence-review-omissions"><meta property="og:image" content="https://instascript.app/assets/logo-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can Low-Confidence Word Review Miss an Interview Passage?"><meta name="twitter:description" content="Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=confidence-20261228"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can Low-Confidence Word Review Miss an Interview Passage?", "description": "Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet.", "url": "https://instascript.app/qualitative-confidence-review-omissions", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "InstaScript"}}</script></head>
+<body class="research-guide normalization-guide confidence-guide"><a class="research-skip" href="#research-main">Skip to article</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Can Low-Confidence Word Review Miss an Interview Passage?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header><main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>Yes. A filter over recognized words can flag only words that exist in its input. A passage omitted from that output has no row for the filter to select. Keep confidence-based triage separate from checking the permitted recording for missing speech.</p><a class="btn-primary research-download" download href="/data/qualitative-confidence-review-worksheet.txt">Download review worksheet</a><p><a href="#practice">Inspect the fictional example</a></p><details class="worksheet"><summary>Read worksheet on this page</summary><pre>CONF-R52 MANUAL CONFIDENCE-REVIEW WORKSHEET
+Authored fiction. No recording or listening performed.
+
+Safe source reference/version:
+Recognition route/model (if known):
+Score definition/source (unknown stays unknown):
+Scored unit and aggregation:
+Selection operator/threshold:
+Emitted rows:
+Selected rows:
+Excluded or unavailable material:
+Actually reviewed recording intervals:
+Actual method/reviewer/date (only if performed):
+Unresolved omissions:
+Next permitted action:
+
+Practice A: three rows; zero selected; supplied reference matches.
+Practice B: same three rows; zero selected; four authored words absent.
+Listening for both: NOT PERFORMED.
+</pre></details></section><section class="content-card"><h2>What an output-word filter can see</h2><p>For qualitative research transcription, confidence can be a signal supplied by a particular recognition service. Its definition, scale and availability belong to that service and model. A word score does not itself record a listening check. Before using a threshold, establish exactly which output objects receive scores and which material the resulting review list can represent.</p><p>This guide studies one deliberately limited rule: select emitted word rows whose supplied score is below a chosen threshold. It does not evaluate every possible review system. A workflow might also inspect recordings, silence intervals, rejected segments or model-specific diagnostics. Those additional routes need their own evidence; they are not supplied by the word filter examined here.</p><p>Our materials are authored fiction. There is no participant, recording, recognition run, observed confidence distribution or accuracy measurement. The scores below are invented inputs for a logical counterexample, not values returned by InstaScript or any named provider.</p></section><section class="content-card"><h2 id="practice">Our two-reference control: the same three scored words</h2><p>CONF-R52 supplies three output rows: we, waited, outside. Each row receives the invented score 0.99. The practice filter selects scores strictly below 0.80, so it produces an empty review list. The mean over the three supplied scores is 0.99. Both values describe only these authored output rows.</p><p>Reference A is the invented text we waited outside. Reference B is the invented text we waited outside the bell never rang. The latter contains a second four-word passage that has no row in the output. These are alternative teaching references, not rival human transcriptions of an actual interview. The exercise supplies their wording directly.</p><p>Keep the output and all three scores unchanged when switching between A and B. The filter returns the same empty list in both cases, because its inputs have not changed. Against B, none of the four missing words can enter that list. Raising the cutoff to 1.00 selects all three emitted rows, but still creates no row for the absent passage.</p><p>The important failure is a missing review target, not an incorrectly calculated average. An empty low-score list is compatible with this authored omission. A real workflow that checks only the selected word rows would need another route to encounter such a passage. Our fixture does not show how frequently that happens, which model causes it, or how a reviewer would perform.</p><figure class="research-figure"><picture><source media="(min-width:700px)" srcset="/assets/research-confidence/01-wide.svg"><img src="/assets/research-confidence/01-narrow.svg" width="720" height="1100" alt="A missing passage has no word row"></picture><figcaption>Authored fiction CONF-R52; no recording or listening.</figcaption></figure></section><section class="content-card"><h2>Our controls: distinguish a warning list from completeness</h2><p>The runner changes the score of waited to 0.40 in a separate copy. The filter now flags that emitted word. This positive control shows that the selection rule can identify a supplied low score. It does not recover the absent passage from Reference B. A useful warning list and an incomplete coverage claim can therefore coexist within the same construction.</p><p>A boundary control sets one supplied score to exactly 0.80. The declared strict comparison leaves that row unselected. A different application might use an inclusive comparison or a different score range. Preserve the exact operator and the provider definition before comparing review lists; our threshold is an arbitrary teaching value, not a recommended research cutoff.</p><p>Another control gives the filter no output rows. It returns no selected rows, while the separate average function refuses to invent a mean for the empty input. Empty output must not become a report of perfect confidence or completed review. The code also refuses a missing score, an out-of-range fixture score and an invalid threshold. Those refusals belong to this teaching format; they do not describe an external API.</p><p>The script checks that Reference A is an exact token match and that B has four additional words. It reports reference and output lengths instead of estimating a missing passage from scores. An independently supplied reference makes this difference inspectable. Without it or a permitted recording check, the word table alone cannot determine which of our two reference histories applies.</p></section><section class="content-card"><h2>Our manual handoff worksheet</h2><p>Record a safe source reference and version, recognition route and model where known, the actual score definition, the scored unit, selection operator, threshold, emitted-row count and flagged-row count. Leave a definition unknown when it cannot be read. Do not silently translate a log score or a provider-specific quantity into a percentage.</p><p>Keep the recording-review scope in a separate field. State which intervals were actually checked for missing speech, by what method and with what unresolved items. A threshold-generated list is a triage record; a recording-review record documents a different action. Neither should fill the other automatically. Use the partial-review worksheet when intervals remain deliberately unchecked.</p><p>For the fictional B card, write three emitted rows, zero flagged rows under the 0.80 rule, and four words supplied only by the authored reference. Listening stays not performed. For A, record the same filter result and an exact supplied-text match. This paired handoff prevents the empty warning list from being used as evidence that both references were completely represented.</p><p>Before sharing, retain the original output alongside the selected list and state the exclusions. Keep private recordings and transcripts in the study-approved environment. This public worksheet requires no study material and supplies no confidential storage, participant permission, automatic omission detector or research approval.</p><figure class="research-figure"><picture><source media="(min-width:700px)" srcset="/assets/research-confidence/02-wide.svg"><img src="/assets/research-confidence/02-narrow.svg" width="720" height="1100" alt="Keep two review records"></picture><figcaption>Authored fiction CONF-R52; no recording or listening.</figcaption></figure></section><section class="content-card"><h2>Sources, scope and related decisions</h2><p>Google Cloud documents confidence and reference-based word error rate as different quantities. Medallia describes the meaning and aggregation of confidence for its Voci products. Those descriptions support checking the actual provider definition; they do not establish that our invented scores are calibrated or representative. No service is being compared on performance here.</p><p>ATLAS.ti discusses documenting data preparation and transformations. Harvard Library connects transcription to study method and describes manual revision of automatic text. Bailey’s Oxford article also discusses repeated listening and decisions about what a transcript represents. Checking a recording and documenting transcription choices are therefore already covered by these sources. The additional material here is the inspectable two-reference filter counterexample, the strict-boundary and empty-input controls, and the handoff worksheet. We do not claim that every page on those domains lacks confidence guidance.</p><p>The existing word-error-rate practice concerns differences relative to a supplied reference. This exercise concerns which items a confidence-based selection rule can place on a review list before a completeness check. The partial-review guide records intervals actually reviewed; neither guide turns a word score into evidence that a recording was checked.</p></section><section class="content-card"><h2>InstaScript boundaries</h2><p>InstaScript prepares editable English speech drafts from local audio or video that the browser can decode, up to 100 MB. First use loads language-check and English-recognition resources; cached resources may still need initialization. This practice adds no word-confidence display, confidence threshold, omission detector or automatic transcript certification to the product.</p><p>Local file processing and subtitle edits stay in the browser. Public Instagram URL fetching involves servers and possible fallback services. YouTube tools read existing captions; successful lookup responses may be cached for one hour. Consult the privacy explanation for those separate routes. No research audio or private transcript was used to produce this practice.</p></section><section class="content-card"><h2>Read sources and reproduce the practice</h2><ul><li><a href="/data/qualitative-confidence-review-reproduce.py">Run the fictional Python exercise</a></li><li><a href="/data/qualitative-confidence-review-example.json">Inspect the saved output</a></li><li><a href="https://academic.oup.com/fampra/article/25/2/127/497632">Oxford: transcription decisions and repeated listening</a></li><li><a href="https://docs.cloud.google.com/speech-to-text/docs/v1/speech-accuracy">Google Cloud: accuracy and confidence</a></li><li><a href="https://docs.medallia.com/en/voci/voci-asr/asr-capabilities-and-features/audio-data-and-accuracy/confidence-scores">Medallia: Voci confidence scores</a></li><li><a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti: data documentation</a></li><li><a href="https://guides.library.harvard.edu/c.php?g=796889&amp;p=10476360">Harvard: recording and transcription</a></li><li><a href="https://instascript.app/qualitative-transcript-word-error-rate">Word-error-rate practice</a></li><li><a href="https://instascript.app/qualitative-review-scope">Partial-review scope</a></li><li><a href="https://instascript.app/privacy">Privacy</a></li></ul></section></main><footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a>
+<a href="/qualitative-recording-checksum">Recording Checksum Scope</a>
+<a href="/qualitative-transcript-word-error-rate">Word Error Rate Review</a>
+<a href="/qualitative-concurrent-transcript-edits">Concurrent Transcript Edits</a>
+<a href="/qualitative-transcript-csv-records">CSV Transcript Records</a>
+<a href="/qualitative-recording-clock-drift">Recording Clock Drift</a>
+<a href="/qualitative-transcript-encoding">Transcript Encoding Review</a>
+<a href="/qualitative-pdf-reading-order">PDF Transcript Reading Order</a>
+<a href="/qualitative-transcript-literal-text">Literal Transcript Text Review</a>
+<a href="/qualitative-transcript-normalization">Unicode Transcript Quote Positions</a>
+<a href="/qualitative-empty-answer-cells">Empty Interview Matrix Cells</a>
+<a href="/qualitative-confidence-review-omissions">Confidence Review and Missing Speech</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>

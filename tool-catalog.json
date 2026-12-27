@@ -2776,7 +2776,7 @@
       "home": true,
       "footer": true,
       "sitemap": {
-        "lastmod": "2026-12-06",
+        "lastmod": "2026-12-28",
         "changefreq": "monthly",
         "priority": "0.6"
       }
@@ -3009,6 +3009,35 @@
       "footer": true,
       "sitemap": {
         "lastmod": "2026-12-15",
+        "changefreq": "monthly",
+        "priority": "0.6"
+      }
+    },
+    {
+      "title": "Can Low-Confidence Word Review Miss an Interview Passage?",
+      "url": "https://instascript.app/qualitative-confidence-review-omissions",
+      "summary": "Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet.",
+      "accepts": [
+        "manual confidence-review worksheet",
+        "fictional two-reference exercise"
+      ],
+      "limits": [
+        "no confidence filter or omission detector",
+        "no recording, recognition or listening test"
+      ],
+      "keywords": [
+        "qualitative research transcription",
+        "confidence review omissions"
+      ],
+      "path": "/qualitative-confidence-review-omissions",
+      "label": "Confidence Review and Missing Speech",
+      "html": "qualitative-confidence-review-omissions.html",
+      "markdown": "qualitative-confidence-review-omissions.md",
+      "group": "transcript",
+      "home": true,
+      "footer": true,
+      "sitemap": {
+        "lastmod": "2026-12-28",
         "changefreq": "monthly",
         "priority": "0.6"
       }

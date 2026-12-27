@@ -61,3 +61,13 @@ Use the [software test worksheet](/qualitative-transcription-software-test) to p
 [Audio to Text](/audio-to-text) makes editable English drafts from browser-decodable local media up to 100 MB. MP3, WAV, M4A, OGG, MP4, MOV and WebM support depends on actual browser decoding. First use loads language-check and English recognition resources; cached resources can still require initialization. This companion does not add automated meaning checks, WER evaluation or certified transcripts.
 
 Local files and subtitle edits stay in the browser. Public Instagram lookup uses servers and possible fallback services. Separate YouTube tools retrieve existing caption tracks; successful queries may be cached for one hour. See [privacy](/privacy) for those distinct routes. Use only the invented strings for public practice, and keep private study material within its approved environment.
+
+## A confidence review list is a different record
+
+A low-score word list records selected output words. It cannot select a passage with no output row, and it does not document which recording intervals were checked. The separate fictional confidence practice keeps triage and completeness review distinct; it adds no confidence filter or omission detector to InstaScript.
+
+[Inspect the confidence-review counterexample](/qualitative-confidence-review-omissions)
+
+![Separate selected-word review from checked recording intervals](/assets/research-confidence/02-narrow.svg)
+
+Authored fictional CONF-R52; no recording or listening.

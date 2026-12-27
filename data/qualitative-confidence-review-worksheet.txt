@@ -1,0 +1,19 @@
+CONF-R52 MANUAL CONFIDENCE-REVIEW WORKSHEET
+Authored fiction. No recording or listening performed.
+
+Safe source reference/version:
+Recognition route/model (if known):
+Score definition/source (unknown stays unknown):
+Scored unit and aggregation:
+Selection operator/threshold:
+Emitted rows:
+Selected rows:
+Excluded or unavailable material:
+Actually reviewed recording intervals:
+Actual method/reviewer/date (only if performed):
+Unresolved omissions:
+Next permitted action:
+
+Practice A: three rows; zero selected; supplied reference matches.
+Practice B: same three rows; zero selected; four authored words absent.
+Listening for both: NOT PERFORMED.

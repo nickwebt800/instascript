@@ -1,0 +1,55 @@
+{
+  "id": "CONF-R52",
+  "scope": "Authored fictional rows and references; no recognition, recording or listening",
+  "assertions": 17,
+  "checks": [
+    "three emitted rows",
+    "reference A exact token match",
+    "reference B has seven words",
+    "B adds four authored words",
+    "empty low-score list",
+    "mean is 99/100 over emitted rows",
+    "cutoff one selects only emitted words",
+    "selected rows cannot include missing passage",
+    "positive low-score control",
+    "strict threshold boundary",
+    "empty input has empty selection",
+    "empty mean refused",
+    "missing score refused",
+    "out-of-range score refused",
+    "invalid threshold refused",
+    "input rows unchanged",
+    "references preserve shared prefix"
+  ],
+  "output": [
+    {
+      "word": "we",
+      "score": "99/100"
+    },
+    {
+      "word": "waited",
+      "score": "99/100"
+    },
+    {
+      "word": "outside",
+      "score": "99/100"
+    }
+  ],
+  "referenceA": [
+    "we",
+    "waited",
+    "outside"
+  ],
+  "referenceB": [
+    "we",
+    "waited",
+    "outside",
+    "the",
+    "bell",
+    "never",
+    "rang"
+  ],
+  "lowScoreSelection": [],
+  "emittedMean": "99/100",
+  "listening": "not performed"
+}
