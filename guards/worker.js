@@ -7,21 +7,6 @@ export class RequestGuard {
     const action = new URL(request.url).pathname;
     const body = await request.json().catch(() => ({}));
     const now = Date.now(), day = new Date(now).toISOString().slice(0, 10);
-    if (action === "/herascrape-reserve") {
-      const month = day.slice(0, 7);
-      const nextMonth = Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)), 1);
-      const result = await this.state.storage.transaction(async storage => {
-        let paid = await storage.get("herascrape");
-        if (!paid || paid.month !== month) paid = { month, day, daily: 0, monthly: 0 };
-        if (paid.day !== day) { paid.day = day; paid.daily = 0; }
-        if (paid.daily >= 500 || paid.monthly >= 5000) return { allowed: false };
-        paid.daily++; paid.monthly++;
-        await storage.put("herascrape", paid);
-        await this.state.storage.setAlarm(nextMonth);
-        return { allowed: true };
-      });
-      return Response.json(result, { headers: { "Cache-Control": "no-store" } });
-    }
     const result = await this.state.storage.transaction(async storage => {
       let current = await storage.get("counter");
       if (action === "/request") {
@@ -104,9 +89,8 @@ export class RequestGuard {
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   }
   async alarm() {
-    const existing = await this.state.storage.get("herascrape");
     const gate = await this.state.storage.get("browserGate");
-    if (!existing && !gate) { await this.state.storage.deleteAll(); return; }
+    if (!gate) { await this.state.storage.delete("counter"); await this.state.storage.delete("browserRecoveryAudit"); return; }
     if (gate) {
       const now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
       const counter = await this.state.storage.get("counter");
@@ -117,14 +101,6 @@ export class RequestGuard {
       if (counter?.day === today) await this.state.storage.setAlarm(Date.parse(today + "T00:00:00Z") + 86400000);
       else if (!gate.pending && gate.retryUntil > now) await this.state.storage.setAlarm(gate.retryUntil);
     }
-    if (!existing) return;
-    await this.state.storage.transaction(async storage => {
-      const paid = await storage.get("herascrape");
-      if (!paid) return;
-      const now = new Date(), month = now.toISOString().slice(0, 7);
-      // A midnight browser-budget alarm must never erase this month's paid quota.
-      if (paid.month !== month) await storage.delete("herascrape");
-      else await this.state.storage.setAlarm(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
-    });
+
   }
 }

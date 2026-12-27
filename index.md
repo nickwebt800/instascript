@@ -221,4 +221,4 @@ Choose Markdown to save a .md note with a title and your latest edited words, on
 
 ## Public link lookup privacy
 
-Public links use a server fetch and media proxy, with third-party lookup services when needed. An optional HeraScrape fallback, disabled by default, can receive the post shortcode when other lookup methods fail. Speech recognition stays in your browser. See the [Privacy Policy](https://instascript.app/privacy) for provider logging and local-file boundaries.
+Public links use a server fetch and media proxy, with third-party lookup services when needed. Speech recognition stays in your browser. See the [Privacy Policy](https://instascript.app/privacy) for provider logging and local-file boundaries.

@@ -58,7 +58,7 @@
         "tags": ["media"],
         "summary": "Resolve a public Instagram URL to a media URL and caption",
         "operationId": "extractInstagram",
-        "description": "May use an optional server-side HeraScrape fallback (disabled by default) after other lookups fail. Only the shortcode is sent; provider logs may retain identifiers. Shared limits are 500 attempts per UTC day and 5,000 per UTC month. Local media and transcripts are not sent. Media downloads and English recognition are separate steps. See /privacy.",
+        "description": "Public Instagram links may be fetched through third-party services. Local media and transcripts are not sent. Media downloads and English recognition are separate steps. See /privacy.",
         "requestBody": {
           "required": true,
           "content": { "application/json": {

@@ -29,13 +29,6 @@ async function shared(env, name, action, data = {}, signal) {
   } finally { clearTimeout(timer); signal?.removeEventListener("abort", abort); }
 }
 
-export async function reserveHerascrape(env, signal) {
-  // There is deliberately no isolate-local fallback for paid requests.
-  if (!env?.REQUEST_GUARD) return { allowed: false };
-  try { return await shared(env, "herascrape-budget-v1", "/herascrape-reserve", {}, signal); }
-  catch { return { allowed: false }; }
-}
-
 export async function checkRequestLimit(request, env) {
   const day = new Date().toISOString().slice(0, 10);
   // A rotating digest is used solely for short-lived security counters.

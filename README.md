@@ -90,7 +90,7 @@ Instagram lookup has a 60-second timeout and media download has a 120-second tim
    ```
 5. (Optional) Add a custom domain in the Cloudflare dashboard under Pages → instascript → Custom domains.
 
-The basic extraction and proxy paths do not require a HeraScrape key. Optional providers require server-side configuration; see the HeraScrape section below. Production availability depends on upstream access and configured services.
+The basic extraction and proxy paths do not require a third-party media provider key. Production availability depends on upstream access and configured services.
 
 ## Data
 
@@ -100,7 +100,7 @@ The `benchmark/` directory preserves [historical single-model timings](benchmark
 
 ## Privacy
 
-Local files and subtitle edits are processed in the browser and are not uploaded. Instagram URL lookup fetches public pages server-side, with optional Cloudflare Browser Rendering, Jina and explicitly enabled HeraScrape fallbacks. HeraScrape receives only the post shortcode and server/account connection information; its policy permits operational identifier logs. The media proxy streams media with a 100 MB transfer limit and returns no-store responses without saving media to persistent application storage. YouTube lookup may fetch existing caption text server-side and cache successful responses for one hour; browser downloads and bot checks contact YouTube/Google directly when required. Exports are generated locally. See [privacy.html](privacy.html) for the full policy.
+Local files and subtitle edits are processed in the browser and are not uploaded. Instagram URL lookup fetches public pages server-side, with optional Cloudflare Browser Rendering and Jina fallbacks. The media proxy streams media with a 100 MB transfer limit and returns no-store responses without saving media to persistent application storage. YouTube lookup may fetch existing caption text server-side and cache successful responses for one hour; browser downloads and bot checks contact YouTube/Google directly when required. Exports are generated locally. See [privacy.html](privacy.html) for the full policy.
 
 ## License
 
@@ -192,42 +192,3 @@ Google Analytics 4 receives the canonical catalog URL and page title inside the 
 ## Conversion completeness review
 
 VTT/SRT/SBV and ASS/SSA converters now distinguish initial source candidates, usable/skipped cues, unrecognized records and omitted metadata. Source-line notices and an acknowledgment gate protect partial exports. Edited output is revalidated before Copy/Download; source changes invalidate results and file reads use a generation guard. The dedicated SRT-to-VTT route remains strict and read-only. No subtitle content leaves the browser. Run `node scripts/test-subtitle-diagnostics.mjs` for format and output-validation boundaries.
-
-## Optional HeraScrape media fallback
-
-Disabled by default. Enable only with `HERASCRAPE_ENABLED=true`, a server-only
-`HERASCRAPE_API_KEY` secret and a working `REQUEST_GUARD` binding to the updated
-guard Worker. Configure production and preview independently; keys on one provider
-account share its balance. Never copy local credential files into a release.
-
-The normal page/embed/Browser Rendering/Jina order is preserved. With an eligible
-configured fallback, their combined phase is capped at 35 seconds, leaving room
-inside the 55-second server deadline for a shared quota check and at most one
-10-second HeraScrape request. When disabled or missing the key/binding, the
-previous 55-second lookup allocation remains. Only standard `/reel/`, `/p/` and
-`/tv/` shortcodes are eligible; the provider receives no original URL parameters.
-
-The separate `herascrape-budget-v1` object atomically reserves every attempt,
-including failures/cancellations, against hard limits of **500 per UTC day** and
-**5,000 per UTC month**. There is no local-memory substitute, no refunds and no
-automatic paid retry. Existing older guard deployments deny the new operation;
-updating Pages alone does not update the independent guard Worker. Never reset
-or rename this object mid-month to bypass the cap. Production/preview bindings
-and the deployed Worker version must be verified before enabling.
-
-A successful API response may cost $0.0004 even if it has no usable video or the
-subsequent download/language check fails. These limits cap this integration's API
-attempts at $0.20/day and $2/month at that price, excluding other account clients
-and Cloudflare charges. Returned media still uses the existing CDN allowlist,
-100 MB proxy limit and no-store responses. No provider API key, response body,
-shortcode or signed media URL is logged by this integration. A proxy download
-failure does not trigger a second provider request. Local file, language-check
-and recognition failures never invoke the provider. Language detection and
-English-only recognition are unchanged. No tool-interaction analytics are added.
-
-Run `node scripts/test-herascrape.mjs` and
-`node scripts/test-herascrape-runtime.mjs` (set `MINIFLARE_MODULE` to an installed
-Miniflare module path) for integration and real Durable Object runtime checks.
-Actual Cloudflare outbound fetching and production bindings still need separate
-verification before launch. See [privacy policy](privacy.md) and
-[provider privacy policy](https://herascrape.com/legal/privacy).

@@ -348,7 +348,7 @@ async function mcpCall(name, args, env) {
       does: "Transcribes English speech from Instagram Reels and local media in the browser; the separate YouTube tools read existing caption tracks.",
       accepts: { files: ["MP4", "MOV", "WebM", "MP3", "WAV", "M4A", "OGG"], max_file_size: "100 MB", links: ["public Instagram post and Reel URLs", "public YouTube URLs with existing captions (separate YouTube tools)"] },
       limits: ["speech recognition is English only (whisper-tiny.en)", "audio processed in ~30 second chunks", "language check failures and uncertain language stop transcription without claiming non-English speech", "written post descriptions are not speech transcripts", "YouTube tools cannot create captions", "TikTok and Facebook URLs are not fetched - upload the saved file", "no server-side transcription of arbitrary URLs"],
-      privacy: "Local files and edits stay on-device. Optional HeraScrape media lookup (disabled by default) sends a post shortcode; provider operational logs may retain queried identifiers. Instagram media is temporarily buffered in server memory with no-store responses. YouTube lookup responses, including available caption text, may be cached for one hour. No account history.",
+      privacy: "Local files and edits stay on-device. Public Instagram link lookup may use third-party services. Instagram media is temporarily buffered in server memory with no-store responses. YouTube lookup responses, including available caption text, may be cached for one hour. No account history.",
       source_url: ORIGIN + "/about",
     };
   }

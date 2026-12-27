@@ -17,7 +17,7 @@ globalThis.Date = class extends RealDate {
 ${worker.replace('export default { fetch() { return new Response("Not found", { status: 404 }); } };', '')}
 export default { async fetch(request, env) {
   const url = new URL(request.url);
-  const name = url.searchParams.get('name') || 'herascrape-budget-v1';
+  const name = url.searchParams.get('name') || 'browser-budget-test';
   url.search = '';
   return env.BUDGET.get(env.BUDGET.idFromName(name)).fetch(new Request(url, request));
 } };
@@ -27,11 +27,11 @@ export class TestGuard extends RequestGuard {
     const path = new URL(request.url).pathname;
     if (path === '/test-seed') {
       const input = await request.json(); testTime = RealDate.parse(input.time);
-      if (input.paid) await this.state.storage.put('herascrape', input.paid);
+      if (input.legacy) await this.state.storage.put('legacy-counter', input.legacy);
       return Response.json({ok:true});
     }
     if (path === '/test-alarm') { await this.alarm(); return Response.json({ok:true}); }
-    if (path === '/test-state') return Response.json({paid: await this.state.storage.get('herascrape'), counter: await this.state.storage.get('counter'), gate: await this.state.storage.get('browserGate'), audit: await this.state.storage.get('browserRecoveryAudit')});
+    if (path === '/test-state') return Response.json({counter: await this.state.storage.get('counter'), gate: await this.state.storage.get('browserGate'), audit: await this.state.storage.get('browserRecoveryAudit'), legacy: await this.state.storage.get('legacy-counter')});
     if (path === '/test-restart-reserve') return new RequestGuard(this.state).fetch(new Request('https://guard.internal/reserve', {method:'POST',body:JSON.stringify({protocol:2})}));
     return await super.fetch(request);
     } catch (error) { return Response.json({ error: String(error.stack) }, {status:500}); }
@@ -56,6 +56,8 @@ try {
     const response = await mf.dispatchFetch('https://guard.internal' + path + '?name=browser-boundary-test', { method: 'POST', body: JSON.stringify({...body,protocol:2}) });
     assert.equal(response.status, 200); return response.json();
   };
+  await bc('/test-seed', {time:'2040-05-10T23:59:50Z',legacy:{count:123}});
+  await bc('/test-alarm');assert.equal((await bc('/test-state')).legacy.count,123,'alarm preserves unrelated existing storage');
   await bc('/test-seed', {time:'2040-05-10T23:59:50Z'});
   const previous = await bc('/reserve'); assert.equal(previous.allowed, true);
   assert.equal((await bc('/test-state')).counter.used, 50000);
