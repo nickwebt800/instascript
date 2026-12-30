@@ -1,0 +1,38 @@
+{
+  "fictional": true,
+  "checks": 5,
+  "source": [
+    {
+      "id": "T1",
+      "ordinal": 1,
+      "text": "Which entrance?"
+    },
+    {
+      "id": "T2",
+      "ordinal": 2,
+      "text": "The side door."
+    },
+    {
+      "id": "T10",
+      "ordinal": 10,
+      "text": "Which exit?"
+    },
+    {
+      "id": "T11",
+      "ordinal": 11,
+      "text": "The front door."
+    }
+  ],
+  "lexical": [
+    "T1",
+    "T10",
+    "T11",
+    "T2"
+  ],
+  "restored": [
+    "T1",
+    "T2",
+    "T10",
+    "T11"
+  ]
+}

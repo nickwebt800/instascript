@@ -4,6 +4,8 @@ Keep the chronological transcript intact and make a separate topic view that poi
 
 [Download the practice worksheet](/data/qualitative-transcript-topic-order-worksheet.md)
 
+[Try the turn-ID sorting control](#can-sorting-turn-ids-change-the-preceding-question)
+
 This qualitative research transcription exercise uses invented text only. There is no recording, participant or listening verification. It demonstrates a manual way to document a rearranged view, not an automatic topic classifier or a prescribed analysis method.
 
 ## Try a conversation that returns to an earlier topic
@@ -49,6 +51,26 @@ There is also a boundary control: the first source turn has no preceding turn, s
 [Download the Node exercise](/data/qualitative-transcript-topic-order-reproduce.cjs) and [the saved example output](/data/qualitative-transcript-topic-order-example.json). Run the script with Node to reproduce its declared checks. It reads the invented strings bundled in the script and writes the example JSON beside it; no network request or research file is needed.
 
 ![A topic heading cannot replace the source turn that preceded an excerpt](/assets/e19-context-view-v1.svg)
+
+## Can sorting turn IDs change the preceding question?
+
+Yes. A turn ID is a reference, and its alphabetical order need not be the source conversation order. Retain an explicit source sequence alongside the source and transcript version. Recover surrounding turns from that sequence rather than from whichever row currently appears above the selected passage.
+
+This fictional practice uses four selected turns with source ordinals 1, 2, 10 and 11. The gaps mean that other source turns are outside this miniature selection; the practice does not supply their words. T1 asks “Which entrance?” and T2 answers “The side door.” T10 asks “Which exit?” and T11 answers “The front door.” These are authored strings, with no recording, participant, recognition result or listening check.
+
+Sorting the unpadded IDs as strings produces T1, T10, T11, T2. The displayed row before T2 becomes T11, although its preceding turn in the supplied source selection is T1. Every word survives the operation. A text-preservation check alone therefore cannot approve contextual order. This is a deterministic JavaScript comparator exercise, not a test of a named spreadsheet or qualitative analysis application.
+
+Restoring numeric source ordinals gives T1, T2, T10, T11. This restores only the selected rows. It does not fill the omitted turns between 2 and 10 or establish that adjacent selected rows were adjacent in the complete conversation. A real reference must resolve against the retained full source version before a reviewer can inspect context.
+
+Use a manual worksheet with source ID, transcript version, stable turn ID, source ordinal, current display position, preceding source turn and context-review status. Changing a view should change its display position field, not silently rewrite the source ordinal. Duplicate or missing ordinals need investigation; guessing from the identifier's spelling does not resolve them.
+
+The runnable control saves five assertions: lexical output, misleading displayed predecessor, numeric restoration, restored predecessor and unchanged source data. It makes no claim about transcript accuracy or participant meaning.
+
+[Run the sorting control](/data/qualitative-turn-sort-reproduce.cjs) or [inspect its output](/data/qualitative-turn-sort-example.json). The Node script prints JSON to standard output and writes no research files.
+
+![String sorting moves T2 after T11 while source ordinals restore the selected order](/assets/research-turn-sort/01-order.svg)
+
+![Keep source order separate from display position and review surrounding turns](/assets/research-turn-sort/02-review.svg)
 
 ## Decide whether a topic view suits the study
 

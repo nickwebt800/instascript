@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const rows = [{id:'T1',ordinal:1,text:'Which entrance?'},{id:'T2',ordinal:2,text:'The side door.'},{id:'T10',ordinal:10,text:'Which exit?'},{id:'T11',ordinal:11,text:'The front door.'}];
+const original = JSON.stringify(rows);
+const lexical = [...rows].sort((a,b)=>a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+assert.deepEqual(lexical.map(r=>r.id),['T1','T10','T11','T2']);
+assert.equal(lexical[lexical.findIndex(r=>r.id==='T2')-1].id,'T11');
+const restored = [...lexical].sort((a,b)=>a.ordinal-b.ordinal);
+assert.deepEqual(restored.map(r=>r.id),rows.map(r=>r.id));
+assert.equal(restored[restored.findIndex(r=>r.id==='T2')-1].id,'T1');
+assert.equal(JSON.stringify(rows),original);
+console.log(JSON.stringify({fictional:true,checks:5,source:rows,lexical:lexical.map(r=>r.id),restored:restored.map(r=>r.id)},null,2));
