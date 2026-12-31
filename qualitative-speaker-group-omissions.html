@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a Speaker Summary Omit Unassigned Transcript Turns? | InstaScript</title><meta name="description" content="Check how missing speaker-group keys can exclude existing transcript turns. Reproduce a five-turn pandas example and keep a manual membership ledger.">
+<link rel="canonical" href="https://instascript.app/qualitative-speaker-group-omissions"><link rel="alternate" type="text/markdown" href="/qualitative-speaker-group-omissions.md">
+<meta property="og:type" content="article"><meta property="og:title" content="Can a Speaker Summary Omit Unassigned Transcript Turns?"><meta property="og:description" content="Check how missing speaker-group keys can exclude existing transcript turns. Reproduce a five-turn pandas example and keep a manual membership ledger."><meta property="og:url" content="https://instascript.app/qualitative-speaker-group-omissions"><meta property="og:image" content="https://instascript.app/assets/logo-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Can a Speaker Summary Omit Unassigned Transcript Turns?"><meta name="twitter:description" content="Check how missing speaker-group keys can exclude existing transcript turns. Reproduce a five-turn pandas example and keep a manual membership ledger."><meta name="twitter:image" content="https://instascript.app/assets/logo-512.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/logo-256.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/research-guide.css?v=group-r55"><link rel="stylesheet" href="/speaker-group-guide.css?v=group-r55"></head><body class="research-guide speaker-group-guide"><a class="research-skip" href="#research-main">Skip to main content</a><div class="container"><header class="header"><p class="brand" data-site-brand><a href="/">InstaScript</a></p><h1 class="page-h1">Can a Speaker Summary Omit Unassigned Transcript Turns?</h1><nav class="page-nav" aria-label="Site navigation" data-site-nav>
+<a href="/">Instagram Transcript</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a>
+</nav></header><main id="research-main" tabindex="-1"><section class="tool-card" aria-label="Quick answer"><p>Yes. A grouped summary can exclude existing transcript turns when their grouping key is missing. In our pandas example, the default dropna=True omits two None-labeled turns; dropna=False retains them. Keep a per-turn membership ledger, and leave speaker identity unresolved. An empty-string label behaves differently in this tested input.</p><a class="btn-primary research-download" download href="/data/qualitative-speaker-group-worksheet.txt">Download membership worksheet</a><p><a href="#practice">Inspect the five-turn practice</a></p><details class="worksheet"><summary>Read worksheet on this page</summary><pre>GROUP-R55 MANUAL GROUP-MEMBERSHIP WORKSHEET
+Authored fictional practice. No participants, recording or listening.
+
+Safe source reference / transcript version:
+Expected eligible source turn IDs (declare before grouping):
+Software/version / input route / dtype:
+Grouping fields / dropna setting / other exclusions:
+Raw key value and type for each turn:
+Actual missing-value predicate result:
+Actual included turn IDs / missing IDs / unexpected IDs:
+Reason for each exclusion / next permitted action:
+Source locator for each unresolved speaker assignment:
+Speaker decision and basis (unknown remains unresolved):
+Query or transformation / retained output reference:
+Actually performed method / date:
+
+Practice, dtype=object, single speaker key:
+T01 A        included with dropna=True and False
+T02 None     excluded with True; retained with False; unresolved
+T03 B        included with True and False
+T04 None     excluded with True; retained with False; unresolved
+T05 &#x27;&#x27;       included with True and False; unresolved
+None is NA here; empty string is not. Neither implies a participant.
+Expected IDs T01,T02,T03,T04,T05. Compare membership, not only totals.
+Keep private source paths and identity keys in approved project storage.
+</pre></details></section><section class="content-card"><h2>Why existing words can disappear from a derived summary</h2><p>A transcript and a grouped summary are different records. For qualitative research transcription, the summary may be a later working view assembled from an export. A passage can remain intact in the source while a grouping operation leaves it outside every displayed group. Investigate that transformation before treating an absent summary entry as absent speech or an absent theme.</p><p>This guide tests one named mechanism: pandas grouping by a single speaker field with missing values. It is not a trial of an interview-analysis application. There is no recording, participant, recognition run, human listening session or identification test. Every turn and label below was authored for teaching. The code reads only its embedded fictional rows and makes no network request.</p><p>Retaining unassigned turns also differs from assigning their speaker. A missing-value bucket can preserve material for later review while saying nothing about whether its passages came from one person, several people or a mistaken label. Keep that unresolved relationship visible rather than converting a convenient output group into a participant.</p></section><section class="content-card"><h2 id="practice">Our five-turn experiment: inspect every member</h2><p>GROUP-R55 constructs an in-memory DataFrame with dtype=object. T01 has label A and the invented sentence The side door was open. T02 has Python None and The ramp was blocked. T03 has label B and I waited near the gate. T04 has None and The bell did not ring. T05 has the empty string and The notice was small. These are source rows, not excerpts from interviews.</p><p>With sort=False and dropna=True, grouping the speaker column and aggregating lists of turn IDs retains T01, T03 and T05. T02 and T04 have no membership in that output. Omitting the dropna argument gives the same result in our executed control. All five source rows and their wording remain unchanged after the operation.</p><p>Repeating the grouping with dropna=False retains T01 through T05 exactly once. T02 and T04 appear together under the missing key. The empty-string group still contains T05 separately. The change restores membership for this fixture; it neither repairs a speaker assignment nor demonstrates that the source transcript is complete.</p><p>Executed with Python 3.13.15 and pandas 3.1.2, the downloadable script passes 16 checks. The saved JSON includes the construction, both group lists, raw source rows, a per-turn ledger and each named check. Compare the actual IDs with the declared eligible set. The totals three and five describe only this authored example, not a loss rate in research software.</p><figure class="research-figure"><img src="/assets/research-speaker-groups/01-membership.svg" width="720" height="840" alt="Existing turns and actual group membership"><figcaption>Authored fictional GROUP-R55; actual pandas run, no recording.</figcaption></figure></section><section class="content-card"><h2>A visually blank label is not a sufficient diagnosis</h2><p>Our two None values satisfy pandas isna; the empty string does not. That distinction is visible in the saved ledger and explains why T05 survives the default grouping even though its label would look blank in many displays. Do not generalize the result to every blank-looking cell. Spaces, text markers and imported missing values can have different representations.</p><p>This experiment does not read CSV, Excel or a qualitative-software export. An importer can change which values become missing, and different dtypes or multiple grouping fields require their own controls. Record the actual construction or import route, software version, field type and missing-value test before changing a setting. Test a permitted non-sensitive fixture on the real destination when that destination matters.</p><p>Leaving an empty-string group visible does not establish a valid speaker assignment either. In our worksheet T05 stays unresolved alongside T02 and T04, despite their different grouping behavior. Display membership and interpretation are separate checks. Filling all three labels with a person reference would make an unsupported identity decision.</p></section><section class="content-card"><h2>Our reconciliation controls: a total can pass while membership fails</h2><p>The runner checks the exact omitted set, both retained-ID lists, the missing bucket, the separate empty-string group and the unchanged source. It sums group sizes as an additional accounting check, rather than counting a potentially missing text field. It also verifies that the retained IDs contain no duplicates. These checks make the declared transformation inspectable.</p><p>A separate deliberately wrong list has five entries but substitutes T99 for T05. Its length matches the source total while its membership fails. This is an authored negative control, not an observed software error. A report that says five before and five after would miss that swap. Reconcile missing, unexpected and repeated IDs with stable versioned source references.</p><p>Define the eligible set before running the comparison. Some projects intentionally exclude particular material under a documented method; retaining every source row is not a universal analytical rule. Our declared eligible set is all five fictional turns. For a real task, record intentional exclusions separately so that a technical omission cannot silently become a methodological decision.</p></section><section class="content-card"><h2>Use the manual worksheet at the handoff</h2><p>Start with a safe transcript reference, its version and the expected eligible turn IDs. Record the grouping fields, software and version, import route, dtype and exact settings. Beside each source turn, retain the raw key representation, missing-value result, actual output membership and exclusion reason. Keep a source locator for material that needs further speaker review.</p><p>For T02, enter None, NoneType, missing=True, excluded under dropna=True and retained under dropna=False. Its speaker state remains unresolved in both outputs. T04 has the same grouping history, but that shared history supplies no identity link. For T05, enter an empty string, str and missing=False; retain its unresolved assignment even though grouping includes it.</p><p>Store the original export separately from the derived summary. Keep the exact transformation or query with its saved output, and document the next permitted action for every exception. A reviewer may need the approved source and surrounding context before deciding a label. Do not place private recording paths, names, research transcripts or identity keys in a public worksheet or this site.</p><p>The worksheet is a downloadable text file and is also readable on this page. It does not submit a project, store data or automatically discover missing turns. Adapt its fields to the study method and actual access arrangements. A passing fixture cannot authenticate a reference, verify consent or certify research quality.</p><figure class="research-figure"><img src="/assets/research-speaker-groups/02-ledger.svg" width="720" height="840" alt="Keep membership and unresolved identity separate"><figcaption>Authored fictional GROUP-R55; actual pandas run, no recording.</figcaption></figure></section><section class="content-card"><h2>How this differs from our adjacent guides</h2><p>The speaker-label scope guide addresses whether local labels identify the same person across interviews. The counting-units guide already warns that joins can multiply or drop rows and that matching totals are insufficient. This experiment isolates a later grouping-key exclusion without any join. Its additional material is an executed missing-key versus empty-string control and per-turn membership ledger.</p><p>The empty-answer-cell guide concerns different histories behind a visible empty matrix cell. Here two existing source rows disappear from a derived group listing. The confidence-review guide concerns words absent from recognition output; all five passages already exist in this source. These different failure locations require different evidence, even though each benefits from retained provenance.</p></section><section class="content-card"><h2>Sources and product boundaries</h2><p>The pandas groupby documentation specifies the missing-key option; its isna documentation distinguishes missing values from empty strings. Those sources describe pandas, not InstaScript. ATLAS.ti discusses documenting source preparation and transformations; Harvard Library connects transcription choices to method and manual revision. Bailey’s Oxford article discusses interpretive choices in representing recordings. Our contribution is the executed fixture and worksheet, not the invention of documentation.</p><p>InstaScript prepares editable English speech drafts from local media the browser can decode, up to 100 MB. First use loads language-check and English-recognition resources; cached resources can still require initialization. This guide adds no speaker diarization, participant registry, table-grouping engine or automatic summary to the product.</p><p>Local file processing and subtitle edits stay in the browser. Public Instagram URL fetching involves servers and possible fallback services. YouTube tools read existing captions, and successful lookups may be cached for one hour. Read the privacy explanation for these routes before choosing permitted material. No user research audio or private transcript was used here.</p></section><section class="content-card"><h2>Read sources and reproduce the exercise</h2><ul><li><a href="/data/qualitative-speaker-group-reproduce.py">Run the Python exercise</a></li><li><a href="/data/qualitative-speaker-group-example.json">Inspect the executed JSON</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html">pandas groupby reference</a></li><li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.isna.html">pandas missing-value reference</a></li><li><a href="https://atlasti.com/research-hub/data-documentation-qualitative-research">ATLAS.ti data documentation</a></li><li><a href="https://guides.library.harvard.edu/c.php?g=796889&amp;p=10476360">Harvard recording and transcription</a></li><li><a href="https://academic.oup.com/fampra/article/25/2/127/497632">Oxford transcription decisions</a></li><li><a href="/qualitative-speaker-label-scope">Speaker-label scope</a></li><li><a href="/qualitative-transcript-counting-units">Counting units and joins</a></li><li><a href="/qualitative-empty-answer-cells">Empty answer cells</a></li><li><a href="/qualitative-confidence-review-omissions">Confidence review omissions</a></li><li><a href="/privacy">Privacy explanation</a></li></ul></section></main><footer class="footer" data-site-footer><nav class="footer-nav" aria-label="Footer navigation" data-site-footer-nav>
+<div class="footer-group"><span class="footer-group-title">Transcript tools</span>
+<a href="/">Instagram Transcript</a>
+<a href="/instagram-transcript-generator">Instagram Transcript Generator</a>
+<a href="/instagram-reels-transcript">Instagram Reels Transcript</a>
+<a href="/instagram-video-to-text">Instagram Video to Text</a>
+<a href="/reels-to-text">Reels to Text</a>
+<a href="/instagram-caption-extractor">Instagram Caption Extractor</a>
+<a href="/caption-generator">Caption Generator</a>
+<a href="/subtitle-generator">Subtitle Generator</a>
+<a href="/whatsapp-voice-to-text">WhatsApp Voice to Text</a>
+<a href="/video-to-text">Video to Text</a>
+<a href="/audio-to-text">Audio to Text</a>
+<a href="/mp3-to-text">MP3 to Text</a>
+<a href="/m4a-to-text">M4A to Text</a>
+<a href="/wav-to-text">WAV to Text</a>
+<a href="/voice-memo-to-text">Voice Memo to Text</a>
+<a href="/voice-notes-to-text">Voice Notes to Text</a>
+<a href="/voicemail-transcription">Voicemail Transcription</a>
+<a href="/podcast-transcript">Podcast Transcript</a>
+<a href="/mp4-to-text">MP4 to Text</a>
+<a href="/zoom-transcript">Zoom Transcript</a>
+<a href="/vimeo-transcript">Vimeo Transcript</a>
+<a href="/tiktok-transcript">TikTok Transcript</a>
+<a href="/facebook-video-transcript">Facebook Video Transcript</a>
+<a href="/twitter-video-transcript">Twitter Video Transcript</a>
+<a href="/google-meet-transcript">Google Meet Transcript</a>
+<a href="/ogg-to-text">OGG to Text</a>
+<a href="/recording-format-guide">Recording Format Guide</a>
+<a href="/phone-call-transcription">Phone Call Transcription</a>
+<a href="/interview-transcription">Interview Transcription</a>
+<a href="/verbatim-transcription">Verbatim Transcription</a>
+<a href="/qualitative-coding">Qualitative Coding</a>
+<a href="/focus-group-transcription">Focus Group Transcription</a>
+<a href="/qualitative-research-transcription">Qualitative Research Transcription</a>
+<a href="/focus-group-transcription-services">Focus Group Transcription Services</a>
+<a href="/thematic-coding">Thematic Coding</a>
+<a href="/qualitative-transcript-corrections">Transcript Corrections</a>
+<a href="/qualitative-participant-clarifications">Participant Clarifications</a>
+<a href="/qualitative-cross-cue-quotes">Cross-Cue Research Quotes</a>
+<a href="/qualitative-uncertain-terms">Uncertain Transcript Terms</a>
+<a href="/qualitative-source-locators">Restricted Source Locators</a>
+<a href="/qualitative-quote-omissions">Transcript Gaps &amp; Quote Cuts</a>
+<a href="/qualitative-plain-text-handoff">Plain Text Export Review</a>
+<a href="/qualitative-reviewer-handoff">Reviewer Decision Handoff</a>
+<a href="/qualitative-review-scope">Partial Review Scope</a>
+<a href="/qualitative-review-purposes">Wording and Speaker Review</a>
+<a href="/qualitative-edited-recording-timestamps">Edited Recording Timestamps</a>
+<a href="/qualitative-coding-evidence">Interview Coding Evidence</a>
+<a href="/qualitative-translation-review">Translated Quote Review</a>
+<a href="/qualitative-transcript-pause-measurement">Transcript Pause Measurement</a>
+<a href="/qualitative-nvivo-transcription-route">NVivo Transcription Route</a>
+<a href="/qualitative-transcription-software-test">Transcription Workflow Test</a>
+<a href="/qualitative-transcript-counting-units">Transcript Counting Units</a>
+<a href="/qualitative-transcript-topic-order">Transcript Topic Order</a>
+<a href="/qualitative-nonverbal-events">Nonverbal Transcript Events</a>
+<a href="/qualitative-reported-speech">Reported Speech in Interviews</a>
+<a href="/qualitative-speaker-label-scope">Speaker Labels Across Interviews</a>
+<a href="/qualitative-anonymization-meaning">Anonymization Meaning Review</a>
+<a href="/qualitative-interpreter-turns">Interpreter-Mediated Interview Transcripts</a>
+<a href="/qualitative-recording-overlap">Overlapping Interview Recordings</a>
+<a href="/qualitative-transcript-search-limits">Transcript Search Limits</a>
+<a href="/qualitative-transcript-derived-copies">Transcript Derived Copies</a>
+<a href="/qualitative-transcript-id-import">Transcript Reference Import</a>
+<a href="/qualitative-transcription-convention-change">Transcription Convention Changes</a>
+<a href="/qualitative-stereo-mono-check">Stereo Interview Channel Check</a>
+<a href="/qualitative-clipped-recording-review">Clipped Recording Review</a>
+<a href="/qualitative-transcript-hidden-text">Hidden Transcript Text Review</a>
+<a href="/qualitative-recording-checksum">Recording Checksum Scope</a>
+<a href="/qualitative-transcript-word-error-rate">Word Error Rate Review</a>
+<a href="/qualitative-concurrent-transcript-edits">Concurrent Transcript Edits</a>
+<a href="/qualitative-transcript-csv-records">CSV Transcript Records</a>
+<a href="/qualitative-recording-clock-drift">Recording Clock Drift</a>
+<a href="/qualitative-transcript-encoding">Transcript Encoding Review</a>
+<a href="/qualitative-pdf-reading-order">PDF Transcript Reading Order</a>
+<a href="/qualitative-transcript-literal-text">Literal Transcript Text Review</a>
+<a href="/qualitative-transcript-normalization">Unicode Transcript Quote Positions</a>
+<a href="/qualitative-empty-answer-cells">Empty Interview Matrix Cells</a>
+<a href="/qualitative-confidence-review-omissions">Confidence Review and Missing Speech</a>
+<a href="/qualitative-speaker-group-omissions">Speaker Summary Membership</a></div>
+<div class="footer-group"><span class="footer-group-title">YouTube tools</span>
+<a href="/youtube-transcript">YouTube Transcript</a>
+<a href="/youtube-shorts-transcript">YouTube Shorts Transcript</a>
+<a href="/youtube-transcript-download">YouTube Transcript Download</a>
+<a href="/how-to-get-a-transcript-of-a-youtube-video">How to Get a YouTube Transcript</a></div>
+<div class="footer-group"><span class="footer-group-title">Subtitle tools</span>
+<a href="/txt-to-srt">TXT to SRT Converter</a>
+<a href="/vtt-to-srt">VTT to SRT Converter</a>
+<a href="/subtitle-editor">Subtitle Editor</a>
+<a href="/ass-to-srt">ASS to SRT Converter</a>
+<a href="/srt-to-text">SRT to Text Converter</a>
+<a href="/subtitle-translator">Subtitle Translator</a>
+<a href="/srt-to-vtt">SRT to VTT</a>
+<a href="/subtitle-downloader">Subtitle Downloader</a>
+<a href="/subtitle-converter">Subtitle Converter</a>
+<a href="/translate-srt">Translate SRT Guide</a>
+<a href="/how-to-add-captions-on-tiktok">How to Add Captions on TikTok</a></div>
+<div class="footer-group"><span class="footer-group-title">Site</span>
+<a href="/ai/">AI Agent Information</a>
+<a href="/privacy">Privacy Policy</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></div>
+</nav></footer></div><script src="/footer.js?v=footer-92fddd8448b9" defer></script></body></html>

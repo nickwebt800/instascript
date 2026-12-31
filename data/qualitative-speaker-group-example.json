@@ -1,0 +1,155 @@
+{
+  "exercise": "GROUP-R55",
+  "fictional": true,
+  "python": "3.13.15",
+  "pandas": "3.1.2",
+  "construction": "pd.DataFrame(embedded_rows, dtype=object); single speaker key; sort=False",
+  "input": [
+    {
+      "turn": "T01",
+      "speaker": "A",
+      "text": "The side door was open."
+    },
+    {
+      "turn": "T02",
+      "speaker": null,
+      "text": "The ramp was blocked."
+    },
+    {
+      "turn": "T03",
+      "speaker": "B",
+      "text": "I waited near the gate."
+    },
+    {
+      "turn": "T04",
+      "speaker": null,
+      "text": "The bell did not ring."
+    },
+    {
+      "turn": "T05",
+      "speaker": "",
+      "text": "The notice was small."
+    }
+  ],
+  "dropna_true": [
+    {
+      "key_is_na": false,
+      "key": "A",
+      "turns": [
+        "T01"
+      ]
+    },
+    {
+      "key_is_na": false,
+      "key": "B",
+      "turns": [
+        "T03"
+      ]
+    },
+    {
+      "key_is_na": false,
+      "key": "",
+      "turns": [
+        "T05"
+      ]
+    }
+  ],
+  "dropna_false": [
+    {
+      "key_is_na": false,
+      "key": "A",
+      "turns": [
+        "T01"
+      ]
+    },
+    {
+      "key_is_na": true,
+      "key": null,
+      "turns": [
+        "T02",
+        "T04"
+      ]
+    },
+    {
+      "key_is_na": false,
+      "key": "B",
+      "turns": [
+        "T03"
+      ]
+    },
+    {
+      "key_is_na": false,
+      "key": "",
+      "turns": [
+        "T05"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "turn": "T01",
+      "raw_speaker": "A",
+      "raw_python_type": "str",
+      "key_is_na": false,
+      "included_dropna_true": true,
+      "included_dropna_false": true,
+      "speaker_review": "authored local label only"
+    },
+    {
+      "turn": "T02",
+      "raw_speaker": null,
+      "raw_python_type": "NoneType",
+      "key_is_na": true,
+      "included_dropna_true": false,
+      "included_dropna_false": true,
+      "speaker_review": "unresolved"
+    },
+    {
+      "turn": "T03",
+      "raw_speaker": "B",
+      "raw_python_type": "str",
+      "key_is_na": false,
+      "included_dropna_true": true,
+      "included_dropna_false": true,
+      "speaker_review": "authored local label only"
+    },
+    {
+      "turn": "T04",
+      "raw_speaker": null,
+      "raw_python_type": "NoneType",
+      "key_is_na": true,
+      "included_dropna_true": false,
+      "included_dropna_false": true,
+      "speaker_review": "unresolved"
+    },
+    {
+      "turn": "T05",
+      "raw_speaker": "",
+      "raw_python_type": "str",
+      "key_is_na": false,
+      "included_dropna_true": true,
+      "included_dropna_false": true,
+      "speaker_review": "unresolved"
+    }
+  ],
+  "checks": 16,
+  "passed": [
+    "five_unique_source_turns",
+    "speaker_dtype_object",
+    "default_equals_explicit_dropna_true",
+    "excluded_members_exact",
+    "lost_members_exact",
+    "retained_members_exact",
+    "na_bucket_has_both_unassigned_turns",
+    "empty_string_is_not_na",
+    "empty_string_turn_survives_dropna_true",
+    "none_values_are_na",
+    "group_size_total_true_three",
+    "group_size_total_false_five",
+    "no_duplicate_members_after_retention",
+    "source_dataframe_unchanged",
+    "source_python_rows_unchanged",
+    "equal_total_does_not_prove_membership"
+  ],
+  "limits": "No CSV import, multi-key group, participant identity, audio, ASR, QDA product or speed test."
+}

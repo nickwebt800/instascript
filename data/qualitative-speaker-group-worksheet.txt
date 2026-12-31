@@ -1,0 +1,25 @@
+GROUP-R55 MANUAL GROUP-MEMBERSHIP WORKSHEET
+Authored fictional practice. No participants, recording or listening.
+
+Safe source reference / transcript version:
+Expected eligible source turn IDs (declare before grouping):
+Software/version / input route / dtype:
+Grouping fields / dropna setting / other exclusions:
+Raw key value and type for each turn:
+Actual missing-value predicate result:
+Actual included turn IDs / missing IDs / unexpected IDs:
+Reason for each exclusion / next permitted action:
+Source locator for each unresolved speaker assignment:
+Speaker decision and basis (unknown remains unresolved):
+Query or transformation / retained output reference:
+Actually performed method / date:
+
+Practice, dtype=object, single speaker key:
+T01 A        included with dropna=True and False
+T02 None     excluded with True; retained with False; unresolved
+T03 B        included with True and False
+T04 None     excluded with True; retained with False; unresolved
+T05 ''       included with True and False; unresolved
+None is NA here; empty string is not. Neither implies a participant.
+Expected IDs T01,T02,T03,T04,T05. Compare membership, not only totals.
+Keep private source paths and identity keys in approved project storage.
