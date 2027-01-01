@@ -1,0 +1,113 @@
+{
+  "exercise": "COUNT-R56",
+  "fictional": true,
+  "python": "3.13.15",
+  "pandas": "3.1.2",
+  "construction": "DataFrame(rows, dtype=object); groupby topic sort=False dropna=False; no missing grouping key",
+  "input": [
+    {
+      "case": "A",
+      "topic": "delivery",
+      "source": "A/G1",
+      "state": "prompt_not_asked",
+      "words": null,
+      "cell": null
+    },
+    {
+      "case": "B",
+      "topic": "delivery",
+      "source": "B/V1",
+      "state": "transcription_pending",
+      "words": null,
+      "cell": null
+    },
+    {
+      "case": "C",
+      "topic": "delivery",
+      "source": "C/V1/T08",
+      "state": "charting_pending",
+      "words": "The parcel arrived late.",
+      "cell": ""
+    },
+    {
+      "case": "D",
+      "topic": "delivery",
+      "source": "D/V1/T03",
+      "state": "negative_statement_charted",
+      "words": "I had no delivery problem.",
+      "cell": "I had no delivery problem."
+    }
+  ],
+  "results": {
+    "size": 4,
+    "cell_count": 2,
+    "cell_count_members": [
+      "C",
+      "D"
+    ],
+    "source_word_count": 2,
+    "source_word_members": [
+      "C",
+      "D"
+    ],
+    "declared_negative_members": [
+      "D"
+    ],
+    "filled_cell_count": 4
+  },
+  "ledger": [
+    {
+      "case": "A",
+      "source": "A/G1",
+      "raw_cell": null,
+      "cell_is_missing": true,
+      "included_in_cell_count": false,
+      "declared_state": "prompt_not_asked"
+    },
+    {
+      "case": "B",
+      "source": "B/V1",
+      "raw_cell": null,
+      "cell_is_missing": true,
+      "included_in_cell_count": false,
+      "declared_state": "transcription_pending"
+    },
+    {
+      "case": "C",
+      "source": "C/V1/T08",
+      "raw_cell": "",
+      "cell_is_missing": false,
+      "included_in_cell_count": true,
+      "declared_state": "charting_pending"
+    },
+    {
+      "case": "D",
+      "source": "D/V1/T03",
+      "raw_cell": "I had no delivery problem.",
+      "cell_is_missing": false,
+      "included_in_cell_count": true,
+      "declared_state": "negative_statement_charted"
+    }
+  ],
+  "checks": 17,
+  "passed": [
+    "four_unique_declared_cases",
+    "explicit_object_cell_dtype",
+    "complete_single_topic_key",
+    "size_counts_four_rows",
+    "cell_count_counts_two_nonmissing_values",
+    "nonmissing_cell_members_C_D",
+    "empty_string_is_nonmissing",
+    "two_none_cells_are_missing",
+    "source_word_count_two",
+    "only_D_declared_negative",
+    "cell_count_not_negative_count",
+    "fillna_changes_count_to_four",
+    "fillna_preserves_ids",
+    "fillna_does_not_add_source_words",
+    "fillna_does_not_change_states",
+    "source_dataframe_unchanged",
+    "source_python_rows_unchanged"
+  ],
+  "limits": "No CSV import, QDA application, source recording, listening, response detection, participant count or population inference. States and words authored."
+}

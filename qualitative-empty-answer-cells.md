@@ -70,3 +70,77 @@ InstaScript produces browser-based English speech drafts from files the browser 
 - [Nonverbal events](/qualitative-nonverbal-events)
 - [Topic-order companion](/qualitative-transcript-topic-order)
 - [Privacy explanation](/privacy)
+
+## Can a count of answer cells tell you how many negative answers exist?
+
+No. A row total, a count of nonmissing cell values and a count of declared negative statements answer different questions. In the fictional COUNT-R56 exercise below, those totals are four, two and one. Changing the aggregation or filling a missing value changes a software result without supplying new interview evidence. Declare the counted object before interpreting the number.
+
+This is an extension of the four-card practice, not a new set of research observations. We reuse case references A through D to make the transformation visible, but change the displayed cells explicitly: A and B now contain Python None, C contains an empty string, and D contains its authored negative sentence. The original CELL-R49 exercise above still has four empty strings; its source, output and claims are unchanged. Do not mix these two fixture versions.
+
+Every record has the same nonmissing topic key, delivery. The DataFrame is constructed with object dtype, and grouping specifies sort=False and dropna=False. No grouping key is missing. This isolates value-column aggregation from the separate missing-speaker-key example. There is no CSV import, qualitative-software test, recording, participant identification or listening review.
+
+### Our executed comparison: four rows, two nonmissing values, one declared negative
+
+The actual pandas 3.1.2 run gives groupby("topic").size() = 4. All four eligible cards contribute to that row total. It does not test whether an answer was recorded, whether a transcript is complete or whether any statement is negative. A row represents one declared card in this fixture, not necessarily a person or an independent piece of evidence.
+
+Selecting the cell column and applying count() gives 2. Cards C and D contribute because their cell values are nonmissing under the tested predicate. C contributes even though its cell is an empty string and its declared charting task remains unfinished. A and B are excluded because their cell values are None. A value can therefore count while displaying no words.
+
+The only declared negative statement is Card D, linked to D/V1/T03. Its authored wording is I had no delivery problem. That classification is supplied by the fixture author and checked against the declared state; pandas does not understand the sentence or discover a response category. C is charting-pending, A is prompt-not-asked and B is transcription-pending. None becomes a negative response because an aggregation ignores or includes its cell.
+
+The saved output retains each case ID, safe locator, raw cell, missing flag, inclusion flag and declared state. Seventeen executed checks verify these members and totals, confirm the complete grouping key and object dtype, and verify the original Python rows and DataFrame remain unchanged. This is a reproducibility check for embedded teaching records, not an error rate or validation of an interview analysis.
+
+![Four cards, two nonmissing cells and one declared negative](/assets/research-cell-count/count-objects-narrow.svg)
+
+### Our replacement control: a larger count without another answer
+
+A separate copy fills the two None cells with empty strings using fillna(""). The cell count rises from 2 to 4. The case IDs, source wording column and preparation states remain unchanged. This is a formatting transformation of missing markers. It supplies neither a transcript for B nor evidence that the delivery prompt was asked of A.
+
+The blank-display trap now works in both directions. A count of 2 is not two negative answers, and a count of 4 after replacement is not four completed answers. Retain the original missing flag before any replacement and record which field was counted. Do not label a count as answered interviews merely because the resulting column has a convenient numeric value.
+
+The source wording column has two nonmissing values, C and D. The cell column also counts two values, yet C has source wording waiting to be charted while its chart cell is empty. Equal totals do not establish that the chart contains the source passages. Inspect the fields and locators that produced the values; neither aggregate proves an actual charting review occurred.
+
+![Replacing missing values changes the count without adding source words](/assets/research-cell-count/count-replacement-narrow.svg)
+
+### Use a count-definition worksheet before a matrix handoff
+
+Start with the intended question: are you reconciling eligible cards, checking available source wording, auditing chart completion or describing explicit statements under a declared analytical rule? Record that definition with the eligible IDs, exact aggregation and selected column. A method appropriate for row reconciliation may be inappropriate for answering the analytical question.
+
+Next inspect raw values and the missing predicate in the actual input route. This exercise uses embedded Python values and explicit object dtype. An imported file, other dtype or other application may represent empty cells differently. Reproduce those conditions before transferring these numeric expectations to a project. The worksheet is manual; InstaScript does not run pandas on uploaded research material or construct a research matrix.
+
+Finally carry preparation state and source locator through the handoff. Leave B pending until the authorized preparation occurs, and leave C charting-pending until an actual charting decision is recorded. A shared copy should contain safe references; keep restricted filenames and identity material in approved project storage. Do not send private transcripts to a public demonstration or paste them into this exercise.
+
+- [Run the count comparison](/data/qualitative-cell-count-reproduce.py)
+- [Read the actual count output](/data/qualitative-cell-count-example.json)
+- [Download count-definition worksheet](/data/qualitative-cell-count-worksheet.txt)
+- [pandas count documentation](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.count.html)
+- [pandas size documentation](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html)
+- [Separate missing speaker-group keys](/qualitative-speaker-group-omissions)
+
+### Count-definition worksheet
+
+```text
+COUNT-R56 MANUAL COUNT-DEFINITION WORKSHEET
+Authored fiction. No recording, participant or listening review.
+
+Source version / safe reference:
+Eligible records / grouping keys / exclusions:
+Actual software version / dtype / input route:
+Exact aggregation / selected value column:
+Raw cell values and missing-value predicate:
+Row total / contributing IDs:
+Nonmissing value total / contributing IDs:
+Explicit negative statement / source / declared decision:
+Before and after any fill or replacement:
+Unresolved preparation and charting states:
+Permitted next action / actually performed reviewer and date:
+
+Practice: all four topic keys are delivery; cell dtype object.
+A: None; prompt not asked; A/G1; excluded from cell count.
+B: None; transcription pending; B/V1; excluded from cell count.
+C: empty string; charting pending; C/V1/T08; included.
+D: I had no delivery problem.; charted; D/V1/T03; included.
+size()=4; cell count()=2; declared negative statement=1.
+fillna('') changes cell count() to4 without adding source words.
+These are fixture totals, not participants or research findings.
+Keep private recordings, identities and paths in approved storage.
+```

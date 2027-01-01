@@ -1,0 +1,24 @@
+COUNT-R56 MANUAL COUNT-DEFINITION WORKSHEET
+Authored fiction. No recording, participant or listening review.
+
+Source version / safe reference:
+Eligible records / grouping keys / exclusions:
+Actual software version / dtype / input route:
+Exact aggregation / selected value column:
+Raw cell values and missing-value predicate:
+Row total / contributing IDs:
+Nonmissing value total / contributing IDs:
+Explicit negative statement / source / declared decision:
+Before and after any fill or replacement:
+Unresolved preparation and charting states:
+Permitted next action / actually performed reviewer and date:
+
+Practice: all four topic keys are delivery; cell dtype object.
+A: None; prompt not asked; A/G1; excluded from cell count.
+B: None; transcription pending; B/V1; excluded from cell count.
+C: empty string; charting pending; C/V1/T08; included.
+D: I had no delivery problem.; charted; D/V1/T03; included.
+size()=4; cell count()=2; declared negative statement=1.
+fillna('') changes cell count() to4 without adding source words.
+These are fixture totals, not participants or research findings.
+Keep private recordings, identities and paths in approved storage.

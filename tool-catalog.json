@@ -2987,10 +2987,11 @@
     {
       "title": "Does an Empty Interview Matrix Cell Mean No Answer?",
       "url": "https://instascript.app/qualitative-empty-answer-cells",
-      "summary": "Keep blank interview matrix cells distinct from recorded negative answers. A fictional four-card exercise, runnable checks and a manual status worksheet.",
+      "summary": "Keep blank interview cells separate from negative answers. Reproduce four-card provenance and pandas row-versus-value counts with manual worksheets.",
       "accepts": [
         "manual cell-status worksheet",
-        "fictional four-card practice"
+        "fictional four-card practice",
+        "fictional row-versus-value count practice"
       ],
       "limits": [
         "no response classification or matrix coding",
@@ -3008,7 +3009,7 @@
       "home": true,
       "footer": true,
       "sitemap": {
-        "lastmod": "2026-12-15",
+        "lastmod": "2027-01-01",
         "changefreq": "monthly",
         "priority": "0.6"
       }
