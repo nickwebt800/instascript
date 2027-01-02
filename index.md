@@ -152,7 +152,7 @@ Yes. Paste a public Instagram Reel or video post URL above. The page fetches the
 - [Unicode Transcript Quote Positions](https://instascript.app/qualitative-transcript-normalization) — Check coded quotation positions after Unicode normalization. A reproducible fictional offset experiment, sixteen checks and a manual research worksheet.
 - [Empty Interview Matrix Cells](https://instascript.app/qualitative-empty-answer-cells) — Keep blank interview cells separate from negative answers. Reproduce four-card provenance and pandas row-versus-value counts with manual worksheets.
 - [Confidence Review and Missing Speech](https://instascript.app/qualitative-confidence-review-omissions) — Inspect why an output-word confidence filter cannot establish transcript completeness. Original fictional practice, runnable checks and a manual review worksheet.
-- [Speaker Summary Membership](https://instascript.app/qualitative-speaker-group-omissions) — Check how missing speaker-group keys can exclude existing transcript turns. Reproduce a five-turn pandas example and keep a manual membership ledger.
+- [Speaker Summary Membership](https://instascript.app/qualitative-speaker-group-omissions) — Reconcile missing-key omissions and unobserved categorical combinations with runnable fictional controls and manual membership worksheets.
 
 ### YouTube tools
 

@@ -1,0 +1,19 @@
+CATEGORY-R57 MANUAL CATEGORY-GRID WORKSHEET
+Authored fictional practice. No participants, recording or listening.
+
+Safe source reference / version / eligible turn IDs:
+Input route / software version / key dtypes:
+Declared category levels for each key:
+Exact grouping fields / observed / dropna / aggregation:
+For EACH output pair: source IDs / count / grid-only or source-backed:
+Documented analytical use / answer state / next permitted review:
+Saved query and actual output / date:
+
+Practice: two source turns, A/door=T01 and B/ramp=T02.
+observed=False: A/door=1, A/ramp=0, B/door=0, B/ramp=1.
+observed=True: A/door=1, B/ramp=1.
+Both sums=2; only the expanded output has four displayed pairs.
+Adding unused speaker category C gives six pairs but two source turns.
+The zero pairs have no source members in this supplied table.
+Do not infer a negative answer, a missed prompt or an absent theme.
+Keep private paths and identity keys in approved project storage.

@@ -1,0 +1,220 @@
+{
+  "id": "CATEGORY-R57",
+  "fictional": true,
+  "python": "3.13.15",
+  "pandas": "3.1.2",
+  "construction": "embedded two turns; two explicit categorical groupers; size; dropna=False; sort=True",
+  "source": [
+    {
+      "turn": "T01",
+      "speaker": "A",
+      "topic": "door",
+      "text": "The side door was open."
+    },
+    {
+      "turn": "T02",
+      "speaker": "B",
+      "topic": "ramp",
+      "text": "The ramp was steep."
+    }
+  ],
+  "expanded": [
+    {
+      "speaker": "A",
+      "topic": "door",
+      "rows": 1,
+      "members": [
+        "T01"
+      ]
+    },
+    {
+      "speaker": "A",
+      "topic": "ramp",
+      "rows": 0,
+      "members": []
+    },
+    {
+      "speaker": "B",
+      "topic": "door",
+      "rows": 0,
+      "members": []
+    },
+    {
+      "speaker": "B",
+      "topic": "ramp",
+      "rows": 1,
+      "members": [
+        "T02"
+      ]
+    }
+  ],
+  "observed": [
+    {
+      "speaker": "A",
+      "topic": "door",
+      "rows": 1,
+      "members": [
+        "T01"
+      ]
+    },
+    {
+      "speaker": "B",
+      "topic": "ramp",
+      "rows": 1,
+      "members": [
+        "T02"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "speaker": "A",
+      "topic": "door",
+      "rows": 1,
+      "members": [
+        "T01"
+      ],
+      "origin": "source-backed",
+      "answer_state": "not inferred"
+    },
+    {
+      "speaker": "A",
+      "topic": "ramp",
+      "rows": 0,
+      "members": [],
+      "origin": "category-grid-only",
+      "answer_state": "not inferred"
+    },
+    {
+      "speaker": "B",
+      "topic": "door",
+      "rows": 0,
+      "members": [],
+      "origin": "category-grid-only",
+      "answer_state": "not inferred"
+    },
+    {
+      "speaker": "B",
+      "topic": "ramp",
+      "rows": 1,
+      "members": [
+        "T02"
+      ],
+      "origin": "source-backed",
+      "answer_state": "not inferred"
+    }
+  ],
+  "ordinaryStringPairs": 2,
+  "extended": [
+    {
+      "speaker": "A",
+      "topic": "door",
+      "rows": 1,
+      "members": [
+        "T01"
+      ]
+    },
+    {
+      "speaker": "A",
+      "topic": "ramp",
+      "rows": 0,
+      "members": []
+    },
+    {
+      "speaker": "B",
+      "topic": "door",
+      "rows": 0,
+      "members": []
+    },
+    {
+      "speaker": "B",
+      "topic": "ramp",
+      "rows": 1,
+      "members": [
+        "T02"
+      ]
+    },
+    {
+      "speaker": "C",
+      "topic": "door",
+      "rows": 0,
+      "members": []
+    },
+    {
+      "speaker": "C",
+      "topic": "ramp",
+      "rows": 0,
+      "members": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "two authored source turns",
+      "passed": true
+    },
+    {
+      "name": "explicit categorical keys",
+      "passed": true
+    },
+    {
+      "name": "no missing grouping keys",
+      "passed": true
+    },
+    {
+      "name": "expanded four combinations",
+      "passed": true
+    },
+    {
+      "name": "expanded exact sizes",
+      "passed": true
+    },
+    {
+      "name": "zero combinations have no source members",
+      "passed": true
+    },
+    {
+      "name": "source backed pairs",
+      "passed": true
+    },
+    {
+      "name": "observed two combinations",
+      "passed": true
+    },
+    {
+      "name": "all source IDs retained once",
+      "passed": true
+    },
+    {
+      "name": "both totals conserve source rows",
+      "passed": true
+    },
+    {
+      "name": "original frame unchanged",
+      "passed": true
+    },
+    {
+      "name": "current default matches observed true",
+      "passed": true
+    },
+    {
+      "name": "ordinary string keys do not expand",
+      "passed": true
+    },
+    {
+      "name": "adding unused category creates six pairs",
+      "passed": true
+    },
+    {
+      "name": "unused C has two zero rows",
+      "passed": true
+    },
+    {
+      "name": "added category adds no source rows or words",
+      "passed": true
+    },
+    {
+      "name": "ledger leaves answer state uninferred",
+      "passed": true
+    }
+  ]
+}

@@ -3046,10 +3046,11 @@
     {
       "title": "Can a Speaker Summary Omit Unassigned Transcript Turns?",
       "url": "https://instascript.app/qualitative-speaker-group-omissions",
-      "summary": "Check how missing speaker-group keys can exclude existing transcript turns. Reproduce a five-turn pandas example and keep a manual membership ledger.",
+      "summary": "Reconcile missing-key omissions and unobserved categorical combinations with runnable fictional controls and manual membership worksheets.",
       "accepts": [
         "manual group-membership worksheet",
-        "fictional pandas example"
+        "fictional pandas example",
+        "fictional categorical-grid expansion control"
       ],
       "limits": [
         "no automatic speaker summary or identification",
@@ -3067,7 +3068,7 @@
       "home": true,
       "footer": true,
       "sitemap": {
-        "lastmod": "2026-12-31",
+        "lastmod": "2027-01-02",
         "changefreq": "monthly",
         "priority": "0.6"
       }

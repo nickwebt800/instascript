@@ -112,3 +112,75 @@ None is NA here; empty string is not. Neither implies a participant.
 Expected IDs T01,T02,T03,T04,T05. Compare membership, not only totals.
 Keep private source paths and identity keys in approved project storage.
 ```
+
+## Can a grouped table show combinations with no source turns?
+
+Yes. With categorical grouping fields, a summary can include combinations that have no source rows. In our executed two-turn practice, observed=False produces four speaker-topic pairs, including two zeros. observed=True produces only the two source-backed pairs. A displayed zero records the aggregation result for this supplied table; it does not establish that someone gave a negative answer.
+
+This supplement extends the missing-key exercise above with the opposite display problem. CATEGORY-R57 has no missing keys, no join and no omitted source turn. It tests expansion of the category grid, not speaker identification. All labels and sentences are authored fiction. There is no recording, interview, listening check, recognition test or import into a research application.
+
+### Two turns can produce four displayed pairs
+
+Our separate fixture contains T01 with speaker A, topic door and the invented sentence The side door was open. T02 has speaker B, topic ramp and The ramp was steep. The labels are supplied metadata, not a classification inferred from the words. Both speaker and topic are explicitly constructed as pandas categorical columns, each with two declared levels.
+
+The exact operation groups those two columns and calls size, with sort=True and dropna=False. Setting observed=False returns A/door=1, A/ramp=0, B/door=0 and B/ramp=1. Setting observed=True returns A/door=1 and B/ramp=1. The saved result includes the member IDs for every pair, so the two additional rows can be traced to an empty source set.
+
+Both outputs sum to two source rows. A check limited to that sum would pass while overlooking the change from two displayed pairs to four. Conversely, counting the four summary rows as four contributions would invent a contribution for each empty pair. Record whether a reported number counts source turns, output groups or declared category combinations before interpreting it.
+
+![Two source turns and four categorical pairs](/assets/research-category-grid/grid-pairs-narrow.svg)
+
+### An unused category can expand the display again
+
+A separate copy adds C to the allowed speaker categories without appending any source row. With observed=False, its summary has six pairs. C/door and C/ramp each have zero members. The two original sentences and turn IDs remain unchanged. C is a category declaration in this control, not an additional fictional interviewee with two negative responses.
+
+A second control uses ordinary string columns with the same two turns. In the tested environment, observed=False then returns only two pairs. The declared categorical dtype is material to this mechanism. Changing an option without inspecting field types can therefore leave the reason for an unexpected table unexplained. This exercise does not test file import, all pandas aggregations or another application.
+
+The run used Python 3.13.15 and pandas 3.1.2. Its omitted-observed control matches observed=True. The pandas reference documents that the default changed to True in version 3.0.0. Older examples may describe a different default. Our two comparisons specify the option explicitly; reproduce the actual version and query instead of treating a historical answer as a current default.
+
+![Record the origin of every displayed pair](/assets/research-category-grid/grid-ledger-narrow.svg)
+
+### Keep empty combinations separate from interview answers
+
+For the A/ramp row, the ledger says zero source members in the supplied table. It does not say that A was asked about a ramp, declined to answer, denied a problem or never discussed it elsewhere. The fixture contains no prompt history or complete interview from which those conclusions could follow. Keep the answer state as not inferred.
+
+An intentional full category grid can be useful when a documented analysis requires every permitted combination to appear. The point is to identify its origin, not to universally remove zeros or prescribe observed=True. Retain a field that distinguishes a source-backed pair from a category-grid-only row, and document how any later analytical claim is supported.
+
+This differs from the earlier missing-key control: dropna governs handling of missing group keys, while observed concerns categorical values. All keys here are present. It also differs from the empty-answer-cell practice, which starts with four authored preparation histories behind blank cells. Here the extra rows originate in the summary grid and have no source passage. Neither exercise authorizes a negative-answer inference.
+
+### Reconcile the grid before handing off a summary
+
+Use the manual worksheet to record safe source reference, version, eligible IDs, grouping fields, dtypes and declared category levels. Keep the exact observed and dropna settings, aggregation, software version and saved output. For each displayed pair, list the contributing turn IDs and whether it was source-backed or grid-only. Preserve the source table while investigating differences.
+
+The runnable control passes seventeen named checks: exact pairs and counts, empty membership, both conserved sums, stable source data, the ordinary-string comparison, current default behavior and the unused-category expansion. These checks establish only the declared fixture behavior. They cannot authenticate a source, determine participant identity, assess a theme or certify research quality.
+
+ATLAS.ti already discusses documenting transformations; Harvard Library relates transcription choices to method; Bailey discusses representation decisions. The added contribution here is an inspectable category-grid counterexample and manual worksheet. InstaScript adds no pandas interface, table-summary feature or automated answer detector. Keep private transcripts, recording paths and identity material out of this public exercise.
+
+- [Run the category-grid control](/data/qualitative-category-grid-reproduce.py)
+- [Read the executed category-grid output](/data/qualitative-category-grid-example.json)
+- [Download category-grid worksheet](/data/qualitative-category-grid-worksheet.txt)
+- [pandas groupby options and version change](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html)
+- [Empty answer cells and preparation states](/qualitative-empty-answer-cells)
+
+### Category-grid worksheet
+
+```text
+CATEGORY-R57 MANUAL CATEGORY-GRID WORKSHEET
+Authored fictional practice. No participants, recording or listening.
+
+Safe source reference / version / eligible turn IDs:
+Input route / software version / key dtypes:
+Declared category levels for each key:
+Exact grouping fields / observed / dropna / aggregation:
+For EACH output pair: source IDs / count / grid-only or source-backed:
+Documented analytical use / answer state / next permitted review:
+Saved query and actual output / date:
+
+Practice: two source turns, A/door=T01 and B/ramp=T02.
+observed=False: A/door=1, A/ramp=0, B/door=0, B/ramp=1.
+observed=True: A/door=1, B/ramp=1.
+Both sums=2; only the expanded output has four displayed pairs.
+Adding unused speaker category C gives six pairs but two source turns.
+The zero pairs have no source members in this supplied table.
+Do not infer a negative answer, a missed prompt or an absent theme.
+Keep private paths and identity keys in approved project storage.
+```
